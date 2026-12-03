@@ -23,8 +23,8 @@ const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.d
       <a href="/contact-us">Contact</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn--ghost" href={telLink} aria-label={`Call ${site.phone}`}>Call</a>
-      <a class="btn btn--primary" href="/book-consultation">Free portfolio review</a>
+      <a class="btn btn--ghost" href={telLink} aria-label={`Call ${site.phone}`}>{site.phone}</a>
+      <a class="btn btn--white" href="/book-consultation">Free portfolio review</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="menu-sheet"><span class="menu-toggle__icon" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
