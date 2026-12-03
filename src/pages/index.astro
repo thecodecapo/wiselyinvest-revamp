@@ -13,7 +13,7 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
   .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
   .slice(0, 3);
 const testimonials = await getCollection('testimonials');
-const tickerCities = ['Surat', 'Ahmedabad', 'Mumbai', 'Pune', 'Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane', 'Gandhinagar', 'Navsari', 'Bharuch'];
+const kites = ['kite', 'kite--pink', 'kite--teal', 'kite--yellow', 'kite--sky', 'kite'];
 
 const faqs = [
   { q: 'How much does a consultation cost?', a: 'Your first consultation and portfolio review are free. As a mutual fund distributor we are paid a commission by fund houses through regular plans; we explain this upfront and on our Disclosures page.' },
@@ -27,100 +27,86 @@ const faqs = [
   description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement plans for investors across Gujarat and Maharashtra."
   schema={[faqSchema(faqs)]}
 >
-  <!-- HERO: the page's argument is compounding, so the hero *is* a compounding machine -->
-  <section class="hero">
-    <div class="hero__rule" aria-hidden="true"></div>
+  <!-- HERO: the kite climbs as the SIP grows -->
+  <section class="hero" id="hero">
+    <svg class="hero__sky" id="hero-sky" aria-hidden="true"></svg>
     <div class="container hero__inner">
       <div>
         <h1 class="hero__h1">Financial advisor &amp; mutual fund distributor in Surat</h1>
-        <p class="hero__display">Small SIPs.<br /><em>Serious</em> <span class="hl">wealth.</span></p>
-        <p class="hero__sub">Goal-based mutual fund plans for families, professionals and business owners across Gujarat and Maharashtra, with a real person on the other end of the phone.</p>
+        <p class="hero__display">Let your money take off.</p>
+        <p class="hero__sub">Like a patang on Uttarayan, wealth rises with a steady hand and a long string. We hold the other end: SIPs, tax saving and retirement plans for families across Gujarat and Maharashtra.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
-          <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
+          <a class="btn btn--yellow" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href={waLink()} rel="noopener">WhatsApp us</a>
         </div>
       </div>
-
-      <div class="grow" id="grow" aria-label="SIP growth preview">
-        <label class="grow__label" for="grow-amt">If you invest every month</label>
-        <output class="grow__amt" id="grow-amt-out">₹10,000 <span>/ month</span></output>
+      <div class="hero__gap" aria-hidden="true"></div>
+      <div class="hero__panel" id="grow">
+        <label class="lab" for="grow-amt">Every month I invest</label>
+        <output class="hero__amt" id="grow-amt-out">₹10,000</output>
         <input id="grow-amt" type="range" min="500" max="100000" step="500" value="10000" />
-        <div class="grow__years" role="group" aria-label="Years">
+        <div class="hero__years" role="group" aria-label="For how many years">
           {[5, 10, 15, 20, 25].map((y) => <button type="button" data-y={y} aria-pressed={y === 15 ? 'true' : 'false'}>{y} yrs</button>)}
         </div>
-        <svg class="grow__chart" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="growFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb020" stop-opacity=".45" /><stop offset="1" stop-color="#ffb020" stop-opacity="0" /></linearGradient></defs>
-          <path class="area" d="" /><path class="base" d="" /><path class="line" d="" />
-        </svg>
-        <div class="grow__out" aria-live="polite">
-          <div class="mine"><span class="grow__label">You put in</span><strong data-g="inv">–</strong></div>
-          <div><span class="grow__label">Could grow to*</span><strong data-g="fv">–</strong></div>
+        <div class="hero__out" aria-live="polite">
+          <div><span class="lab">I put in</span><strong data-g="inv">–</strong></div>
+          <div class="grow"><span class="lab">It could reach*</span><strong data-g="fv">–</strong></div>
         </div>
-        <p class="grow__fine">*Illustration at an assumed 12% a year. Not a promise: mutual funds are subject to market risks. <a href="/tools/sip-calculator" style="color:#ffd27a">Full calculator →</a></p>
+        <p class="hero__fine">*At an assumed 12% a year. Higher SIP, higher kite. Mutual funds are subject to market risks. <a href="/tools/sip-calculator">Full calculator →</a></p>
       </div>
     </div>
   </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      {[...tickerCities, ...tickerCities].map((c) => <span>{c}</span>)}
-    </div>
-  </div>
 
   <section class="section" style="padding-bottom:0">
     <div class="container" data-reveal><TrustStrip /></div>
   </section>
 
-  <!-- SERVICES as an editorial index, not a card grid -->
   <section class="section" id="services">
     <div class="container">
-      <div data-reveal>
-        <span class="eyebrow">The index</span>
-        <h2>Six ways we <em>grow</em> your money.</h2>
-        <p class="lead" style="margin-bottom:40px">Every plan starts with what you’re saving for. The product comes second.</p>
+      <div data-reveal style="margin-bottom:32px">
+        <span class="eyebrow">What we do</span>
+        <h2>One string, six kites.</h2>
+        <p class="lead">Every plan starts with what you're saving for. The products come second, and they all stay connected to that one goal.</p>
       </div>
-      <ol class="svc-list" data-reveal>
-        {services.map((s) => (
+      <ul class="string" data-reveal>
+        {services.map((s, i) => (
           <li>
             <a href={`/${s.id}`}>
-              <span class="svc-list__t">{s.data.title}</span>
-              <span class="svc-list__d">{s.data.summary}</span>
-              <span class="svc-list__go" aria-hidden="true">→</span>
+              <span class={`kite ${kites[i % kites.length]}`} aria-hidden="true"></span>
+              <span class="string__t">{s.data.title}</span>
+              <span class="string__d">{s.data.summary}</span>
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 
-  <!-- MANIFESTO -->
-  <section class="section section--indigo" style="overflow:hidden">
-    <img class="facet" src="/images/logo-mark.svg" alt="" width="420" height="420" aria-hidden="true" />
-    <div class="container" style="position:relative">
+  <section class="section section--yellow">
+    <div class="container">
       <span class="eyebrow">Since {site.since} · Vesu, Surat</span>
-      <p class="manifesto" data-reveal>Apps sell you funds.<br />We sit with you and <em>keep the books</em>, for years.</p>
+      <p class="manifesto" data-reveal>Apps sell you funds. We stay with you for decades.</p>
       <div class="pillars" data-reveal>
-        <div><b>01</b><p><strong>Need-based, not product-led</strong>Each goal gets its own plan and its own funds.</p></div>
-        <div><b>02</b><p><strong>Service after the sale</strong>KYC, nominations, switches and redemptions, handled.</p></div>
-        <div><b>03</b><p><strong>Reviewed every year</strong>And a call whenever markets, or your life, change.</p></div>
-        <div><b>04</b><p><strong>In your language</strong>English, ગુજરાતી or हिन्दी. Plain words, always.</p></div>
+        <div><strong>Need-based, not product-led</strong><p>Each goal gets its own plan and its own funds.</p></div>
+        <div><strong>Service after the sale</strong><p>KYC, nominations, switches and redemptions, handled for you.</p></div>
+        <div><strong>Reviewed every year</strong><p>And a call whenever markets, or your life, change.</p></div>
+        <div><strong>In your language</strong><p>English, ગુજરાતી or हिन्दी. Plain words, always.</p></div>
       </div>
-      <div class="btn-row" style="margin-top:40px">
-        <a class="btn btn--marigold" href="/about">Meet the team <span class="arr">→</span></a>
-        <a class="btn btn--ghost" href={waLink()} rel="noopener">Say hello on WhatsApp</a>
+      <div class="btn-row" style="margin-top:32px">
+        <a class="btn btn--brand" href="/about">Meet the team <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
       </div>
     </div>
   </section>
 
-  <!-- CITIES as giant type -->
-  <section class="section">
+  <section class="section section--sky">
     <div class="container">
       <div class="grid grid-2" style="align-items:end;margin-bottom:32px" data-reveal>
         <div>
-          <span class="eyebrow">Where we work</span>
-          <h2>Rooted in Surat. <em>Reaching</em> two states.</h2>
+          <span class="eyebrow">Where we fly</span>
+          <h2>Surat first. Then all of Gujarat and Maharashtra.</h2>
         </div>
-        <p class="lead">Meet us in Vesu, or do everything online with video calls and Aadhaar e-KYC from anywhere in Gujarat or Maharashtra.</p>
+        <p class="lead">Meet us at our office in Vesu, or do everything online with video calls and Aadhaar e-KYC.</p>
       </div>
       <div class="cities" data-reveal>
         {cities.map((c) => (
@@ -131,30 +117,29 @@ const faqs = [
         ))}
       </div>
       <div class="city-more">
-        {['Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane'].map((c) => <span class="chip" style="cursor:default">{c}</span>)}
+        {['Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane'].map((c) => <span class="chip">{c}</span>)}
         <a class="chip" href="/locations">All cities →</a>
       </div>
     </div>
   </section>
 
-  <!-- TOOLS as stickers -->
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
-      <div data-reveal>
+      <div data-reveal style="margin-bottom:32px">
         <span class="eyebrow">Free tools</span>
-        <h2>Do the maths <em>before</em> the meeting.</h2>
-        <p class="lead" style="margin-bottom:48px">Private calculators. Nothing you type leaves your phone.</p>
+        <h2>Do the maths before you meet us.</h2>
+        <p class="lead">Private calculators. Nothing you type leaves your phone.</p>
       </div>
       <div class="tools">
-        <a class="tool" href="/tools/sip-calculator"><span class="tool__tag">MOST USED</span><span class="tool__t">SIP calculator</span><span>With yearly step-up →</span></a>
-        <a class="tool" href="/tools/lumpsum-vs-sip-calculator"><span class="tool__t">Lump sum <em>vs</em> SIP</span><span>Bonus or sale proceeds? →</span></a>
-        <a class="tool" href="/tools/tax-saving-calculator"><span class="tool__tag">NEW ACT</span><span class="tool__t">ELSS tax saver</span><span>Section 123 (ex-80C) →</span></a>
+        <a class="tool" href="/tools/sip-calculator"><span class="tool__tag">Most used</span><span class="tool__t">SIP calculator →</span></a>
+        <a class="tool" href="/tools/lumpsum-vs-sip-calculator"><span class="tool__tag">Bonus or sale proceeds?</span><span class="tool__t">Lump sum vs SIP →</span></a>
+        <a class="tool" href="/tools/tax-saving-calculator"><span class="tool__tag">Updated for the new Act</span><span class="tool__t">ELSS tax saver →</span></a>
       </div>
     </div>
   </section>
 
   {testimonials.length > 0 && (
-    <section class="section">
+    <section class="section section--alt">
       <div class="container">
         <h2>What clients say</h2>
         <div class="grid grid-3">
@@ -164,49 +149,69 @@ const faqs = [
     </section>
   )}
 
-  <section class="section">
+  <section class="section section--alt">
     <div class="container">
-      <div class="grid grid-2" style="align-items:end;margin-bottom:32px" data-reveal>
-        <div><span class="eyebrow">Knowledge Center</span><h2>Read before you <em>invest.</em></h2></div>
-        <p><a class="btn btn--ghost" href="/blog">All articles <span class="arr">→</span></a></p>
+      <div class="grid grid-2" style="align-items:end;margin-bottom:28px" data-reveal>
+        <div><span class="eyebrow">Knowledge Center</span><h2>Read before you invest.</h2></div>
+        <p><a class="btn btn--brand" href="/blog">All articles <span class="arr">→</span></a></p>
       </div>
       <div class="grid grid-3">{posts.map((p) => <PostCard post={p} />)}</div>
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section">
     <div class="container with-aside">
       <Faq faqs={faqs} heading="Questions, answered" />
       <div></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" style="padding-top:0">
     <div class="container"><CtaBand /></div>
   </section>
 
   <script>
     import { inr } from '../lib/calc';
     const root = document.getElementById('grow')!;
+    const hero = document.getElementById('hero')!;
+    const sky = document.getElementById('hero-sky') as unknown as SVGSVGElement;
     const amt = root.querySelector<HTMLInputElement>('#grow-amt')!;
     const out = root.querySelector('#grow-amt-out')!;
-    const area = root.querySelector('.area')!, line = root.querySelector('.line')!, base = root.querySelector('.base')!;
     let years = 15;
     const r = 0.12 / 12;
     const short = (n: number) => n >= 1e7 ? `₹${(n / 1e7).toFixed(2)} Cr` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1)} L` : inr(n);
+    const kite = (s: number) => `
+      <path d="M0,${-s} L${s * .75},${-s * .16} L0,${-s * .16}Z" fill="#ff3d7f"/>
+      <path d="M${s * .75},${-s * .16} L0,${s} L0,${-s * .16}Z" fill="#ffc400"/>
+      <path d="M0,${s} L${-s * .75},${-s * .16} L0,${-s * .16}Z" fill="#00c2a8"/>
+      <path d="M${-s * .75},${-s * .16} L0,${-s} L0,${-s * .16}Z" fill="#ffd85a"/>
+      <path d="M0,${-s}V${s}M${-s * .75},${-s * .16}H${s * .75}" stroke="#0d1330" stroke-width="1.2" opacity=".35"/>
+      <path d="M0,${s} l-11,20 h22z" fill="#ff3d7f"/>`;
+    const drawSky = (h: number) => {
+      const W = hero.clientWidth, H = hero.clientHeight, mob = W < 1100;
+      sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const panel = root.getBoundingClientRect(), top = hero.getBoundingClientRect().top;
+      const s = mob ? 62 : 84;
+      const pl = panel.left - hero.getBoundingClientRect().left;
+      const kx = mob ? W * .7 : pl + panel.width * .3;
+      const lowY = panel.top - top - s - 28;
+      const highY = mob ? lowY - 150 : Math.max(s + 20, lowY - 300);
+      const ky = lowY - (lowY - highY) * h;
+      const sx = mob ? W * .08 : pl - 120, sy = mob ? panel.top - top : H;
+      const tilt = -14 + h * 10;
+      sky.innerHTML = `
+        <path d="M${sx},${sy} Q${(sx + kx) / 2 + (mob ? 40 : 120)},${(sy + ky) / 2 + 60} ${kx},${ky + s + 18}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"/>
+        <g transform="translate(${kx},${ky}) rotate(${tilt})">${kite(s)}</g>
+        <g transform="translate(${W * .9},${mob ? H * .12 : H * .14}) rotate(-18) scale(.28)">${kite(60)}</g><g transform="translate(${mob ? W * .86 : W * .48},${mob ? H * .02 + 40 : H * .08}) rotate(14) scale(.18)">${kite(60)}</g>`;
+    };
     const draw = () => {
       const m = Number(amt.value), n = years * 12;
-      const vals: number[] = []; let fv = 0;
-      for (let i = 1; i <= n; i++) { fv = (fv + m) * (1 + r); vals.push(fv); }
-      const max = vals[vals.length - 1];
-      const pt = (i: number, v: number) => `${(i / (n - 1)) * 300},${126 - (v / max) * 116}`;
-      const pts = vals.map((v, i) => pt(i, v));
-      line.setAttribute('d', 'M' + pts.join(' L'));
-      area.setAttribute('d', `M0,130 L${pts.join(' L')} L300,130 Z`);
-      base.setAttribute('d', `M0,126 L300,${126 - ((m * n) / max) * 116}`);
-      out.innerHTML = `${inr(m)} <span>/ month</span>`;
+      let fv = 0;
+      for (let i = 0; i < n; i++) fv = (fv + m) * (1 + r);
+      out.textContent = inr(m);
       root.querySelector('[data-g=inv]')!.textContent = short(m * n);
-      root.querySelector('[data-g=fv]')!.textContent = short(max);
+      root.querySelector('[data-g=fv]')!.textContent = short(fv);
+      drawSky(Math.max(0, Math.min(1, Math.log10(fv / 3e5) / Math.log10(3e7 / 3e5))));
     };
     amt.addEventListener('input', draw);
     root.querySelectorAll<HTMLButtonElement>('[data-y]').forEach((b) => b.addEventListener('click', () => {
@@ -214,6 +219,7 @@ const faqs = [
       root.querySelectorAll('[data-y]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       draw();
     }));
+    addEventListener('resize', draw);
     draw();
   </script>
 </Base>
