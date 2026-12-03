@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import LeadForm from '../components/LeadForm.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+---
+<Base title="Book a Free Portfolio Review" description="Book a free, no-obligation portfolio review with Wisely Invest. We'll review your mutual funds, check them against your goals and suggest a plan.">
+  <PageHead h1="Book a Free Portfolio Review" lead="In 30 minutes, by phone, video or at our Surat office, we'll look at what you hold, what you're saving for, and what to change." crumbs={[{ name: 'Free portfolio review', href: '/book-consultation' }]} />
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <h2>What you get</h2>
+        <ul>
+          <li>A check of your existing mutual funds for overlap, underperformance and risk.</li>
+          <li>A goal-by-goal view: are you on track?</li>
+          <li>Clear next steps, in writing.</li>
+        </ul>
+        <h2>What to keep handy</h2>
+        <ul>
+          <li>Your Consolidated Account Statement (CAS) from CAMS or KFintech, if you already invest.</li>
+          <li>A rough idea of your goals and when you need the money.</li>
+        </ul>
+        <p class="muted small">No cost and no obligation. We'll never share your details.</p>
+      </div>
+      <div class="card"><LeadForm context="Book consultation" heading="Request your review" /></div>
+    </div>
+    <div class="container" style="margin-top:48px"><TrustStrip /></div>
+  </section>
+</Base>

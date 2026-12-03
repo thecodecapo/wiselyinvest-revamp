@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { waLink } from '../lib/site';
+---
+<Base title="Thank You" description="Thanks for contacting Wisely Invest." noindex>
+  <PageHead h1="Thank you, we'll call you soon" lead="We usually call back within one working day. If it's urgent, message us on WhatsApp." crumbs={[{ name: 'Thank you', href: '/thank-you' }]}>
+    <div class="btn-row" style="margin-top:16px"><a class="btn btn--whatsapp" href={waLink()}>WhatsApp us</a><a class="btn btn--ghost" href="/tools/sip-calculator">Try the SIP calculator</a></div>
+  </PageHead>
+</Base>

@@ -1,0 +1,14 @@
+---
+import JsonLd from './JsonLd.astro';
+import { breadcrumbSchema } from '../lib/site';
+const { items } = Astro.props as { items: { name: string; href: string }[] };
+const all = [{ name: 'Home', href: '/' }, ...items];
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {all.map((it, i) => (
+      <li>{i === all.length - 1 ? <span aria-current="page">{it.name}</span> : <a href={it.href}>{it.name}</a>}</li>
+    ))}
+  </ol>
+</nav>
+<JsonLd data={breadcrumbSchema(all)} />

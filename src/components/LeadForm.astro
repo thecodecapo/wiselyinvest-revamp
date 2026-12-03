@@ -1,0 +1,63 @@
+---
+import { site, waLink } from '../lib/site';
+interface Props { context?: string; compact?: boolean; heading?: string }
+const { context = 'Website', compact = false, heading } = Astro.props;
+---
+<form class="form lead-form" data-endpoint={site.formEndpoint} data-context={context} data-wa={site.whatsapp} novalidate>
+  {heading && <h2 style="font-size:1.4rem">{heading}</h2>}
+  <div class="row">
+    <label>Full name<input name="name" autocomplete="name" required /></label>
+    <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" required /></label>
+  </div>
+  {!compact && (
+    <div class="row">
+      <label>Email (optional)<input name="email" type="email" autocomplete="email" /></label>
+      <label>City<input name="city" autocomplete="address-level2" /></label>
+    </div>
+  )}
+  <label>What do you need help with?
+    <select name="interest">
+      <option>Start a SIP</option>
+      <option>Review my existing mutual funds</option>
+      <option>Save tax (ELSS)</option>
+      <option>Retirement planning</option>
+      <option>Portfolio management (PMS)</option>
+      <option>Bonds / regular income</option>
+      <option>Something else</option>
+    </select>
+  </label>
+  {!compact && <label>Anything else? (optional)<textarea name="message"></textarea></label>}
+  <div class="visually-hidden" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <button class="btn btn--brand" type="submit">Request a call back</button>
+  <p class="form__note">We'll call you within one working day. No spam, and we never share your details.</p>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+<script>
+  // Sends the lead to formEndpoint when one is configured (site settings),
+  // otherwise opens WhatsApp with the details pre-filled so no lead is lost in the demo.
+  document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.form__status') as HTMLElement;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      if (data.company) return; // honeypot
+      data.page = location.pathname;
+      data.context = form.dataset.context || '';
+      const w = window as any;
+      (w.dataLayer = w.dataLayer || []).push({ event: 'lead_submit', lead_type: data.interest, page: data.page });
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error();
+          location.href = '/thank-you';
+          return;
+        } catch { status.textContent = 'Something went wrong. Please call or WhatsApp us instead.'; return; }
+      }
+      const lines = [`Hi Wisely Invest, I'd like a call back.`, `Name: ${data.name}`, `Phone: ${data.phone}`, data.city && `City: ${data.city}`, `Need: ${data.interest}`, data.message && `Note: ${data.message}`].filter(Boolean);
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      status.textContent = 'Thanks! WhatsApp has opened with your details. Press send and we will reply shortly.';
+    });
+  });
+</script>

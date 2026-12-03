@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { services, tools } from '../data/nav';
+import { site, fullAddress, telLink, waLink } from '../lib/site';
+import { getCollection } from 'astro:content';
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-big" aria-hidden="true">Invest <em>wisely.</em></p>
+    <div class="footer-grid">
+      <div>
+        <Logo />
+        <p style="margin-top:14px;max-width:36ch">{site.tagline}.</p>
+        <address style="font-style:normal">
+          <strong style="color:#fff">{site.name}</strong><br />
+          {fullAddress}<br />
+          <a href={telLink}>{site.phone}</a> · <a href={waLink()} rel="noopener">WhatsApp</a>
+          {site.email && <><br /><a href={`mailto:${site.email}`}>{site.email}</a></>}
+        </address>
+        <p class="small" style="margin-top:10px">{site.hoursText}</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Cities</h2>
+        <ul>
+          {cities.map((c) => <li><a href={`/${c.id}`}>{c.data.city}</a></li>)}
+          <li><a href="/locations">All locations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <ul>
+          {tools.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+          <li><a href="/blog">Knowledge Center</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/disclosures">Disclosures</a></li>
+          <li><a href="/termsandconditions">Terms &amp; Conditions</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>{site.name} is an AMFI-registered Mutual Fund Distributor, {site.arn}.</strong> We distribute mutual funds and other financial products; we are not a SEBI-registered Investment Adviser.</p>
+      <p>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing. Past performance is not indicative of future returns.</p>
+      <p>© {year} {site.name}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

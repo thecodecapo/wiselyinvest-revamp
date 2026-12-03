@@ -1,0 +1,160 @@
+---
+// Root-level pages for services (/sip, /mutual-funds…) and city landing pages (/financial-advisor-in-surat…).
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LeadForm from '../components/LeadForm.astro';
+import PostCard from '../components/PostCard.astro';
+import { faqSchema, orgSchema, site, fullAddress, telLink, waLink, formatDate } from '../lib/site';
+import { services as serviceNav } from '../data/nav';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  const cities = await getCollection('cities');
+  return [
+    ...services.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'service' as const, entry } })),
+    ...cities.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'city' as const, entry } })),
+  ];
+}
+
+const { kind, entry } = Astro.props as any;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const posts = (await getCollection('posts', (p) => !p.data.draft))
+  .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
+  .slice(0, 3);
+const testimonials = (await getCollection('testimonials')).filter((t) => kind !== 'city' || t.data.city === d.city);
+const otherCities = kind === 'city' ? (await getCollection('cities')).filter((c) => c.id !== entry.id) : [];
+
+const schema =
+  kind === 'city'
+    ? [
+        { ...orgSchema([d.city, ...d.areas]), '@id': `${site.url}/${entry.id}#service`, name: `${site.name} – ${d.city}` },
+        faqSchema(d.faqs),
+      ]
+    : [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: d.title,
+          serviceType: d.title,
+          description: d.metaDescription,
+          provider: { '@id': `${site.url}/#org` },
+          areaServed: [{ '@type': 'State', name: 'Gujarat' }, { '@type': 'State', name: 'Maharashtra' }],
+        },
+        faqSchema(d.faqs),
+      ];
+const crumbs = kind === 'city'
+  ? [{ name: 'Cities we serve', href: '/locations' }, { name: d.city, href: `/${entry.id}` }]
+  : [{ name: 'Services', href: '/#services' }, { name: d.title, href: `/${entry.id}` }];
+const waMsg = kind === 'city' ? `Hi Wisely Invest, I'm in ${d.city} and would like investment advice.` : `Hi Wisely Invest, I'd like advice on ${d.title}.`;
+---
+<Base title={d.metaTitle} description={d.metaDescription} schema={schema}>
+  <PageHead h1={d.h1} lead={kind === 'city' ? d.intro : d.summary} eyebrow={kind === 'city' ? `${d.city}, ${d.state}` : 'Service'} crumbs={crumbs}>
+    <div class="btn-row" style="margin-top:20px">
+      <a class="btn btn--primary" href="/book-consultation">{kind === 'city' ? 'Book a free consultation' : d.cta} <span class="arr">→</span></a>
+      <a class="btn btn--whatsapp" href={waLink(waMsg)} rel="noopener">WhatsApp</a>
+      <a class="btn btn--ghost" href={telLink}>Call</a>
+    </div>
+  </PageHead>
+
+  {kind === 'service' && d.highlights.length > 0 && (
+    <section class="section" style="padding-bottom:0">
+      <div class="container highlights" data-reveal>
+        {d.highlights.map((h: string, i: number) => <div><b>{String(i + 1).padStart(2, '0')}</b><span>{h}</span></div>)}
+      </div>
+    </section>
+  )}
+
+  {kind === 'city' && d.audiences.length > 0 && (
+    <section class="section" style="padding-bottom:0">
+      <div class="container">
+        <h2>Who we help in {d.city}</h2>
+        <div class="grid grid-3">
+          {d.audiences.map((a: any) => <div class="card"><h3>{a.title}</h3><p class="muted" style="margin:0">{a.text}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container with-aside">
+      <article class="prose">
+        <Content />
+        {kind === 'city' && (
+          <>
+            <h2>Services for {d.city} investors</h2>
+            <ul>{serviceNav.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+            {d.areas.length > 0 && (<><h2>Areas we serve in and around {d.city}</h2><p>{d.areas.join(' · ')}</p></>)}
+          </>
+        )}
+        <p class="small muted">Last updated {formatDate(d.updated)}. Reviewed by <span class="placeholder">[advisor name, ARN]</span>.</p>
+        <Faq faqs={d.faqs} />
+      </article>
+      <aside class="aside-sticky">
+        {kind === 'service' && headings.filter((h) => h.depth === 2).length > 2 && (
+          <nav class="card toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        {d.tool && (
+          <a class="card" href={d.tool} style="text-decoration:none;color:inherit">
+            <span class="eyebrow">Free tool</span>
+            <strong>Run the numbers</strong>
+            <span class="muted small">Open the calculator →</span>
+          </a>
+        )}
+        <div class="card"><LeadForm compact context={kind === 'city' ? `City: ${d.city}` : `Service: ${d.title}`} heading="Get a call back" /></div>
+        {kind === 'city' && (
+          <div class="card small">
+            <strong>{d.hq ? 'Visit our office' : 'Our office'}</strong>
+            <p style="margin:6px 0 0">{fullAddress}</p>
+            <p style="margin:6px 0 0"><a href={telLink}>{site.phone}</a></p>
+            {!d.hq && <p class="muted" style="margin:6px 0 0">{d.city} clients are served online by video call, WhatsApp and e-KYC.</p>}
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <h2>What clients say</h2>
+        <div class="grid grid-3">
+          {testimonials.slice(0, 3).map((t) => <blockquote class="card"><p>“{t.data.quote}”</p><footer class="small muted">{t.data.name}, {t.data.city} · {t.data.source}</footer></blockquote>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {kind === 'city' && d.hq && (
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Find us in Surat</h2>
+        <iframe title="Map of Wisely Invest office, Vesu, Surat" src={`https://www.google.com/maps?q=${encodeURIComponent(`${site.name}, ${fullAddress}`)}&output=embed`} width="100%" height="360" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      {kind === 'service' && posts.length > 0 && (
+        <div style="margin-bottom:48px">
+          <h2>From the Knowledge Center</h2>
+          <div class="grid grid-3">{posts.map((p) => <PostCard post={p} />)}</div>
+        </div>
+      )}
+      {otherCities.length > 0 && (
+        <div style="margin-bottom:48px">
+          <h2>We also serve</h2>
+          <div class="chips">{otherCities.map((c) => <a class="chip" href={`/${c.id}`}>{c.data.city}</a>)}<a class="chip" href="/locations">All cities</a></div>
+        </div>
+      )}
+      <CtaBand waMessage={waMsg} />
+    </div>
+  </section>
+</Base>

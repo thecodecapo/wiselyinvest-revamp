@@ -1,0 +1,9 @@
+---
+import { site } from '../lib/site';
+---
+<div class="ledger">
+  <div class="ledger__cell"><span class="ledger__v">AMFI</span><span class="ledger__l">Registered · <span class="placeholder">{site.arn}</span></span></div>
+  {site.stats.map((s) => (
+    <div class="ledger__cell"><span class="ledger__v">{s.value === '—' ? <span class="placeholder">00</span> : s.value}</span><span class="ledger__l">{s.label}</span></div>
+  ))}
+</div>

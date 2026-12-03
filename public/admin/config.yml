@@ -1,0 +1,175 @@
+# Decap CMS: edits Markdown/JSON in the GitHub repo and commits them; Render rebuilds on push.
+# Local editing: run `npx decap-server` alongside `npm run dev`, then open http://localhost:4321/admin
+local_backend: true
+
+backend:
+  name: github
+  repo: thecodecapo/wiselyinvest-revamp
+  branch: main
+  # GitHub login needs an OAuth proxy before the CMS works on the live site.
+  # Set base_url to the proxy once deployed (see README > CMS login).
+  # base_url: https://your-oauth-proxy.onrender.com
+
+publish_mode: editorial_workflow
+media_folder: public/images/uploads
+public_folder: /images/uploads
+site_url: https://www.wiselyinvest.com
+display_url: https://www.wiselyinvest.com
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    preview_path: post/{{slug}}
+    sortable_fields: [published, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: SEO title (≤ 60 characters), name: metaTitle, widget: string }
+      - { label: Meta description (≤ 155 characters), name: metaDescription, widget: text }
+      - { label: Excerpt (card summary), name: excerpt, widget: text }
+      - { label: Category, name: category, widget: select, options: [Mutual Funds, SIP, Tax Saving, Financial Planning, Regular Income] }
+      - { label: Author, name: author, widget: string, default: Wisely Invest Research Desk }
+      - { label: Reviewed by (name, ARN), name: reviewedBy, widget: string, required: false }
+      - { label: Published, name: published, widget: datetime, format: YYYY-MM-DD, date_format: DD MMM YYYY, time_format: false }
+      - { label: Last updated, name: updated, widget: datetime, format: YYYY-MM-DD, date_format: DD MMM YYYY, time_format: false, required: false }
+      - { label: Cover image, name: cover, widget: image, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - label: FAQs
+        name: faqs
+        widget: list
+        required: false
+        fields: [{ label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text }]
+      - { label: Body, name: body, widget: markdown }
+
+  - name: services
+    label: Service pages
+    folder: src/content/services
+    create: false
+    delete: false
+    preview_path: "{{slug}}"
+    fields:
+      - { label: Menu title, name: title, widget: string }
+      - { label: H1, name: h1, widget: string }
+      - { label: SEO title, name: metaTitle, widget: string }
+      - { label: Meta description, name: metaDescription, widget: text }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Button text, name: cta, widget: string }
+      - { label: Order, name: order, widget: number }
+      - { label: Calculator link, name: tool, widget: string, required: false }
+      - { label: Highlights, name: highlights, widget: list }
+      - label: FAQs
+        name: faqs
+        widget: list
+        fields: [{ label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text }]
+      - { label: Last updated, name: updated, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: cities
+    label: City pages
+    label_singular: City page
+    folder: src/content/cities
+    create: true
+    slug: "{{fields.slugBase}}"
+    preview_path: "{{slug}}"
+    fields:
+      - { label: "URL (e.g. financial-advisor-in-vadodara)", name: slugBase, widget: string }
+      - { label: City, name: city, widget: string }
+      - { label: State, name: state, widget: select, options: [Gujarat, Maharashtra] }
+      - { label: Head office city, name: hq, widget: boolean, default: false }
+      - { label: Order, name: order, widget: number, default: 99 }
+      - { label: H1, name: h1, widget: string }
+      - { label: SEO title, name: metaTitle, widget: string }
+      - { label: Meta description, name: metaDescription, widget: text }
+      - { label: Intro (must be unique to this city), name: intro, widget: text }
+      - { label: Areas served, name: areas, widget: list }
+      - label: Who we help here
+        name: audiences
+        widget: list
+        fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }]
+      - label: City FAQs
+        name: faqs
+        widget: list
+        fields: [{ label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text }]
+      - { label: Last updated, name: updated, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: testimonials
+    label: Testimonials
+    folder: src/content/testimonials
+    create: true
+    slug: "{{name}}-{{city}}"
+    fields:
+      - { label: Client name (or initials), name: name, widget: string }
+      - { label: City, name: city, widget: string }
+      - { label: Rating, name: rating, widget: number, min: 1, max: 5, default: 5 }
+      - { label: Quote (real reviews only), name: quote, widget: text }
+      - { label: Source, name: source, widget: string, default: Google review }
+
+  - name: team
+    label: Team
+    folder: src/content/team
+    create: true
+    slug: "{{name}}"
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string }
+      - { label: Credentials (e.g. NISM Series V-A, ARN-12345), name: credentials, widget: list }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Order, name: order, widget: number, default: 99 }
+      - { label: Bio, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Business details (NAP, ARN, stats)
+        file: src/data/site.json
+        fields:
+          - { label: Business name, name: name, widget: string }
+          - { label: Legal name, name: legalName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Website URL, name: url, widget: string }
+          - { label: Phone (display), name: phone, widget: string }
+          - { label: Phone (digits for tel link, e.g. +919374726576), name: phoneHref, widget: string }
+          - { label: WhatsApp number (digits only), name: whatsapp, widget: string }
+          - { label: Default WhatsApp message, name: whatsappMessage, widget: string }
+          - { label: Email, name: email, widget: string, required: false }
+          - label: Address
+            name: address
+            widget: object
+            fields:
+              - { label: Street, name: street, widget: string }
+              - { label: City, name: city, widget: string }
+              - { label: State, name: region, widget: string }
+              - { label: PIN code, name: postalCode, widget: string }
+              - { label: Country code, name: country, widget: string }
+          - label: Map coordinates
+            name: geo
+            widget: object
+            fields: [{ label: Latitude, name: lat, widget: number, value_type: float }, { label: Longitude, name: lng, widget: number, value_type: float }]
+          - { label: Opening hours (schema format), name: hours, widget: string }
+          - { label: Opening hours (display), name: hoursText, widget: string }
+          - { label: AMFI ARN, name: arn, widget: string }
+          - { label: EUIN, name: euin, widget: string, required: false }
+          - { label: In business since, name: since, widget: string }
+          - label: Stats
+            name: stats
+            widget: list
+            fields: [{ label: Value, name: value, widget: string }, { label: Label, name: label, widget: string }]
+          - label: Social links
+            name: social
+            widget: object
+            fields:
+              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: Google Business Profile, name: googleBusiness, widget: string, required: false }
+          - { label: Lead form endpoint (leave empty to send leads to WhatsApp), name: formEndpoint, widget: string, required: false }
+          - { label: GA4 ID, name: gaId, widget: string, required: false }
+          - { label: Google Tag Manager ID, name: gtmId, widget: string, required: false }

@@ -1,0 +1,10 @@
+---
+import { formatDate } from '../lib/site';
+const { post } = Astro.props as { post: any };
+---
+<a class="card post-card" href={`/post/${post.id}`}>
+  <span class="tag">{post.data.category}</span>
+  <h3>{post.data.title}</h3>
+  <p class="muted small">{post.data.excerpt}</p>
+  <span class="small muted" style="margin-top:auto">Updated {formatDate(post.data.updated ?? post.data.published)}</span>
+</a>

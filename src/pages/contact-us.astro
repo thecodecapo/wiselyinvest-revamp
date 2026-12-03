@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site, fullAddress, telLink, waLink } from '../lib/site';
+---
+<Base title="Contact Wisely Invest | Financial Advisor in Surat" description={`Call ${site.phone}, WhatsApp or visit our office in Vesu, Surat. Book a free portfolio review with an AMFI-registered mutual fund distributor.`}>
+  <PageHead h1="Contact Wisely Invest, Financial Advisor in Surat" lead="Call, WhatsApp or visit us in Vesu. Clients outside Surat can work with us entirely online." crumbs={[{ name: 'Contact', href: '/contact-us' }]} />
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="stack">
+        <div class="card">
+          <h2 style="font-size:1.3rem">Visit or call</h2>
+          <address style="font-style:normal">
+            <strong>{site.name}</strong><br />{fullAddress}
+          </address>
+          <p style="margin-top:12px"><strong>Phone:</strong> <a href={telLink}>{site.phone}</a><br />
+          {site.email ? <><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a><br /></> : <><strong>Email:</strong> <span class="placeholder">add email</span><br /></>}
+          <strong>Hours:</strong> {site.hoursText}</p>
+          <div class="btn-row">
+            <a class="btn btn--brand" href={telLink}>Call now</a>
+            <a class="btn btn--whatsapp" href={waLink()} rel="noopener">WhatsApp</a>
+            <a class="btn btn--ghost" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${site.name}, ${fullAddress}`)}`} rel="noopener">Directions</a>
+          </div>
+        </div>
+        <iframe title="Map of Wisely Invest office, Vesu, Surat" src={`https://www.google.com/maps?q=${encodeURIComponent(`${site.name}, ${fullAddress}`)}&output=embed`} width="100%" height="320" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="card"><LeadForm context="Contact page" heading="Send us a message" /></div>
+    </div>
+  </section>
+</Base>

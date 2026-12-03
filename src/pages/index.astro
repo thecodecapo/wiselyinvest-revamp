@@ -1,0 +1,219 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import PostCard from '../components/PostCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqSchema, site, telLink, waLink } from '../lib/site';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('posts', (p) => !p.data.draft))
+  .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
+  .slice(0, 3);
+const testimonials = await getCollection('testimonials');
+const tickerCities = ['Surat', 'Ahmedabad', 'Mumbai', 'Pune', 'Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane', 'Gandhinagar', 'Navsari', 'Bharuch'];
+
+const faqs = [
+  { q: 'How much does a consultation cost?', a: 'Your first consultation and portfolio review are free. As a mutual fund distributor we are paid a commission by fund houses through regular plans; we explain this upfront and on our Disclosures page.' },
+  { q: 'Do I need to visit your office?', a: 'No. Surat clients can visit us in Vesu, and clients anywhere in Gujarat and Maharashtra can complete everything online, by video call, WhatsApp and Aadhaar e-KYC.' },
+  { q: 'How much do I need to start investing?', a: 'You can start a SIP from ₹500 a month in most mutual funds. Portfolio Management Services require a minimum of ₹50 lakh under SEBI rules.' },
+  { q: 'Can you review funds I already hold?', a: 'Yes. Share your Consolidated Account Statement (CAS) and we will review overlap, performance and fit with your goals, at no cost.' },
+];
+---
+<Base
+  title="Financial Advisor & Mutual Fund Distributor in Surat | Wisely Invest"
+  description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement plans for investors across Gujarat and Maharashtra."
+  schema={[faqSchema(faqs)]}
+>
+  <!-- HERO: the page's argument is compounding, so the hero *is* a compounding machine -->
+  <section class="hero">
+    <div class="hero__rule" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div>
+        <h1 class="hero__h1">Financial advisor &amp; mutual fund distributor in Surat</h1>
+        <p class="hero__display">Small SIPs.<br /><em>Serious</em> <span class="hl">wealth.</span></p>
+        <p class="hero__sub">Goal-based mutual fund plans for families, professionals and business owners across Gujarat and Maharashtra, with a real person on the other end of the phone.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
+        </div>
+      </div>
+
+      <div class="grow" id="grow" aria-label="SIP growth preview">
+        <label class="grow__label" for="grow-amt">If you invest every month</label>
+        <output class="grow__amt" id="grow-amt-out">₹10,000 <span>/ month</span></output>
+        <input id="grow-amt" type="range" min="500" max="100000" step="500" value="10000" />
+        <div class="grow__years" role="group" aria-label="Years">
+          {[5, 10, 15, 20, 25].map((y) => <button type="button" data-y={y} aria-pressed={y === 15 ? 'true' : 'false'}>{y} yrs</button>)}
+        </div>
+        <svg class="grow__chart" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="growFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb020" stop-opacity=".45" /><stop offset="1" stop-color="#ffb020" stop-opacity="0" /></linearGradient></defs>
+          <path class="area" d="" /><path class="base" d="" /><path class="line" d="" />
+        </svg>
+        <div class="grow__out" aria-live="polite">
+          <div class="mine"><span class="grow__label">You put in</span><strong data-g="inv">–</strong></div>
+          <div><span class="grow__label">Could grow to*</span><strong data-g="fv">–</strong></div>
+        </div>
+        <p class="grow__fine">*Illustration at an assumed 12% a year. Not a promise: mutual funds are subject to market risks. <a href="/tools/sip-calculator" style="color:#ffd27a">Full calculator →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[...tickerCities, ...tickerCities].map((c) => <span>{c}</span>)}
+    </div>
+  </div>
+
+  <section class="section" style="padding-bottom:0">
+    <div class="container" data-reveal><TrustStrip /></div>
+  </section>
+
+  <!-- SERVICES as an editorial index, not a card grid -->
+  <section class="section" id="services">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow">The index</span>
+        <h2>Six ways we <em>grow</em> your money.</h2>
+        <p class="lead" style="margin-bottom:40px">Every plan starts with what you’re saving for. The product comes second.</p>
+      </div>
+      <ol class="svc-list" data-reveal>
+        {services.map((s) => (
+          <li>
+            <a href={`/${s.id}`}>
+              <span class="svc-list__t">{s.data.title}</span>
+              <span class="svc-list__d">{s.data.summary}</span>
+              <span class="svc-list__go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="section section--indigo" style="overflow:hidden">
+    <img class="facet" src="/images/logo-mark.svg" alt="" width="420" height="420" aria-hidden="true" />
+    <div class="container" style="position:relative">
+      <span class="eyebrow">Since {site.since} · Vesu, Surat</span>
+      <p class="manifesto" data-reveal>Apps sell you funds.<br />We sit with you and <em>keep the books</em>, for years.</p>
+      <div class="pillars" data-reveal>
+        <div><b>01</b><p><strong>Need-based, not product-led</strong>Each goal gets its own plan and its own funds.</p></div>
+        <div><b>02</b><p><strong>Service after the sale</strong>KYC, nominations, switches and redemptions, handled.</p></div>
+        <div><b>03</b><p><strong>Reviewed every year</strong>And a call whenever markets, or your life, change.</p></div>
+        <div><b>04</b><p><strong>In your language</strong>English, ગુજરાતી or हिन्दी. Plain words, always.</p></div>
+      </div>
+      <div class="btn-row" style="margin-top:40px">
+        <a class="btn btn--marigold" href="/about">Meet the team <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href={waLink()} rel="noopener">Say hello on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITIES as giant type -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:end;margin-bottom:32px" data-reveal>
+        <div>
+          <span class="eyebrow">Where we work</span>
+          <h2>Rooted in Surat. <em>Reaching</em> two states.</h2>
+        </div>
+        <p class="lead">Meet us in Vesu, or do everything online with video calls and Aadhaar e-KYC from anywhere in Gujarat or Maharashtra.</p>
+      </div>
+      <div class="cities" data-reveal>
+        {cities.map((c) => (
+          <a class="city" href={`/${c.id}`}>
+            <span class="city__n">{c.data.city}</span>
+            <span class="city__s">{c.data.hq && <b>Head office</b>}{c.data.state}</span>
+          </a>
+        ))}
+      </div>
+      <div class="city-more">
+        {['Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane'].map((c) => <span class="chip" style="cursor:default">{c}</span>)}
+        <a class="chip" href="/locations">All cities →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS as stickers -->
+  <section class="section section--alt">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow">Free tools</span>
+        <h2>Do the maths <em>before</em> the meeting.</h2>
+        <p class="lead" style="margin-bottom:48px">Private calculators. Nothing you type leaves your phone.</p>
+      </div>
+      <div class="tools">
+        <a class="tool" href="/tools/sip-calculator"><span class="tool__tag">MOST USED</span><span class="tool__t">SIP calculator</span><span>With yearly step-up →</span></a>
+        <a class="tool" href="/tools/lumpsum-vs-sip-calculator"><span class="tool__t">Lump sum <em>vs</em> SIP</span><span>Bonus or sale proceeds? →</span></a>
+        <a class="tool" href="/tools/tax-saving-calculator"><span class="tool__tag">NEW ACT</span><span class="tool__t">ELSS tax saver</span><span>Section 123 (ex-80C) →</span></a>
+      </div>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>What clients say</h2>
+        <div class="grid grid-3">
+          {testimonials.slice(0, 3).map((t) => <blockquote class="card"><p>“{t.data.quote}”</p><footer class="small muted">{t.data.name}, {t.data.city}</footer></blockquote>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:end;margin-bottom:32px" data-reveal>
+        <div><span class="eyebrow">Knowledge Center</span><h2>Read before you <em>invest.</em></h2></div>
+        <p><a class="btn btn--ghost" href="/blog">All articles <span class="arr">→</span></a></p>
+      </div>
+      <div class="grid grid-3">{posts.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container with-aside">
+      <Faq faqs={faqs} heading="Questions, answered" />
+      <div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><CtaBand /></div>
+  </section>
+
+  <script>
+    import { inr } from '../lib/calc';
+    const root = document.getElementById('grow')!;
+    const amt = root.querySelector<HTMLInputElement>('#grow-amt')!;
+    const out = root.querySelector('#grow-amt-out')!;
+    const area = root.querySelector('.area')!, line = root.querySelector('.line')!, base = root.querySelector('.base')!;
+    let years = 15;
+    const r = 0.12 / 12;
+    const short = (n: number) => n >= 1e7 ? `₹${(n / 1e7).toFixed(2)} Cr` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1)} L` : inr(n);
+    const draw = () => {
+      const m = Number(amt.value), n = years * 12;
+      const vals: number[] = []; let fv = 0;
+      for (let i = 1; i <= n; i++) { fv = (fv + m) * (1 + r); vals.push(fv); }
+      const max = vals[vals.length - 1];
+      const pt = (i: number, v: number) => `${(i / (n - 1)) * 300},${126 - (v / max) * 116}`;
+      const pts = vals.map((v, i) => pt(i, v));
+      line.setAttribute('d', 'M' + pts.join(' L'));
+      area.setAttribute('d', `M0,130 L${pts.join(' L')} L300,130 Z`);
+      base.setAttribute('d', `M0,126 L300,${126 - ((m * n) / max) * 116}`);
+      out.innerHTML = `${inr(m)} <span>/ month</span>`;
+      root.querySelector('[data-g=inv]')!.textContent = short(m * n);
+      root.querySelector('[data-g=fv]')!.textContent = short(max);
+    };
+    amt.addEventListener('input', draw);
+    root.querySelectorAll<HTMLButtonElement>('[data-y]').forEach((b) => b.addEventListener('click', () => {
+      years = Number(b.dataset.y);
+      root.querySelectorAll('[data-y]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      draw();
+    }));
+    draw();
+  </script>
+</Base>

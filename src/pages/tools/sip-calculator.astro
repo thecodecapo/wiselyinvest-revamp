@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { faqSchema } from '../../lib/site';
+const faqs = [
+  { q: 'How is SIP maturity calculated?', a: 'We use the future value of a series of monthly investments, compounded monthly at the expected annual return divided by 12, with each instalment invested at the start of the month. With a step-up, the monthly amount increases by the chosen percentage every 12 months.' },
+  { q: 'What return should I assume?', a: 'Use a conservative figure. Equity mutual funds have historically delivered higher long-term returns than debt, with large ups and downs along the way. Try 10% to 12% for diversified equity and 6% to 7% for debt as illustrations, not promises.' },
+  { q: 'Is the result guaranteed?', a: 'No. Mutual fund returns are market-linked. The calculator shows an illustration based on a constant return, which real markets never deliver.' },
+];
+---
+<Base title="SIP Calculator with Step-Up | Monthly SIP Returns" description="Free SIP calculator with annual step-up. See how much your monthly SIP could grow to, how much you invest and the estimated gains." schema={[faqSchema(faqs), { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'SIP Calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }]}>
+  <PageHead h1="SIP Calculator" lead="See what a monthly SIP could grow to, with an optional yearly step-up." crumbs={[{ name: 'Calculators', href: '/tools' }, { name: 'SIP Calculator', href: '/tools/sip-calculator' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="calc" id="sip">
+        <div>
+          <div class="calc__field"><label for="amt">Monthly investment <output data-for="amt"></output></label><input type="range" id="amt" min="500" max="200000" step="500" value="10000" /></div>
+          <div class="calc__field"><label for="rate">Expected return (% a year) <output data-for="rate"></output></label><input type="range" id="rate" min="1" max="20" step="0.5" value="12" /></div>
+          <div class="calc__field"><label for="yrs">Time period (years) <output data-for="yrs"></output></label><input type="range" id="yrs" min="1" max="40" step="1" value="15" /></div>
+          <div class="calc__field"><label for="step">Annual step-up (%) <output data-for="step"></output></label><input type="range" id="step" min="0" max="25" step="1" value="10" /></div>
+        </div>
+        <div class="calc__result" aria-live="polite">
+          <span class="muted">Estimated value</span>
+          <span class="calc__big" data-out="fv">–</span>
+          <div class="bar" aria-hidden="true"><span data-out="bar"></span></div>
+          <div class="calc__rows">
+            <div><span>Total invested</span><strong data-out="inv">–</strong></div>
+            <div><span>Estimated gains</span><strong data-out="gain">–</strong></div>
+          </div>
+          <p class="small muted" style="margin-top:14px">Cream: your money. Gold: estimated gains. Illustration only, assuming a constant return.</p>
+          <a class="btn btn--primary" href="/book-consultation" style="margin-top:8px">Get a plan for this goal</a>
+        </div>
+      </div>
+      <div class="with-aside" style="margin-top:56px"><Faq faqs={faqs} /><div></div></div>
+      <div style="margin-top:40px"><CtaBand /></div>
+    </div>
+  </section>
+  <script>
+    import { inr, bindCalc } from '../../lib/calc';
+    bindCalc('#sip', { amt: inr, rate: (v) => v + '%', yrs: (v) => v + ' yrs', step: (v) => v + '%' }, ({ amt, rate, yrs, step }) => {
+      const r = rate / 100 / 12;
+      let fv = 0, inv = 0, m = amt;
+      for (let i = 0; i < yrs * 12; i++) {
+        if (i > 0 && i % 12 === 0) m = m * (1 + step / 100);
+        fv = (fv + m) * (1 + r);
+        inv += m;
+      }
+      return { fv: inr(fv), inv: inr(inv), gain: inr(fv - inv), bar: (inv / fv) * 100 };
+    });
+  </script>
+</Base>

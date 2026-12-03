@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+const byState = ['Gujarat', 'Maharashtra'].map((s) => ({ state: s, cities: cities.filter((c) => c.data.state === s) }));
+const upcoming: Record<string, string[]> = { Gujarat: ['Vadodara', 'Rajkot', 'Gandhinagar', 'Bharuch', 'Navsari'], Maharashtra: ['Nagpur', 'Nashik', 'Thane', 'Navi Mumbai'] };
+---
+<Base title="Cities We Serve in Gujarat & Maharashtra" description="Wisely Invest serves mutual fund and SIP investors across Gujarat and Maharashtra from our Surat office, in person and online.">
+  <PageHead h1="Mutual Fund Distributor Serving Gujarat and Maharashtra" lead="Our office is in Vesu, Surat. Clients in other cities work with us online through video calls, WhatsApp and Aadhaar e-KYC." crumbs={[{ name: 'Cities we serve', href: '/locations' }]} />
+  <section class="section">
+    <div class="container stack">
+      {byState.map((g) => (
+        <div style="margin-bottom:40px">
+          <h2>{g.state}</h2>
+          <div class="grid grid-4">
+            {g.cities.map((c) => (
+              <a class="card" href={`/${c.id}`} style="text-decoration:none;color:inherit">
+                <h3>{c.data.city}</h3><span class="muted small">{c.data.intro.slice(0, 110)}…</span>
+              </a>
+            ))}
+          </div>
+          <p class="muted small" style="margin-top:12px">We also serve investors in {upcoming[g.state].join(', ')} and across {g.state}.</p>
+        </div>
+      ))}
+      <CtaBand heading="Don't see your city?" text="We work with investors anywhere in Gujarat and Maharashtra online. Book a free call and we'll take it from there." />
+    </div>
+  </section>
+</Base>

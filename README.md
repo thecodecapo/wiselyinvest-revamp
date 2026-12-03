@@ -1,1 +1,56 @@
 # Wisely Invest website
+
+Astro static site with Decap CMS, deployed to Render. Replaces the Wix site at wiselyinvest.com.
+The structure follows the SEO audit and the Gujarat + Maharashtra local SEO playbook (Nov 2026).
+
+## Run it
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+npm run build        # outputs dist/
+```
+
+Edit content locally in the CMS: run `npx decap-server` in a second terminal, then open http://localhost:4321/admin.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Business details (NAP, ARN, stats, form endpoint, GTM) | `src/data/site.json` (CMS: Site settings) |
+| Service pillar pages (`/sip`, `/mutual-funds`…) | `src/content/services/*.md` |
+| City landing pages (`/financial-advisor-in-surat`…) | `src/content/cities/*.md` |
+| Blog posts (`/post/{slug}`, old Wix slugs kept) | `src/content/posts/*.md` |
+| Testimonials, team | `src/content/testimonials`, `src/content/team` |
+| Design tokens (colours, type, radius) | `:root` in `src/styles/global.css` |
+| Redirects and headers | `render.yaml` |
+
+Front-matter is validated at build time (`src/content.config.ts`): SEO titles over 60 characters or descriptions over 160 fail the build.
+
+## Applying the Claude Design system
+
+Components only read the CSS variables in `:root`. Swap those values (and the font link in `src/layouts/Base.astro`) first; then adjust component styles in `global.css` where the design changes layout.
+
+## Deploying on Render
+
+1. In Render: **New > Blueprint**, pick this repo. `render.yaml` creates a static site that builds `main`, with PR previews on.
+2. DNS stays on Wix until the demo is approved. To launch: add `www.wiselyinvest.com` as a custom domain in Render, then point DNS (Cloudflare) at it.
+3. After launch: submit `https://www.wiselyinvest.com/sitemap-index.xml` in Search Console and set the target country to India.
+4. Check that `/sip` (no trailing slash) serves the page directly on Render; canonicals and the sitemap use no trailing slash.
+
+## CMS login on the live site
+
+Decap's GitHub backend needs an OAuth handler. Options: a small OAuth proxy on Render (for example `decap-proxy`), or a hosted service such as DecapBridge. Once set up, add its URL as `backend.base_url` in `public/admin/config.yml`. Until then, edit locally with `decap-server` or directly in GitHub.
+
+## Lead form
+
+`formEndpoint` in site settings is empty, so forms open WhatsApp with the lead's details pre-filled. Point it at any JSON endpoint (Formspree, a Google Apps Script, a CRM webhook) to receive submissions directly; the form then redirects to `/thank-you`.
+Calls, WhatsApp clicks and form submissions push `lead_click` / `lead_submit` events to `dataLayer` for GTM/GA4 once `gtmId` is set.
+
+## Before launch (placeholders highlighted in yellow on the site)
+
+- AMFI ARN, EUIN, real stats, email, team profiles, testimonials (real ones only)
+- Confirm address: the Wix contact page says SNS Platina, Vesu; the Wix schema says City Light Road. Use one everywhere.
+- Logo files (current site has green-background and black-background PNGs; the wordmark here is a placeholder)
+- Legal review of `/disclosures`, `/termsandconditions`, `/privacy-policy`
+- Blog migration: see `docs/blog-migration.md`
