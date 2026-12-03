@@ -40,7 +40,16 @@ Components only read the CSS variables in `:root`. Swap those values (and the fo
 
 ## CMS login on the live site
 
-Decap's GitHub backend needs an OAuth handler. Options: a small OAuth proxy on Render (for example `decap-proxy`), or a hosted service such as DecapBridge. Once set up, add its URL as `backend.base_url` in `public/admin/config.yml`. Until then, edit locally with `decap-server` or directly in GitHub.
+`/admin` signs in with GitHub through a tiny OAuth service in `oauth/` (deployed by the Blueprint as `wiselyinvest-cms-auth`).
+
+1. GitHub > Settings > Developer settings > OAuth Apps > **New OAuth App**
+   - Homepage URL: your site URL (e.g. `https://wiselyinvest.onrender.com`)
+   - Authorization callback URL: `https://wiselyinvest-cms-auth.onrender.com/callback`
+2. In Render, open `wiselyinvest-cms-auth` > Environment and set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (from the OAuth App) and `ALLOWED_ORIGIN` (the site URL, comma-separate several).
+3. If Render gives the auth service a different URL, update `backend.base_url` in `public/admin/config.yml` and the callback URL in the OAuth App.
+
+The free Render plan sleeps when idle, so the first login of the day can take ~30 seconds.
+Locally you can skip all this: run `npx decap-server` next to `npm run dev`.
 
 ## Lead form
 
