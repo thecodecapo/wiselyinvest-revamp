@@ -2,23 +2,20 @@
 import Logo from './Logo.astro';
 import { services, tools } from '../data/nav';
 import { telLink, site } from '../lib/site';
+import { getCollection } from 'astro:content';
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
 ---
 <header class="site-header">
   <div class="container site-header__bar">
     <Logo />
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">
+    <nav class="nav" aria-label="Main">
       <details>
         <summary>Services</summary>
-        <div class="nav__menu">
-          {services.map((s) => <a href={s.href}>{s.label}</a>)}
-        </div>
+        <div class="nav__menu">{services.map((s) => <a href={s.href}>{s.label}</a>)}</div>
       </details>
       <details>
         <summary>Calculators</summary>
-        <div class="nav__menu">
-          {tools.map((s) => <a href={s.href}>{s.label}</a>)}
-        </div>
+        <div class="nav__menu">{tools.map((s) => <a href={s.href}>{s.label}</a>)}</div>
       </details>
       <a href="/locations">Cities</a>
       <a href="/blog">Learn</a>
@@ -28,6 +25,21 @@ import { telLink, site } from '../lib/site';
     <div class="header-cta">
       <a class="btn btn--ghost" href={telLink} aria-label={`Call ${site.phone}`}>Call</a>
       <a class="btn btn--primary" href="/book-consultation">Free portfolio review</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu-sheet"><span class="menu-toggle__icon" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
 </header>
+<div class="menu-sheet" id="menu-sheet" aria-label="Site menu">
+  <ul class="menu-sheet__big">
+    <li><a href="/sip">Start a SIP</a></li>
+    <li><a href="/tax-planning">Save tax</a></li>
+    <li><a href="/retirement-planning">Plan retirement</a></li>
+    <li><a href="/book-consultation">Free review</a></li>
+  </ul>
+  <div class="menu-sheet__cols">
+    <div><h2>Services</h2><ul>{services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul></div>
+    <div><h2>Cities</h2><ul>{cities.map((c) => <li><a href={`/${c.id}`}>{c.data.city}</a></li>)}<li><a href="/locations">All cities</a></li></ul></div>
+    <div><h2>Tools</h2><ul>{tools.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul></div>
+    <div><h2>Wisely Invest</h2><ul><li><a href="/blog">Knowledge Center</a></li><li><a href="/about">About</a></li><li><a href="/contact-us">Contact</a></li></ul></div>
+  </div>
+</div>

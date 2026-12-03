@@ -8,15 +8,15 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
+    <p class="footer-big" aria-hidden="true">Invest <em>wisely.</em></p>
     <div class="footer-grid">
       <div>
-        <Logo inverse />
-        <p style="margin-top:14px">{site.tagline}.</p>
+        <Logo />
+        <p style="margin-top:14px;max-width:36ch">{site.tagline}.</p>
         <address style="font-style:normal">
-          <strong>{site.name}</strong><br />
+          <strong style="color:#fff">{site.name}</strong><br />
           {fullAddress}<br />
-          <a href={telLink}>{site.phone}</a><br />
-          <a href={waLink()} rel="noopener">Chat on WhatsApp</a>
+          <a href={telLink}>{site.phone}</a> · <a href={waLink()} rel="noopener">WhatsApp</a>
           {site.email && <><br /><a href={`mailto:${site.email}`}>{site.email}</a></>}
         </address>
         <p class="small" style="margin-top:10px">{site.hoursText}</p>

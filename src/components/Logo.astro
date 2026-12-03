@@ -1,8 +1,7 @@
 ---
-// Placeholder wordmark. Swap /images/logo.svg for the real logo files when supplied.
-const { inverse = false } = Astro.props as { inverse?: boolean };
+// Placeholder mark: a faceted diamond (Surat) in sindoor red. Swap for the real logo when supplied.
 ---
-<a href="/" class="logo" aria-label="Wisely Invest home" style={inverse ? 'color:#fff' : ''}>
-  <img src="/images/logo-mark.svg" alt="" width="34" height="34" class="logo__mark" />
-  <span>Wisely Invest</span>
+<a href="/" class="logo" aria-label="Wisely Invest home">
+  <img src="/images/logo-mark.svg" alt="" width="30" height="30" class="logo__mark" />
+  <span class="logo__word">Wisely <i>Invest</i></span>
 </a>

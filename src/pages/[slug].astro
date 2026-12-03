@@ -54,16 +54,16 @@ const waMsg = kind === 'city' ? `Hi Wisely Invest, I'm in ${d.city} and would li
 <Base title={d.metaTitle} description={d.metaDescription} schema={schema}>
   <PageHead h1={d.h1} lead={kind === 'city' ? d.intro : d.summary} eyebrow={kind === 'city' ? `${d.city}, ${d.state}` : 'Service'} crumbs={crumbs}>
     <div class="btn-row" style="margin-top:20px">
-      <a class="btn btn--primary" href="/book-consultation">{kind === 'city' ? 'Book a free consultation' : d.cta}</a>
+      <a class="btn btn--primary" href="/book-consultation">{kind === 'city' ? 'Book a free consultation' : d.cta} <span class="arr">→</span></a>
       <a class="btn btn--whatsapp" href={waLink(waMsg)} rel="noopener">WhatsApp</a>
-      <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
+      <a class="btn btn--ghost" href={telLink}>Call</a>
     </div>
   </PageHead>
 
   {kind === 'service' && d.highlights.length > 0 && (
     <section class="section" style="padding-bottom:0">
-      <div class="container grid grid-4">
-        {d.highlights.map((h: string) => <div class="card"><span class="icon-badge" aria-hidden="true">✓</span><p style="margin:0;font-weight:600">{h}</p></div>)}
+      <div class="container highlights" data-reveal>
+        {d.highlights.map((h: string, i: number) => <div><b>{String(i + 1).padStart(2, '0')}</b><span>{h}</span></div>)}
       </div>
     </section>
   )}

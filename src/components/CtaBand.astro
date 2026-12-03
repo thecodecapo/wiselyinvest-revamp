@@ -2,19 +2,19 @@
 import { waLink } from '../lib/site';
 interface Props { heading?: string; text?: string; cta?: string; waMessage?: string }
 const {
-  heading = 'Get a free portfolio review',
-  text = 'Share your goals and current investments. We will show you what to keep, what to change and how much to invest each month. No cost, no obligation.',
+  heading,
+  text = 'Share your goals and what you hold today. We’ll show you what to keep, what to change and how much to invest each month. No cost, no obligation.',
   cta = 'Book my free review',
   waMessage,
 } = Astro.props;
 ---
-<div class="cta-band">
+<div class="cta-band" data-reveal>
   <div>
-    <h2>{heading}</h2>
+    {heading ? <h2>{heading}</h2> : <h2>Let’s open your <em>ledger.</em> Free.</h2>}
     <p>{text}</p>
   </div>
   <div class="btn-row">
-    <a class="btn btn--primary" href="/book-consultation">{cta}</a>
+    <a class="btn btn--primary" href="/book-consultation">{cta} <span class="arr">→</span></a>
     <a class="btn btn--whatsapp" href={waLink(waMessage)} rel="noopener">WhatsApp us</a>
   </div>
 </div>
