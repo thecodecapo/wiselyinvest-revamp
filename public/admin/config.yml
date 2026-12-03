@@ -6,9 +6,9 @@ backend:
   name: github
   repo: thecodecapo/wiselyinvest-revamp
   branch: main
-  # GitHub login needs an OAuth proxy before the CMS works on the live site.
-  # Set base_url to the proxy once deployed (see README > CMS login).
-  # base_url: https://your-oauth-proxy.onrender.com
+  # GitHub login goes through the small OAuth service in /oauth (render.yaml: wiselyinvest-cms-auth).
+  base_url: https://wiselyinvest-cms-auth.onrender.com
+  auth_endpoint: auth
 
 publish_mode: editorial_workflow
 media_folder: public/images/uploads

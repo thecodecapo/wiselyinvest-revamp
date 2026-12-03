@@ -1,5 +1,21 @@
 # Render Blueprint: static site built from this repo.
 services:
+  # GitHub login for the CMS at /admin. Needs a GitHub OAuth App; see README > CMS login.
+  - type: web
+    name: wiselyinvest-cms-auth
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: oauth
+    buildCommand: "true"
+    startCommand: node server.mjs
+    envVars:
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
   - type: web
     name: wiselyinvest
     runtime: static
