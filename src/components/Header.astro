@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import { services, tools } from '../data/nav';
+import { telLink, site } from '../lib/site';
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <Logo />
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details>
+        <summary>Services</summary>
+        <div class="nav__menu">
+          {services.map((s) => <a href={s.href}>{s.label}</a>)}
+        </div>
+      </details>
+      <details>
+        <summary>Calculators</summary>
+        <div class="nav__menu">
+          {tools.map((s) => <a href={s.href}>{s.label}</a>)}
+        </div>
+      </details>
+      <a href="/locations">Cities</a>
+      <a href="/blog">Learn</a>
+      <a href="/about">About</a>
+      <a href="/contact-us">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn--ghost" href={telLink} aria-label={`Call ${site.phone}`}>Call</a>
+      <a class="btn btn--primary" href="/book-consultation">Free portfolio review</a>
+    </div>
+  </div>
+</header>

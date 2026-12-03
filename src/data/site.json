@@ -1,0 +1,38 @@
+{
+  "name": "Wisely Invest",
+  "legalName": "Wisely Invest",
+  "tagline": "Mutual fund and SIP advice for families and business owners in Gujarat and Maharashtra",
+  "url": "https://www.wiselyinvest.com",
+  "phone": "+91 93747 26576",
+  "phoneHref": "+919374726576",
+  "whatsapp": "919374726576",
+  "whatsappMessage": "Hi Wisely Invest, I'd like advice on SIP and mutual funds.",
+  "email": "",
+  "address": {
+    "street": "403, SNS Platina, 4th Floor, near Reliance Smart Bazaar, Vesu",
+    "city": "Surat",
+    "region": "Gujarat",
+    "postalCode": "395007",
+    "country": "IN"
+  },
+  "geo": { "lat": 21.1418, "lng": 72.7709 },
+  "hours": "Mo-Sa 10:00-19:00",
+  "hoursText": "Monday to Saturday, 10 AM to 7 PM",
+  "arn": "ARN-XXXXXX",
+  "euin": "",
+  "since": "2018",
+  "stats": [
+    { "value": "—", "label": "Crores under advice" },
+    { "value": "—", "label": "Years of experience" },
+    { "value": "—", "label": "Clients served" }
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/wiselyinvestsurat/",
+    "linkedin": "",
+    "instagram": "",
+    "googleBusiness": ""
+  },
+  "formEndpoint": "",
+  "gaId": "",
+  "gtmId": ""
+}

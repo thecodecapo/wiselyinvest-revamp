@@ -1,0 +1,9 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <PageHead h1={frontmatter.title} crumbs={[{ name: frontmatter.title, href: Astro.url.pathname }]} />
+  <section class="section"><div class="container prose"><slot /></div></section>
+</Base>

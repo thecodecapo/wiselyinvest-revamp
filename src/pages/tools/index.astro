@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { tools } from '../../data/nav';
+const blurbs: Record<string, string> = {
+  '/tools/sip-calculator': 'What your monthly SIP could grow to, with an annual step-up.',
+  '/tools/lumpsum-vs-sip-calculator': 'Invest a sum now or spread it out? Compare both.',
+  '/tools/tax-saving-calculator': 'How much tax ELSS saves you under the old regime.',
+};
+---
+<Base title="Free Investment Calculators" description="Free SIP, lump sum vs SIP and ELSS tax-saving calculators for Indian investors.">
+  <PageHead h1="Free Investment Calculators" lead="Quick, private calculators. Nothing you enter leaves your browser." crumbs={[{ name: 'Calculators', href: '/tools' }]} />
+  <section class="section"><div class="container grid grid-3">
+    {tools.map((t) => <a class="card" href={t.href} style="text-decoration:none;color:inherit"><h3>{t.label}</h3><p class="muted">{blurbs[t.href]}</p><span class="card__link">Open calculator</span></a>)}
+  </div></section>
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<Base title="Lump Sum vs SIP Calculator" description="Compare investing a lump sum today with spreading the same amount through a monthly SIP. See the estimated value of each over your time period.">
+  <PageHead h1="Lump Sum vs SIP Calculator" lead="Have a sum to invest? Compare putting it all in now with spreading it out through a monthly SIP." crumbs={[{ name: 'Calculators', href: '/tools' }, { name: 'Lump Sum vs SIP', href: '/tools/lumpsum-vs-sip-calculator' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="calc" id="lvs">
+        <div>
+          <div class="calc__field"><label for="total">Amount to invest <output data-for="total"></output></label><input type="range" id="total" min="50000" max="10000000" step="50000" value="1200000" /></div>
+          <div class="calc__field"><label for="months">Spread SIP over (months) <output data-for="months"></output></label><input type="range" id="months" min="3" max="60" step="1" value="12" /></div>
+          <div class="calc__field"><label for="rate">Expected return (% a year) <output data-for="rate"></output></label><input type="range" id="rate" min="1" max="20" step="0.5" value="12" /></div>
+          <div class="calc__field"><label for="yrs">Hold for (years) <output data-for="yrs"></output></label><input type="range" id="yrs" min="1" max="30" step="1" value="10" /></div>
+        </div>
+        <div class="calc__result" aria-live="polite">
+          <div class="calc__rows">
+            <div><span>Lump sum today</span><strong data-out="ls">–</strong></div>
+            <div><span>SIP over <span data-out="m">–</span> months</span><strong data-out="sip">–</strong></div>
+            <div><span>Difference</span><strong data-out="diff">–</strong></div>
+          </div>
+          <p class="small muted" style="margin-top:14px">At a constant return, a lump sum always ends higher because all the money is invested longer. In real markets, a SIP or STP reduces the risk of investing everything just before a fall. While waiting, the SIP balance is assumed to earn nothing here; in practice it would sit in a liquid fund via an STP.</p>
+          <a class="btn btn--primary" href="/book-consultation">Ask us how to deploy it</a>
+        </div>
+      </div>
+      <div style="margin-top:56px"><CtaBand heading="Got a bonus, sale proceeds or maturity amount?" text="We'll help you decide between a lump sum and a Systematic Transfer Plan based on your goal and today's markets." /></div>
+    </div>
+  </section>
+  <script>
+    import { inr, bindCalc } from '../../lib/calc';
+    bindCalc('#lvs', { total: inr, months: (v) => String(v), rate: (v) => v + '%', yrs: (v) => v + ' yrs' }, ({ total, months, rate, yrs }) => {
+      const r = rate / 100 / 12, n = yrs * 12;
+      const ls = total * Math.pow(1 + r, n);
+      const m = Math.min(months, n), inst = total / m;
+      let v = 0;
+      for (let i = 0; i < m; i++) v = (v + inst) * (1 + r);
+      v = v * Math.pow(1 + r, n - m);
+      return { ls: inr(ls), sip: inr(v), diff: inr(ls - v), m: String(m) };
+    });
+  </script>
+</Base>

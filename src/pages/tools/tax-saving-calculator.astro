@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<Base title="ELSS Tax Saving Calculator (Old Regime)" description="Estimate how much tax you save by investing in ELSS and other deductions up to ₹1.5 lakh under the old tax regime (Section 123, formerly 80C).">
+  <PageHead h1="Tax Saving Calculator" lead="Estimate the tax you save with ELSS and other investments under the ₹1.5 lakh deduction (Section 123 of the Income-tax Act, 2025, formerly 80C)." crumbs={[{ name: 'Calculators', href: '/tools' }, { name: 'Tax Saving Calculator', href: '/tools/tax-saving-calculator' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="calc" id="tax">
+        <div>
+          <div class="calc__field"><label for="income">Taxable income before this deduction <output data-for="income"></output></label><input type="range" id="income" min="300000" max="5000000" step="25000" value="1200000" /></div>
+          <div class="calc__field"><label for="existing">Already covered (EPF, insurance, PPF…) <output data-for="existing"></output></label><input type="range" id="existing" min="0" max="150000" step="5000" value="60000" /></div>
+          <div class="calc__field"><label for="elss">ELSS investment this year <output data-for="elss"></output></label><input type="range" id="elss" min="0" max="150000" step="5000" value="90000" /></div>
+        </div>
+        <div class="calc__result" aria-live="polite">
+          <span class="muted">Estimated tax saved by ELSS</span>
+          <span class="calc__big" data-out="saved">–</span>
+          <div class="calc__rows">
+            <div><span>ELSS that counts toward ₹1.5 lakh</span><strong data-out="eligible">–</strong></div>
+            <div><span>Monthly ELSS SIP to get there</span><strong data-out="sip">–</strong></div>
+            <div><span>Unused limit</span><strong data-out="unused">–</strong></div>
+          </div>
+          <p class="small muted" style="margin-top:14px">Old regime only, for individuals under 60, using slabs of 0–2.5 lakh nil, 2.5–5 lakh 5%, 5–10 lakh 20%, above 10 lakh 30%, plus 4% cess. Ignores surcharge and rebate. The deduction is not available under the new regime. Confirm with your CA.</p>
+          <a class="btn btn--primary" href="/book-consultation">Compare old vs new regime with us</a>
+        </div>
+      </div>
+      <div style="margin-top:56px"><CtaBand heading="Start your ELSS SIP in April, not March" text="Spread your tax-saving investment through the year and avoid the last-minute rush." cta="Plan my tax saving" /></div>
+    </div>
+  </section>
+  <script>
+    import { inr, bindCalc } from '../../lib/calc';
+    const tax = (x: number) => {
+      const slabs: [number, number][] = [[250000, 0], [500000, 0.05], [1000000, 0.2], [Infinity, 0.3]];
+      let t = 0, prev = 0;
+      for (const [cap, rate] of slabs) { if (x > prev) t += (Math.min(x, cap) - prev) * rate; prev = cap; }
+      return t * 1.04;
+    };
+    bindCalc('#tax', { income: inr, existing: inr, elss: inr }, ({ income, existing, elss }) => {
+      const eligible = Math.max(0, Math.min(elss, 150000 - existing));
+      const base = Math.max(0, income - existing);
+      const saved = tax(base) - tax(Math.max(0, base - eligible));
+      return { saved: inr(saved), eligible: inr(eligible), sip: inr(Math.ceil(eligible / 12 / 100) * 100), unused: inr(Math.max(0, 150000 - existing - eligible)) };
+    });
+  </script>
+</Base>

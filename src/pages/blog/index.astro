@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
+  (a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published),
+);
+const categories = [...new Set(posts.map((p) => p.data.category))];
+---
+<Base title="Knowledge Center: SIP, Mutual Fund & Tax Saving Guides" description="Plain-language guides on SIPs, mutual funds, tax saving and retirement planning for Indian investors, written and reviewed by Wisely Invest.">
+  <PageHead h1="Knowledge Center" lead="Plain-language guides on SIPs, mutual funds, tax saving and retirement, kept up to date for the current tax year." crumbs={[{ name: 'Knowledge Center', href: '/blog' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="chips" role="group" aria-label="Filter by category" style="margin-bottom:28px">
+        <button class="chip is-active" data-cat="all">All</button>
+        {categories.map((c) => <button class="chip" data-cat={c}>{c}</button>)}
+      </div>
+      <div class="grid grid-3" id="post-grid">
+        {posts.map((p) => <div data-cat={p.data.category}><PostCard post={p} /></div>)}
+      </div>
+      <div style="margin-top:56px"><CtaBand /></div>
+    </div>
+  </section>
+  <script>
+    const chips = document.querySelectorAll<HTMLButtonElement>('.chip[data-cat]');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      document.querySelectorAll<HTMLElement>('#post-grid > [data-cat]').forEach((el) => {
+        el.hidden = chip.dataset.cat !== 'all' && el.dataset.cat !== chip.dataset.cat;
+      });
+    }));
+  </script>
+</Base>

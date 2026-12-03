@@ -1,0 +1,61 @@
+# Render Blueprint: static site built from this repo.
+services:
+  - type: web
+    name: wiselyinvest
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # Old Wix duplicates -> one canonical URL each (SEO audit, issue 1)
+      - { type: redirect, source: /mutual-funds-v1, destination: /mutual-funds }
+      - { type: redirect, source: /bonds-v1, destination: /bonds }
+      - { type: redirect, source: /tax-planning-v1, destination: /tax-planning }
+      - { type: redirect, source: /portfolio-management-v1, destination: /portfolio-management }
+      - { type: redirect, source: /sip-old, destination: /sip }
+      - { type: redirect, source: /snippets, destination: /blog }
+      - { type: redirect, source: /comics, destination: /blog }
+      # Old Wix blog category URLs
+      - { type: redirect, source: /blog/categories/*, destination: /blog }
+      # Retired Wix blog posts (docs/blog-migration.md)
+      - { type: redirect, source: /post/what-is-sip-mutual-funds, destination: /post/what-is-sip }
+      - { type: redirect, source: /post/top-5-elss-tax-saving-mutual-funds-2019, destination: /tax-planning }
+      - { type: redirect, source: /post/tips-to-become-a-smart-investor, destination: /post/7-things-to-consider-before-investing-in-mutual-funds-for-beginners }
+      - { type: redirect, source: /post/top-10-investment-options-to-consider, destination: /post/5-types-of-short-term-investment-options-everyone-must-know }
+      - { type: redirect, source: /post/where-can-you-invest, destination: /post/5-types-of-short-term-investment-options-everyone-must-know }
+      - { type: redirect, source: /post/mutual-funds-for-long-term, destination: /mutual-funds }
+      - { type: redirect, source: /post/long-term-equity-savings, destination: /tax-planning }
+      - { type: redirect, source: /post/choose-rightly-invest-wisely, destination: /about }
+      - { type: redirect, source: /post/wisely-invest, destination: /about }
+      - { type: redirect, source: /post/good-financial-advice-is-important-to-good-investment, destination: /about }
+      - { type: redirect, source: /post/bitcoin-vs-safe-investment-plansip, destination: /sip }
+      - { type: redirect, source: /post/peer-to-peer-lending-everything-you-need-to-know, destination: /bonds }
+      - { type: redirect, source: /post/filing-income-tax-return-for-businesses-is-important, destination: /tax-planning }
+      - { type: redirect, source: /post/top-6-signs-that-you-are-not-making-enough-money, destination: /blog }
+      - { type: redirect, source: /post/top-3-financial-advice-parents-should-stop-giving, destination: /blog }
+      - { type: redirect, source: /post/saving-habits-for-generation-next, destination: /blog }
+      - { type: redirect, source: /post/know-these-financial-deadlines-before-it-is-too-late, destination: /tax-planning }
+      - { type: redirect, source: /post/sbi-upcoming-nfo-sbi-dividend-yield-fund, destination: /blog }
+      - { type: redirect, source: /post/what-are-the-effects-of-the-three-month-moratorium, destination: /blog }
+      - { type: redirect, source: /post/impact-of-coronavirus-on-indian-stock-market-what-should-equity-investors-do-now, destination: /blog }
+      - { type: redirect, source: /post/3-tips-to-make-the-downturn-work-for-you, destination: /blog }
+      - { type: redirect, source: /post/budget-2019-tax-planning-incentive-for-middle-class, destination: /blog }
+      - { type: redirect, source: /post/2019-india-elections-who-will-win, destination: /blog }
+      - { type: redirect, source: /post/india-is-next-10-years, destination: /blog }
+      - { type: redirect, source: /post/i-for-ipl-i-for-investments, destination: /blog }
+      - { type: redirect, source: /post/2018-04-12-some-irrelevant-news, destination: /blog }
+      - { type: redirect, source: /post/budget-2018-ltcg-the-long-term-capital-gain-tax, destination: /blog }

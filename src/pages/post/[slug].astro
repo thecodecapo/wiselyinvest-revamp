@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import PostCard from '../../components/PostCard.astro';
+import { absUrl, faqSchema, formatDate, site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+const related = (await getCollection('posts', (p) => !p.data.draft && p.id !== post.id))
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category))
+  .slice(0, 3);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.metaDescription,
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  author: { '@type': 'Organization', name: d.author, url: absUrl('/about') },
+  publisher: { '@id': `${site.url}/#org` },
+  mainEntityOfPage: absUrl(`/post/${post.id}`),
+  ...(d.cover ? { image: absUrl(d.cover) } : {}),
+};
+const h2s = headings.filter((h) => h.depth === 2);
+---
+<Base title={d.metaTitle} description={d.metaDescription} type="article" image={d.cover} schema={[articleSchema, faqSchema(d.faqs)]}>
+  <PageHead h1={d.title} eyebrow={d.category} crumbs={[{ name: 'Knowledge Center', href: '/blog' }, { name: d.title, href: `/post/${post.id}` }]}>
+    <p class="small muted">
+      By {d.author}{d.reviewedBy ? <> · Reviewed by {d.reviewedBy}</> : <> · Reviewed by <span class="placeholder">[advisor name, ARN]</span></>}
+      <br />Published {formatDate(d.published)}{d.updated && <> · Updated {formatDate(d.updated)}</>}
+    </p>
+  </PageHead>
+  <section class="section">
+    <div class="container with-aside">
+      <article class="prose">
+        <Content />
+        <Faq faqs={d.faqs} />
+        <p class="small muted" style="margin-top:32px;border-top:1px solid var(--color-line);padding-top:16px">This article is for education only and is not investment, tax or legal advice. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Figures are illustrations, not forecasts.</p>
+      </article>
+      <aside class="aside-sticky">
+        {h2s.length > 2 && (
+          <nav class="card toc" aria-label="On this page"><strong>On this page</strong><ol>{h2s.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+        )}
+        <div class="card"><LeadForm compact context={`Article: ${post.id}`} heading="Talk to an expert" /></div>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Keep reading</h2>
+      <div class="grid grid-3">{related.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import LeadForm from '../components/LeadForm.astro';
+import PostCard from '../components/PostCard.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqSchema, site, telLink, waLink } from '../lib/site';
+import { tools } from '../data/nav';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('posts', (p) => !p.data.draft))
+  .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
+  .slice(0, 3);
+const testimonials = await getCollection('testimonials');
+const icons: Record<string, string> = { sip: '↻', 'mutual-funds': '◔', 'tax-planning': '₹', 'retirement-planning': '☼', 'portfolio-management': '▦', bonds: '≡' };
+
+const faqs = [
+  { q: 'How much does a consultation cost?', a: 'Your first consultation and portfolio review are free. As a mutual fund distributor we are paid a commission by fund houses through regular plans; we explain this upfront and on our Disclosures page.' },
+  { q: 'Do I need to visit your office?', a: 'No. Surat clients can visit us in Vesu, and clients anywhere in Gujarat and Maharashtra can complete everything online, by video call, WhatsApp and Aadhaar e-KYC.' },
+  { q: 'How much do I need to start investing?', a: 'You can start a SIP from ₹500 a month in most mutual funds. Portfolio Management Services require a minimum of ₹50 lakh under SEBI rules.' },
+  { q: 'Can you review funds I already hold?', a: 'Yes. Share your Consolidated Account Statement (CAS) and we will review overlap, performance and fit with your goals, at no cost.' },
+];
+---
+<Base
+  title="Financial Advisor & Mutual Fund Distributor in Surat | Wisely Invest"
+  description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement plans for investors across Gujarat and Maharashtra."
+  schema={[faqSchema(faqs)]}
+>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">Surat · Gujarat · Maharashtra</span>
+        <h1>Financial Advisor &amp; Mutual Fund Distributor in Surat</h1>
+        <p class="lead">Goal-based SIPs, tax saving and retirement plans for families, professionals and business owners, with a real person to call when markets move.</p>
+        <div class="btn-row" style="margin-top:24px">
+          <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review</a>
+          <a class="btn btn--whatsapp" href={waLink()} rel="noopener">WhatsApp us</a>
+          <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
+        </div>
+      </div>
+      <div class="hero__panel">
+        <LeadForm compact context="Home hero" heading="Request a free call back" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block:40px">
+    <div class="container"><TrustStrip /></div>
+  </section>
+
+  <section class="section section--alt" id="services">
+    <div class="container">
+      <span class="eyebrow">What we do</span>
+      <h2>Investment services built around your goals</h2>
+      <p class="lead">We start with what you're investing for, then choose the products. Not the other way round.</p>
+      <div class="grid grid-3" style="margin-top:32px">
+        {services.map((s) => (
+          <div class="card">
+            <span class="icon-badge" aria-hidden="true">{icons[s.id] ?? '•'}</span>
+            <h3>{s.data.title}</h3>
+            <p class="muted">{s.data.summary}</p>
+            <a class="card__link" href={`/${s.id}`}>{s.data.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:center">
+      <div>
+        <span class="eyebrow">Why Wisely Invest</span>
+        <h2>Advice first, products second</h2>
+        <p>Since {site.since} we've helped investors in Surat and beyond invest with a plan. We put investor education first: you'll always know what you own and why.</p>
+        <ul class="stack" style="padding-left:1.2em">
+          <li><strong>Need-based recommendations</strong>, matched to each goal and your risk comfort.</li>
+          <li><strong>Service before and after you invest</strong>: KYC, nominations, switches and redemptions handled for you.</li>
+          <li><strong>Yearly reviews</strong>, and a call whenever markets or your life change.</li>
+          <li><strong>Plain language</strong>, in English, Gujarati or Hindi.</li>
+        </ul>
+        <a class="btn btn--brand" href="/about" style="margin-top:12px">About us</a>
+      </div>
+      <div class="card" style="background:var(--color-brand-soft);border:0">
+        <span class="eyebrow">Free tools</span>
+        <h3>Plan with real numbers</h3>
+        <ul style="padding-left:1.1em">
+          {tools.map((t) => <li><a href={t.href}>{t.label}</a></li>)}
+        </ul>
+        <p class="small muted">Illustrations only. Returns are not guaranteed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Cities we serve</span>
+      <h2>Based in Surat, serving Gujarat and Maharashtra</h2>
+      <p class="lead">Meet us in Vesu, or work with us entirely online with video calls and e-KYC.</p>
+      <div class="grid grid-4" style="margin-top:24px">
+        {cities.map((c) => (
+          <a class="card" href={`/${c.id}`} style="text-decoration:none;color:inherit">
+            <span class="eyebrow">{c.data.state}{c.data.hq ? ' · Head office' : ''}</span>
+            <h3>{c.data.city}</h3>
+            <span class="muted small">{c.data.h1}</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:20px"><a href="/locations">See all locations →</a></p>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>What clients say</h2>
+        <div class="grid grid-3">
+          {testimonials.slice(0, 3).map((t) => <blockquote class="card"><p>“{t.data.quote}”</p><footer class="small muted">{t.data.name}, {t.data.city}</footer></blockquote>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Knowledge Center</span>
+      <h2>Latest guides</h2>
+      <div class="grid grid-3" style="margin-top:24px">{posts.map((p) => <PostCard post={p} />)}</div>
+      <p style="margin-top:20px"><a href="/blog">Browse all articles →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container with-aside">
+      <Faq faqs={faqs} />
+      <div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><CtaBand /></div>
+  </section>
+</Base>

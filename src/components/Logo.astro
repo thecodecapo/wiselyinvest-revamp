@@ -1,0 +1,8 @@
+---
+// Placeholder wordmark. Swap /images/logo.svg for the real logo files when supplied.
+const { inverse = false } = Astro.props as { inverse?: boolean };
+---
+<a href="/" class="logo" aria-label="Wisely Invest home" style={inverse ? 'color:#fff' : ''}>
+  <img src="/images/logo-mark.svg" alt="" width="34" height="34" class="logo__mark" />
+  <span>Wisely Invest</span>
+</a>

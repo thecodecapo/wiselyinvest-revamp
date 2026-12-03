@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/site';
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const members = await Promise.all(team.map(async (m) => ({ ...m, Content: (await render(m)).Content })));
+---
+<Base title="About Wisely Invest | Our Advisors & Registrations" description={`Meet the team behind Wisely Invest, an AMFI-registered mutual fund distributor (${site.arn}) based in Vesu, Surat, serving investors since ${site.since}.`}>
+  <PageHead h1="About Wisely Invest" lead={`A Surat-based mutual fund distributor helping families, professionals and business owners invest with a plan since ${site.since}.`} crumbs={[{ name: 'About', href: '/about' }]} />
+  <section class="section">
+    <div class="container prose">
+      <h2>Our approach</h2>
+      <p>Investing has become easier to do and harder to get right. There are thousands of funds, dozens of apps and endless tips. We started Wisely Invest to give investors something simpler: a person who understands their goals, recommends a small number of well-researched options, and stays with them after the investment is made.</p>
+      <p>We put a lot of emphasis on investor education. Every recommendation comes with the reasoning behind it, in plain language, so you always know what you own and why.</p>
+      <h2>Registrations</h2>
+      <ul>
+        <li>AMFI-registered Mutual Fund Distributor: <span class="placeholder">{site.arn}</span></li>
+        {site.euin && <li>EUIN: {site.euin}</li>}
+        <li>Office: Vesu, Surat, Gujarat</li>
+      </ul>
+      <p class="small muted">You can verify an ARN on the AMFI website's "Locate distributor" search.</p>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Our team</h2>
+      {members.length ? (
+        <div class="grid grid-3">
+          {members.map((m) => (
+            <div class="card">
+              {m.data.photo && <img src={m.data.photo} alt={m.data.name} width="320" height="320" style="border-radius:12px;margin-bottom:14px" loading="lazy" />}
+              <h3>{m.data.name}</h3>
+              <p class="muted small" style="margin-bottom:8px">{m.data.role}</p>
+              {m.data.credentials.length > 0 && <p class="small"><strong>{m.data.credentials.join(' · ')}</strong></p>}
+              <m.Content />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="placeholder" style="display:inline-block;padding:12px">Advisor profiles go here: name, photo, qualifications (e.g. NISM certification, CFP), ARN/EUIN and years of experience. Add them in the CMS under Team.</p>
+      )}
+      <div style="margin-top:40px"><TrustStrip /></div>
+    </div>
+  </section>
+  <section class="section"><div class="container"><CtaBand /></div></section>
+</Base>

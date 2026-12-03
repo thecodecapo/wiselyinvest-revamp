@@ -1,0 +1,9 @@
+---
+import { site } from '../lib/site';
+---
+<div class="trust">
+  <div class="trust__item"><span class="trust__value">AMFI</span><span class="trust__label">Registered distributor, <span class="placeholder">{site.arn}</span></span></div>
+  {site.stats.map((s) => (
+    <div class="trust__item"><span class="trust__value">{s.value === '—' ? <span class="placeholder">—</span> : s.value}</span><span class="trust__label">{s.label}</span></div>
+  ))}
+</div>
