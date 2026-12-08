@@ -25,7 +25,7 @@ export function orgSchema(areaServed: string[] = []) {
     '@id': `${site.url}/#org`,
     name: site.name,
     url: site.url,
-    logo: absUrl('/images/logo.svg'),
+    logo: absUrl('/images/logo.png'),
     image: absUrl('/images/og-default.png'),
     telephone: site.phone,
     ...(site.email ? { email: site.email } : {}),

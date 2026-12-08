@@ -26,7 +26,7 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#2f6bff" />
+    <meta name="theme-color" content="#34b552" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
@@ -39,7 +39,7 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <JsonLd data={orgSchema()} />
     {schema.filter(Boolean).map((s) => <JsonLd data={s} />)}
     {site.gtmId && (

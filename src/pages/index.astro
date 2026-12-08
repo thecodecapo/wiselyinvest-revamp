@@ -13,7 +13,14 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
   .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
   .slice(0, 3);
 const testimonials = await getCollection('testimonials');
-const kites = ['kite', 'kite--pink', 'kite--teal', 'kite--yellow', 'kite--sky', 'kite'];
+const problems = [
+  { t: "Your SIP is running, but is it in the right fund?", en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
+  { t: "So many funds, no idea what each one does.", en: 'Ten funds that hold the same stocks is not diversification. We find the overlap.' },
+  { t: "Every March, a last-minute rush to save tax?", en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
+  { t: "Nobody ever worked out your retirement number.", en: 'We work out the number, and the monthly SIP that gets you there.' },
+  { t: "Market fell, and you stopped your SIP in panic?", en: 'Stopping at the bottom costs the most. We call you before you make that decision alone.' },
+  { t: "Sold a fund, then never got a call back?", en: 'KYC, nominations, switches and redemptions: we handle the service after the sale.' },
+];
 
 const faqs = [
   { q: 'How much does a consultation cost?', a: 'Your first consultation and portfolio review are free. As a mutual fund distributor we are paid a commission by fund houses through regular plans; we explain this upfront and on our Disclosures page.' },
@@ -27,21 +34,23 @@ const faqs = [
   description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement plans for investors across Gujarat and Maharashtra."
   schema={[faqSchema(faqs)]}
 >
-  <!-- HERO: the kite climbs as the SIP grows -->
   <section class="hero" id="hero">
-    <svg class="hero__sky" id="hero-sky" aria-hidden="true"></svg>
     <div class="container hero__inner">
       <div>
         <h1 class="hero__h1">Financial advisor &amp; mutual fund distributor in Surat</h1>
-        <p class="hero__display">Let your money take off.</p>
-        <p class="hero__sub">Like a patang on Uttarayan, wealth rises with a steady hand and a long string. We hold the other end: SIPs, tax saving and retirement plans for families across Gujarat and Maharashtra.</p>
+        <p class="hero__display">Invest wisely. Plan with <span class="hi" lang="hi">भरोसा</span>.</p>
+        <p class="hero__sub">SIPs, tax saving and retirement plans for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
         <div class="btn-row">
-          <a class="btn btn--yellow" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
+          <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
           <a class="btn btn--ghost" href={waLink()} rel="noopener">WhatsApp us</a>
         </div>
+        <ul class="hero__checks">
+          <li>AMFI-registered mutual fund distributor</li>
+          <li>Office in Vesu, Surat, or meet online</li>
+        </ul>
       </div>
-      <div class="hero__gap" aria-hidden="true"></div>
       <div class="hero__panel" id="grow">
+        <p class="hero__panel-t">SIP calculator</p>
         <label class="lab" for="grow-amt">Every month I invest</label>
         <output class="hero__amt" id="grow-amt-out">₹10,000</output>
         <input id="grow-amt" type="range" min="500" max="100000" step="500" value="10000" />
@@ -52,7 +61,7 @@ const faqs = [
           <div><span class="lab">I put in</span><strong data-g="inv">–</strong></div>
           <div class="grow"><span class="lab">It could reach*</span><strong data-g="fv">–</strong></div>
         </div>
-        <p class="hero__fine">*At an assumed 12% a year. Higher SIP, higher kite. Mutual funds are subject to market risks. <a href="/tools/sip-calculator">Full calculator →</a></p>
+        <p class="hero__fine">*At an assumed 12% a year, for illustration only. Mutual funds are subject to market risks. <a href="/tools/sip-calculator">Full calculator →</a></p>
       </div>
     </div>
   </section>
@@ -61,20 +70,41 @@ const faqs = [
     <div class="container" data-reveal><TrustStrip /></div>
   </section>
 
-  <section class="section" id="services">
+  <section class="section" id="problems">
     <div class="container">
-      <div data-reveal style="margin-bottom:32px">
-        <span class="eyebrow">What we do</span>
-        <h2>One string, six kites.</h2>
-        <p class="lead">Every plan starts with what you're saving for. The products come second, and they all stay connected to that one goal.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Sound familiar?</span>
+        <h2>Common money <span class="hi" lang="hi">टेंशन</span>, solved.</h2>
+        <p class="lead">Most families we meet have the same worries. None of them are hard to fix.</p>
       </div>
-      <ul class="string" data-reveal>
-        {services.map((s, i) => (
+      <div class="problems" data-reveal>
+        {problems.map((p) => (
+          <div class="problem">
+            <p class="problem__t" set:html={p.t} />
+            <p class="problem__en">{p.en}</p>
+          </div>
+        ))}
+      </div>
+      <div class="problems-answer" data-reveal>
+        <p>One free review shows what to keep, what to fix and how much to invest each month.</p>
+        <a class="btn btn--white" href="/book-consultation">Book a free review <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="services">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What we do</span>
+        <h2>Every plan starts with your goal.</h2>
+        <p class="lead">Products come second. Each goal gets its own plan and its own funds.</p>
+      </div>
+      <ul class="services" data-reveal>
+        {services.map((s) => (
           <li>
             <a href={`/${s.id}`}>
-              <span class={`kite ${kites[i % kites.length]}`} aria-hidden="true"></span>
-              <span class="string__t">{s.data.title}</span>
-              <span class="string__d">{s.data.summary}</span>
+              <span class="services__t">{s.data.title}</span>
+              <span class="services__d">{s.data.summary}</span>
             </a>
           </li>
         ))}
@@ -82,28 +112,31 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section section--yellow">
+  <section class="section">
     <div class="container">
-      <span class="eyebrow">Since {site.since} · Vesu, Surat</span>
-      <p class="manifesto" data-reveal>Apps sell you funds. We stay with you for decades.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Why Wisely Invest · Since {site.since}</span>
+        <h2>Apps sell you funds. We stay for decades.</h2>
+        <p class="lead">A local team in Surat that stays with you long after the first SIP.</p>
+      </div>
       <div class="pillars" data-reveal>
         <div><strong>Need-based, not product-led</strong><p>Each goal gets its own plan and its own funds.</p></div>
         <div><strong>Service after the sale</strong><p>KYC, nominations, switches and redemptions, handled for you.</p></div>
         <div><strong>Reviewed every year</strong><p>And a call whenever markets, or your life, change.</p></div>
         <div><strong>In your language</strong><p>English, ગુજરાતી or हिन्दी. Plain words, always.</p></div>
       </div>
-      <div class="btn-row" style="margin-top:32px">
+      <div class="btn-row" style="margin-top:28px">
         <a class="btn btn--brand" href="/about">Meet the team <span class="arr">→</span></a>
         <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--sky">
+  <section class="section section--brand">
     <div class="container">
-      <div class="grid grid-2" style="align-items:end;margin-bottom:32px" data-reveal>
+      <div class="grid grid-2" style="align-items:end;margin-bottom:28px" data-reveal>
         <div>
-          <span class="eyebrow">Where we fly</span>
+          <span class="eyebrow">Where we work</span>
           <h2>Surat first. Then all of Gujarat and Maharashtra.</h2>
         </div>
         <p class="lead">Meet us at our office in Vesu, or do everything online with video calls and Aadhaar e-KYC.</p>
@@ -125,7 +158,7 @@ const faqs = [
 
   <section class="section">
     <div class="container">
-      <div data-reveal style="margin-bottom:32px">
+      <div class="section-head" data-reveal>
         <span class="eyebrow">Free tools</span>
         <h2>Do the maths before you meet us.</h2>
         <p class="lead">Private calculators. Nothing you type leaves your phone.</p>
@@ -173,37 +206,11 @@ const faqs = [
   <script>
     import { inr } from '../lib/calc';
     const root = document.getElementById('grow')!;
-    const hero = document.getElementById('hero')!;
-    const sky = document.getElementById('hero-sky') as unknown as SVGSVGElement;
     const amt = root.querySelector<HTMLInputElement>('#grow-amt')!;
     const out = root.querySelector('#grow-amt-out')!;
     let years = 15;
     const r = 0.12 / 12;
     const short = (n: number) => n >= 1e7 ? `₹${(n / 1e7).toFixed(2)} Cr` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1)} L` : inr(n);
-    const kite = (s: number) => `
-      <path d="M0,${-s} L${s * .75},${-s * .16} L0,${-s * .16}Z" fill="#ff3d7f"/>
-      <path d="M${s * .75},${-s * .16} L0,${s} L0,${-s * .16}Z" fill="#ffc400"/>
-      <path d="M0,${s} L${-s * .75},${-s * .16} L0,${-s * .16}Z" fill="#00c2a8"/>
-      <path d="M${-s * .75},${-s * .16} L0,${-s} L0,${-s * .16}Z" fill="#ffd85a"/>
-      <path d="M0,${-s}V${s}M${-s * .75},${-s * .16}H${s * .75}" stroke="#0d1330" stroke-width="1.2" opacity=".35"/>
-      <path d="M0,${s} l-11,20 h22z" fill="#ff3d7f"/>`;
-    const drawSky = (h: number) => {
-      const W = hero.clientWidth, H = hero.clientHeight, mob = W < 1100;
-      sky.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const panel = root.getBoundingClientRect(), top = hero.getBoundingClientRect().top;
-      const s = mob ? 62 : 84;
-      const pl = panel.left - hero.getBoundingClientRect().left;
-      const kx = mob ? W * .7 : pl + panel.width * .3;
-      const lowY = panel.top - top - s - 28;
-      const highY = mob ? lowY - 150 : Math.max(s + 20, lowY - 300);
-      const ky = lowY - (lowY - highY) * h;
-      const sx = mob ? W * .08 : pl - 120, sy = mob ? panel.top - top : H;
-      const tilt = -14 + h * 10;
-      sky.innerHTML = `
-        <path d="M${sx},${sy} Q${(sx + kx) / 2 + (mob ? 40 : 120)},${(sy + ky) / 2 + 60} ${kx},${ky + s + 18}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".75"/>
-        <g transform="translate(${kx},${ky}) rotate(${tilt})">${kite(s)}</g>
-        <g transform="translate(${W * .9},${mob ? H * .12 : H * .14}) rotate(-18) scale(.28)">${kite(60)}</g><g transform="translate(${mob ? W * .86 : W * .48},${mob ? H * .02 + 40 : H * .08}) rotate(14) scale(.18)">${kite(60)}</g>`;
-    };
     const draw = () => {
       const m = Number(amt.value), n = years * 12;
       let fv = 0;
@@ -211,7 +218,6 @@ const faqs = [
       out.textContent = inr(m);
       root.querySelector('[data-g=inv]')!.textContent = short(m * n);
       root.querySelector('[data-g=fv]')!.textContent = short(fv);
-      drawSky(Math.max(0, Math.min(1, Math.log10(fv / 3e5) / Math.log10(3e7 / 3e5))));
     };
     amt.addEventListener('input', draw);
     root.querySelectorAll<HTMLButtonElement>('[data-y]').forEach((b) => b.addEventListener('click', () => {
@@ -219,7 +225,6 @@ const faqs = [
       root.querySelectorAll('[data-y]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       draw();
     }));
-    addEventListener('resize', draw);
     draw();
   </script>
 </Base>

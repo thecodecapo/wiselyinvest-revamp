@@ -1,7 +1,8 @@
 ---
-// Placeholder mark: a four-panel patang (kite), which also reads as a cut diamond. Swap for the real logo when supplied.
+// Client logo: logo.png is the original artwork for the green header; logo-on-dark.png is derived from it for the black footer.
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
 ---
 <a href="/" class="logo" aria-label="Wisely Invest home">
-  <img src="/images/logo-mark.svg" alt="" width="24" height="32" class="logo__mark" />
-  <span class="logo__word">wisely invest</span>
+  <img src={dark ? '/images/logo-on-dark.png' : '/images/logo.png'} alt="Wisely Invest" width="414" height="88" class="logo__img" />
 </a>
