@@ -14,11 +14,11 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
   .slice(0, 3);
 const testimonials = await getCollection('testimonials');
 const problems = [
-  { t: "Your SIP is running, but is it in the <span class=\"hi\" lang=\"hi\">सही</span> fund?", en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
+  { t: "Your SIP is running, but is it in the right fund?", en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
   { t: "So many funds, no idea what each one does.", en: 'Ten funds that hold the same stocks is not diversification. We find the overlap.' },
-  { t: "Every March, last-minute <span class=\"hi\" lang=\"hi\">जल्दबाज़ी</span> to save tax?", en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
+  { t: "Every March, a last-minute rush to save tax?", en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
   { t: "Nobody ever worked out your retirement number.", en: 'We work out the number, and the monthly SIP that gets you there.' },
-  { t: "Market fell, and <span class=\"hi\" lang=\"hi\">डर</span> made you stop your SIP?", en: 'Stopping at the bottom costs the most. We call you before you make that decision alone.' },
+  { t: "Market fell, and you stopped your SIP in panic?", en: 'Stopping at the bottom costs the most. We call you before you make that decision alone.' },
   { t: "Sold a fund, then never got a call back?", en: 'KYC, nominations, switches and redemptions: we handle the service after the sale.' },
 ];
 
@@ -38,7 +38,7 @@ const faqs = [
     <div class="container hero__inner">
       <div>
         <h1 class="hero__h1">Financial advisor &amp; mutual fund distributor in Surat</h1>
-        <p class="hero__display">Invest wisely. Plan with confidence.</p>
+        <p class="hero__display">Invest wisely. Plan with <span class="hi" lang="hi">भरोसा</span>.</p>
         <p class="hero__sub">SIPs, tax saving and retirement plans for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
