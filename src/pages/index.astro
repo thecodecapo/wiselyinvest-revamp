@@ -14,12 +14,12 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
   .slice(0, 3);
 const testimonials = await getCollection('testimonials');
 const problems = [
-  { hi: 'SIP तो चल रही है, पर सही fund में है या नहीं?', en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
-  { hi: 'इतने सारे funds, समझ नहीं आता कौन क्या कर रहा है।', en: 'Ten funds that hold the same stocks is not diversification. We find the overlap.' },
-  { hi: 'हर साल March में last-minute tax saving?', en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
-  { hi: 'Retirement के लिए कितना चाहिए, किसी ने बताया नहीं।', en: 'We work out the number, and the monthly SIP that gets you there.' },
-  { hi: 'Market गिरा और डर से SIP बंद कर दी?', en: 'Stopping at the bottom costs the most. We call you before you make that decision alone.' },
-  { hi: 'Agent ने fund बेच दिया, फिर कभी call नहीं आया।', en: 'KYC, nominations, switches and redemptions: we handle the service after the sale.' },
+  { t: "Your SIP is running, but is it in the <span class=\"hi\" lang=\"hi\">सही</span> fund?", en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
+  { t: "So many funds, total <span class=\"hi\" lang=\"hi\">उलझन</span> about what each one does.", en: 'Ten funds that hold the same stocks is not diversification. We find the overlap.' },
+  { t: "Every March, last-minute <span class=\"hi\" lang=\"hi\">जल्दबाज़ी</span> to save tax?", en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
+  { t: "Nobody ever did the retirement <span class=\"hi\" lang=\"hi\">हिसाब</span> for you.", en: 'We work out the number, and the monthly SIP that gets you there.' },
+  { t: "Market fell, and <span class=\"hi\" lang=\"hi\">डर</span> made you stop your SIP?", en: 'Stopping at the bottom costs the most. We call you before you make that decision alone.' },
+  { t: "Sold a fund, then never got a call back? That's not <span class=\"hi\" lang=\"hi\">सेवा</span>.", en: 'KYC, nominations, switches and redemptions: we handle the service after the sale.' },
 ];
 
 const faqs = [
@@ -38,8 +38,7 @@ const faqs = [
     <div class="container hero__inner">
       <div>
         <h1 class="hero__h1">Financial advisor &amp; mutual fund distributor in Surat</h1>
-        <p class="hero__display">Invest wisely. Plan with confidence.</p>
-        <p class="hero__hindi" lang="hi">समझदारी से निवेश, बेफ़िक्र भविष्य।</p>
+        <p class="hero__display">Invest wisely. Plan with <span class="hi" lang="hi">भरोसा</span>.</p>
         <p class="hero__sub">SIPs, tax saving and retirement plans for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
@@ -76,19 +75,19 @@ const faqs = [
     <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow">Sound familiar?</span>
-        <h2 lang="hi">क्या ये problems आपकी भी हैं?</h2>
+        <h2>Common money <span class="hi" lang="hi">टेंशन</span>, solved.</h2>
         <p class="lead">Most families we meet have the same worries. None of them are hard to fix.</p>
       </div>
       <div class="problems" data-reveal>
         {problems.map((p) => (
           <div class="problem">
-            <p class="problem__hi" lang="hi">{p.hi}</p>
+            <p class="problem__t" set:html={p.t} />
             <p class="problem__en">{p.en}</p>
           </div>
         ))}
       </div>
       <div class="problems-answer" data-reveal>
-        <p><span lang="hi">फ़िक्र मत कीजिए।</span> One free review shows what to keep, what to fix and how much to invest each month.</p>
+        <p>No <span class="hi" lang="hi">फ़िक्र</span>. One free review shows what to keep, what to fix and how much to invest each month.</p>
         <a class="btn btn--white" href="/book-consultation">Book a free review <span class="arr">→</span></a>
       </div>
     </div>
@@ -118,8 +117,8 @@ const faqs = [
     <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow">Why Wisely Invest · Since {site.since}</span>
-        <h2>Apps sell you funds. <span lang="hi">हम साथ निभाते हैं।</span></h2>
-        <p class="lead">A local team in Surat that stays with you for decades, not just until the first SIP.</p>
+        <h2>Apps sell you funds. We stay your <span class="hi" lang="hi">साथी</span> for decades.</h2>
+        <p class="lead">A local team in Surat that stays with you long after the first SIP.</p>
       </div>
       <div class="pillars" data-reveal>
         <div><strong>Need-based, not product-led</strong><p>Each goal gets its own plan and its own funds.</p></div>
