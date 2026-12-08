@@ -10,7 +10,7 @@ const {
 ---
 <div class="cta-band" data-reveal>
   <div>
-    {heading ? <h2>{heading}</h2> : <h2>Let’s check your portfolio, <span class="hi" lang="hi">बिल्कुल</span> free.</h2>}
+    <h2>{heading ?? "Let’s look at your portfolio. Free."}</h2>
     <p>{text}</p>
   </div>
   <div class="btn-row">
