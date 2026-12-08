@@ -44,8 +44,13 @@ const faqs = [
           <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
           <a class="btn btn--ghost" href={waLink()} rel="noopener">WhatsApp us</a>
         </div>
+        <ul class="hero__checks">
+          <li>AMFI-registered mutual fund distributor</li>
+          <li>Office in Vesu, Surat, or meet online</li>
+        </ul>
       </div>
       <div class="hero__panel" id="grow">
+        <p class="hero__panel-t">SIP calculator</p>
         <label class="lab" for="grow-amt">Every month I invest</label>
         <output class="hero__amt" id="grow-amt-out">₹10,000</output>
         <input id="grow-amt" type="range" min="500" max="100000" step="500" value="10000" />
@@ -87,20 +92,19 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section" id="services">
+  <section class="section section--alt" id="services">
     <div class="container">
-      <div data-reveal style="margin-bottom:32px">
+      <div class="section-head" data-reveal>
         <span class="eyebrow">What we do</span>
         <h2>Every plan starts with your goal.</h2>
         <p class="lead">Products come second. Each goal gets its own plan and its own funds.</p>
       </div>
-      <ul class="string" data-reveal>
+      <ul class="services" data-reveal>
         {services.map((s) => (
           <li>
             <a href={`/${s.id}`}>
-              <span class="string__dot" aria-hidden="true"></span>
-              <span class="string__t">{s.data.title}</span>
-              <span class="string__d">{s.data.summary}</span>
+              <span class="services__t">{s.data.title}</span>
+              <span class="services__d">{s.data.summary}</span>
             </a>
           </li>
         ))}
@@ -108,26 +112,29 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section section--yellow">
+  <section class="section">
     <div class="container">
-      <span class="eyebrow">Since {site.since} · Vesu, Surat</span>
-      <p class="manifesto" data-reveal>Apps sell you funds. We stay with you for decades.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Why Wisely Invest · Since {site.since}</span>
+        <h2>Apps sell you funds. We stay for decades.</h2>
+        <p class="lead">A local team in Surat that stays with you long after the first SIP.</p>
+      </div>
       <div class="pillars" data-reveal>
         <div><strong>Need-based, not product-led</strong><p>Each goal gets its own plan and its own funds.</p></div>
         <div><strong>Service after the sale</strong><p>KYC, nominations, switches and redemptions, handled for you.</p></div>
         <div><strong>Reviewed every year</strong><p>And a call whenever markets, or your life, change.</p></div>
         <div><strong>In your language</strong><p>English, ગુજરાતી or हिन्दी. Plain words, always.</p></div>
       </div>
-      <div class="btn-row" style="margin-top:32px">
+      <div class="btn-row" style="margin-top:28px">
         <a class="btn btn--brand" href="/about">Meet the team <span class="arr">→</span></a>
         <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--sky">
+  <section class="section section--brand">
     <div class="container">
-      <div class="grid grid-2" style="align-items:end;margin-bottom:32px" data-reveal>
+      <div class="grid grid-2" style="align-items:end;margin-bottom:28px" data-reveal>
         <div>
           <span class="eyebrow">Where we work</span>
           <h2>Surat first. Then all of Gujarat and Maharashtra.</h2>
@@ -151,7 +158,7 @@ const faqs = [
 
   <section class="section">
     <div class="container">
-      <div data-reveal style="margin-bottom:32px">
+      <div class="section-head" data-reveal>
         <span class="eyebrow">Free tools</span>
         <h2>Do the maths before you meet us.</h2>
         <p class="lead">Private calculators. Nothing you type leaves your phone.</p>
