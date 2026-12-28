@@ -15,37 +15,38 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
 const testimonials = await getCollection('testimonials');
 const problems = [
   { t: "Your SIP is running, but is it in the right fund?", en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
-  { t: "So many funds, no idea what each one does.", en: 'Ten funds that hold the same stocks is not diversification. We find the overlap.' },
+  { t: "So many funds, no idea what each one does.", en: 'Ten funds that hold the same stocks is not diversification. We help you spot the overlap.' },
   { t: "Every March, a last-minute rush to save tax?", en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
-  { t: "Nobody ever worked out your retirement number.", en: 'We work out the number, and the monthly SIP that gets you there.' },
-  { t: "Market fell, and you stopped your SIP in panic?", en: 'Stopping at the bottom costs the most. We call you before you make that decision alone.' },
+  { t: "Nobody ever worked out your retirement number.", en: 'Our calculators show what a monthly SIP could grow to, so you can set a target.' },
+  { t: "Market fell, and you stopped your SIP in panic?", en: 'Stopping at the bottom costs the most. Talk to us before you decide.' },
   { t: "Sold a fund, then never got a call back?", en: 'KYC, nominations, switches and redemptions: we handle the service after the sale.' },
 ];
 
 const faqs = [
-  { q: 'How much does a consultation cost?', a: 'Your first consultation and portfolio review are free. As a mutual fund distributor we are paid a commission by fund houses through regular plans; we explain this upfront and on our Disclosures page.' },
+  { q: 'How are you paid?', a: 'We are a mutual fund distributor, so fund houses pay us a commission through regular plans. We do not charge you a separate fee. We explain this upfront and on our Disclosures page.' },
   { q: 'Do I need to visit your office?', a: 'No. Surat clients can visit us in Vesu, and clients anywhere in Gujarat and Maharashtra can complete everything online, by video call, WhatsApp and Aadhaar e-KYC.' },
   { q: 'How much do I need to start investing?', a: 'You can start a SIP from ₹500 a month in most mutual funds. Portfolio Management Services require a minimum of ₹50 lakh under SEBI rules.' },
-  { q: 'Can you review funds I already hold?', a: 'Yes. Share your Consolidated Account Statement (CAS) and we will review overlap, performance and fit with your goals, at no cost.' },
+  { q: 'Can you help with funds I already hold?', a: 'Yes, if you ask us to. Share your Consolidated Account Statement (CAS) and we will walk you through what you hold and help with service requests.' },
+  { q: 'What does a mutual fund distributor do?', a: 'We help you invest in mutual funds: explaining schemes that suit your goals, completing KYC and paperwork, and servicing your investments. We are AMFI-registered, not a SEBI-registered Investment Adviser. Any guidance we give is incidental to distributing mutual funds.' },
 ];
 ---
 <Base
-  title="Financial Advisor & Mutual Fund Distributor in Surat | Wisely Invest"
-  description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement plans for investors across Gujarat and Maharashtra."
+  title="Mutual Fund Distributor in Surat | SIP & ELSS | Wisely Invest"
+  description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement investing for families across Gujarat and Maharashtra."
   schema={[faqSchema(faqs)]}
 >
   <section class="hero" id="hero">
     <div class="container hero__inner">
       <div>
-        <h1 class="hero__h1">Financial advisor &amp; mutual fund distributor in Surat</h1>
+        <h1 class="hero__h1">AMFI-registered mutual fund distributor in Surat</h1>
         <p class="hero__display">Invest wisely. Plan with <span class="hi" lang="hi">भरोसा</span>.</p>
-        <p class="hero__sub">SIPs, tax saving and retirement plans for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
+        <p class="hero__sub">SIPs, ELSS tax saving and retirement investing for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/book-consultation">Get a free portfolio review <span class="arr">→</span></a>
+          <a class="btn btn--primary" href="/book-consultation">Book a call <span class="arr">→</span></a>
           <a class="btn btn--ghost" href={waLink()} rel="noopener">WhatsApp us</a>
         </div>
         <ul class="hero__checks">
-          <li>AMFI-registered mutual fund distributor</li>
+          <li>Funds from leading Indian fund houses</li>
           <li>Office in Vesu, Surat, or meet online</li>
         </ul>
       </div>
@@ -86,8 +87,8 @@ const faqs = [
         ))}
       </div>
       <div class="problems-answer" data-reveal>
-        <p>One free review shows what to keep, what to fix and how much to invest each month.</p>
-        <a class="btn btn--white" href="/book-consultation">Book a free review <span class="arr">→</span></a>
+        <p>One conversation helps you see how your SIPs line up with your goals.</p>
+        <a class="btn btn--white" href="/book-consultation">Book a call <span class="arr">→</span></a>
       </div>
     </div>
   </section>
@@ -96,8 +97,8 @@ const faqs = [
     <div class="container">
       <div class="section-head" data-reveal>
         <span class="eyebrow">What we do</span>
-        <h2>Every plan starts with your goal.</h2>
-        <p class="lead">Products come second. Each goal gets its own plan and its own funds.</p>
+        <h2>Every SIP starts with your goal.</h2>
+        <p class="lead">Products come second. Each goal gets its own SIP and its own funds.</p>
       </div>
       <ul class="services" data-reveal>
         {services.map((s) => (
@@ -120,7 +121,7 @@ const faqs = [
         <p class="lead">A local team in Surat that stays with you long after the first SIP.</p>
       </div>
       <div class="pillars" data-reveal>
-        <div><strong>Need-based, not product-led</strong><p>Each goal gets its own plan and its own funds.</p></div>
+        <div><strong>Need-based, not product-led</strong><p>Funds matched to your goal, time frame and risk level.</p></div>
         <div><strong>Service after the sale</strong><p>KYC, nominations, switches and redemptions, handled for you.</p></div>
         <div><strong>Reviewed every year</strong><p>And a call whenever markets, or your life, change.</p></div>
         <div><strong>In your language</strong><p>English, ગુજરાતી or हिन्दी. Plain words, always.</p></div>

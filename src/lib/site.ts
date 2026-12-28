@@ -39,7 +39,6 @@ export function orgSchema(areaServed: string[] = []) {
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
     openingHours: site.hours,
-    priceRange: 'Free consultation',
     areaServed: areaServed.length
       ? areaServed.map((name) => ({ '@type': 'City', name }))
       : [{ '@type': 'State', name: 'Gujarat' }, { '@type': 'State', name: 'Maharashtra' }],

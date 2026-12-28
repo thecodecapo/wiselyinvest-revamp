@@ -1,7 +1,7 @@
 ---
 title: SIP Investment
 metaTitle: SIP Investment Plans in India | Start a SIP in Surat
-metaDescription: Start a Systematic Investment Plan with a Surat-based AMFI-registered distributor. Goal-based fund selection, step-up SIPs and yearly reviews.
+metaDescription: Start a Systematic Investment Plan with a Surat-based AMFI-registered distributor. Goal-based fund selection, step-up SIPs and yearly check-ins.
 h1: SIP Investment Plans in India, Set Up Around Your Goals
 summary: Invest a fixed amount every month in mutual funds chosen for your goal, risk and time frame, and review it with us every year.
 cta: Start my SIP
@@ -12,7 +12,7 @@ highlights:
   - Start from ₹500 a month in most schemes
   - Funds matched to each goal, not a one-size list
   - Annual step-up so the SIP grows with your income
-  - Yearly review and rebalancing included
+  - Yearly check-in on every SIP
 faqs:
   - q: What is the minimum amount to start a SIP?
     a: Most mutual fund schemes accept SIPs from ₹500 a month, and some allow smaller amounts. We usually suggest starting with an amount you can continue comfortably for at least five years, then increasing it each year.
@@ -39,9 +39,9 @@ A Systematic Investment Plan (SIP) is a standing instruction to invest a fixed a
 
 1. **Goals first.** We list what you are investing for (a child's education, a home, retirement) and when you need the money.
 2. **Risk profile.** A short questionnaire on how you would react to a fall in markets.
-3. **Fund selection.** We pick a small number of funds for each goal from different fund houses and categories, so you are not holding five funds that own the same stocks.
+3. **Fund selection.** We share a short list of funds for each goal from different fund houses and categories, and you choose, so you are not holding five funds that own the same stocks.
 4. **Paperwork.** Online KYC, bank mandate and SIP registration, usually in one sitting.
-5. **Yearly review.** We check each fund against its category and benchmark, step up the SIP if your income has grown, and rebalance as the goal gets closer.
+5. **Yearly review.** We go through how each fund has done against its category and benchmark, and make any changes you ask for.
 
 ## Types of SIP we use
 

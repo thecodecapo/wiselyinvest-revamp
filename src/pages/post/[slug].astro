@@ -34,7 +34,7 @@ const h2s = headings.filter((h) => h.depth === 2);
 <Base title={d.metaTitle} description={d.metaDescription} type="article" image={d.cover} schema={[articleSchema, faqSchema(d.faqs)]}>
   <PageHead h1={d.title} eyebrow={d.category} crumbs={[{ name: 'Knowledge Center', href: '/blog' }, { name: d.title, href: `/post/${post.id}` }]}>
     <p class="small muted">
-      By {d.author}{d.reviewedBy ? <> · Reviewed by {d.reviewedBy}</> : <> · Reviewed by <span class="placeholder">[advisor name, ARN]</span></>}
+      By {d.author}{d.reviewedBy ? <> · Reviewed by {d.reviewedBy}</> : <> · Reviewed by <span class="placeholder">[name, ARN]</span></>}
       <br />Published {formatDate(d.published)}{d.updated && <> · Updated {formatDate(d.updated)}</>}
     </p>
   </PageHead>
@@ -49,7 +49,7 @@ const h2s = headings.filter((h) => h.depth === 2);
         {h2s.length > 2 && (
           <nav class="card toc" aria-label="On this page"><strong>On this page</strong><ol>{h2s.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
         )}
-        <div class="card"><LeadForm compact context={`Article: ${post.id}`} heading="Talk to an expert" /></div>
+        <div class="card"><LeadForm compact context={`Article: ${post.id}`} heading="Talk to us" /></div>
       </aside>
     </div>
   </section>

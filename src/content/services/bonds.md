@@ -33,7 +33,7 @@ A bond is a loan you give to a government, a public-sector company or a corporat
 | Corporate bonds | Private companies (AAA/AA rated) | Higher yields with careful credit selection |
 | Debt mutual funds | Fund houses | Liquidity and diversification |
 
-## How we evaluate a bond
+## What to check in a bond
 
 1. **Credit rating** and the issuer's financial strength.
 2. **Yield to maturity**, not just the coupon.
@@ -43,6 +43,6 @@ A bond is a loan you give to a government, a public-sector company or a corporat
 
 ## Building regular income
 
-For retirees and families who want predictable cash flow, we build a ladder: bonds and funds maturing or paying out at different times, so income arrives every month or quarter while risk is spread across issuers.
+For retirees and families who want predictable cash flow, a ladder can help: bonds and funds maturing or paying out at different times, so income arrives every month or quarter while risk is spread across issuers.
 
 > Bond investments carry credit, interest-rate and liquidity risk. Ratings are opinions of credit rating agencies, not guarantees.

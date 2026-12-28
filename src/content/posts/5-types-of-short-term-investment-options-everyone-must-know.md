@@ -38,4 +38,4 @@ These funds earn the price difference between cash and futures markets, with low
 | Fixed known amount on a date | FD, T-bill |
 | 1 to 3 years, higher tax slab | Arbitrage fund, short-duration debt fund |
 
-[Ask us](/book-consultation) which mix suits your timeline and tax slab.
+[Talk to us](/book-consultation) if you want to invest in liquid or arbitrage funds.

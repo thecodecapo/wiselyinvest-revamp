@@ -45,6 +45,10 @@ services:
       - { type: redirect, source: /sip-old, destination: /sip }
       - { type: redirect, source: /snippets, destination: /blog }
       - { type: redirect, source: /comics, destination: /blog }
+      # City pages renamed: a distributor may not be called an advisor
+      - { type: redirect, source: /financial-advisor-in-surat, destination: /mutual-fund-distributor-in-surat }
+      - { type: redirect, source: /financial-advisor-in-ahmedabad, destination: /mutual-fund-distributor-in-ahmedabad }
+      - { type: redirect, source: /sip-advisor-in-pune, destination: /mutual-fund-distributor-in-pune }
       # Old Wix blog category URLs
       - { type: redirect, source: /blog/categories/*, destination: /blog }
       # Retired Wix blog posts (docs/blog-migration.md)

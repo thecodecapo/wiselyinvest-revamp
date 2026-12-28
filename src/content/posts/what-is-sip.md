@@ -54,4 +54,4 @@ Returns earned on your investments start earning returns of their own. The longe
 - Running too many SIPs in funds that own the same stocks.
 - Never reviewing or increasing the amount.
 
-Want help choosing funds? [Book a free portfolio review](/book-consultation).
+Ready to start a SIP? [Book a call](/book-consultation).

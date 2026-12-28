@@ -3,14 +3,14 @@ import { waLink } from '../lib/site';
 interface Props { heading?: string; text?: string; cta?: string; waMessage?: string }
 const {
   heading,
-  text = 'Share your goals and what you hold today. We’ll show you what to keep, what to change and how much to invest each month. No cost, no obligation.',
-  cta = 'Book my free review',
+  text = 'Tell us what you’re investing for. We’ll explain the mutual funds that fit your goal and risk level, and handle the paperwork. You decide.',
+  cta = 'Book a call',
   waMessage,
 } = Astro.props;
 ---
 <div class="cta-band" data-reveal>
   <div>
-    <h2>{heading ?? "Let’s look at your portfolio. Free."}</h2>
+    <h2>{heading ?? "Let’s talk about your investments."}</h2>
     <p>{text}</p>
   </div>
   <div class="btn-row">

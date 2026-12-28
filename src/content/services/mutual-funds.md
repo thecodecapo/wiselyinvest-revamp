@@ -1,25 +1,25 @@
 ---
 title: Mutual Funds
 metaTitle: "Mutual Funds: Equity, Debt & Hybrid | Surat Distributor"
-metaDescription: Choose the right mutual funds with an AMFI-registered distributor in Surat. Portfolio reviews, goal-based selection and help with KYC, switches and redemptions.
+metaDescription: Invest in mutual funds with an AMFI-registered distributor in Surat. Goal-based fund shortlists and help with KYC, switches and redemptions.
 h1: Mutual Fund Investments Chosen for Your Goals and Risk
 summary: Equity, debt and hybrid funds from leading fund houses, selected for what you're saving for and reviewed every year.
 order: 2
 updated: 2026-12-03
 highlights:
   - Funds from across leading Indian AMCs
-  - Free review of the funds you already hold
+  - Funds matched to your goal and risk profile
   - Help with KYC, nominations, switches and redemptions
   - One consolidated view of your investments
 faqs:
   - q: Are mutual funds safe?
     a: Mutual funds are regulated by SEBI and your money is held by an independent custodian, not by the distributor or the fund manager. That does not make them risk-free. Equity funds can fall sharply in the short term, and debt funds carry interest-rate and credit risk.
   - q: How much should I invest in equity versus debt?
-    a: It depends on how far away your goal is and how much volatility you can live with. As a rough guide, money needed within three years usually belongs in debt or hybrid funds, and money for goals seven or more years away can carry a larger equity share. We set this per goal.
+    a: It depends on how far away your goal is and how much volatility you can live with. As a rough guide, money needed within three years usually belongs in debt or hybrid funds, and money for goals seven or more years away can carry a larger equity share. We talk this through for each goal.
   - q: What is the difference between direct and regular plans?
-    a: Direct plans have a lower expense ratio because no distributor commission is paid. Regular plans pay a trail commission to the distributor, which is how we are paid for advice, paperwork and ongoing service. We disclose this on our Disclosures page.
-  - q: Can you review mutual funds I bought elsewhere?
-    a: Yes. Share your Consolidated Account Statement (CAS) and we will show overlap, underperformers and gaps against your goals, free of charge.
+    a: Direct plans have a lower expense ratio because no distributor commission is paid. Regular plans pay a trail commission to the distributor, which is how we are paid for distribution, paperwork and ongoing service. We disclose this on our Disclosures page.
+  - q: Can you help with mutual funds I bought elsewhere?
+    a: Yes. Share your Consolidated Account Statement (CAS) and we will walk you through what you hold and help with service requests.
 ---
 
 A mutual fund pools money from many investors and invests it in stocks, bonds or both, managed by a professional fund manager under SEBI rules. You own units, and the value of each unit (the NAV) moves with the value of the fund's holdings.
@@ -37,9 +37,9 @@ A mutual fund pools money from many investors and invests it in stocks, bonds or
 - **Open-ended**: buy or sell on any business day.
 - **Closed-ended and interval funds**: can only be bought during the offer period and sold at set times or on the exchange.
 
-## How we choose funds
+## How we shortlist funds
 
-We don't recommend a fund because it topped last year's chart. For each goal we look at:
+We don't shortlist a fund because it topped last year's chart. For each goal we look at:
 
 1. Category fit for the time horizon.
 2. Consistency of returns against the benchmark across rolling periods, not one point in time.
@@ -59,4 +59,4 @@ We don't recommend a fund because it topped last year's chart. For each goal we 
 - **Debt funds** bought on or after 1 April 2023: gains are added to your income and taxed at your slab rate.
 - Dividends (IDCW) are taxed at your slab rate.
 
-Tax rules change. Check the current position with your tax adviser before acting.
+Tax rules change. Check the current position with your Chartered Accountant before acting.

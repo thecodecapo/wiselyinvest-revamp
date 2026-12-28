@@ -24,7 +24,7 @@ const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.d
     </nav>
     <div class="header-cta">
       <a class="btn btn--ghost" href={telLink} aria-label={`Call ${site.phone}`}>{site.phone}</a>
-      <a class="btn btn--white" href="/book-consultation">Free portfolio review</a>
+      <a class="btn btn--white" href="/book-consultation">Book a call</a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="menu-sheet"><span class="menu-toggle__icon" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
@@ -33,8 +33,8 @@ const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.d
   <ul class="menu-sheet__big">
     <li><a href="/sip">Start a SIP</a></li>
     <li><a href="/tax-planning">Save tax</a></li>
-    <li><a href="/retirement-planning">Plan retirement</a></li>
-    <li><a href="/book-consultation">Free review</a></li>
+    <li><a href="/retirement-planning">Invest for retirement</a></li>
+    <li><a href="/book-consultation">Book a call</a></li>
   </ul>
   <div class="menu-sheet__cols">
     <div><h2>Services</h2><ul>{services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul></div>

@@ -40,4 +40,4 @@ Check how long the manager has run the fund, the fund house's process, and wheth
 
 ## Start simple
 
-For most beginners, two or three well-chosen funds and a monthly [SIP](/sip) are enough. [Talk to us](/book-consultation) if you'd like help choosing.
+For most beginners, two or three well-chosen funds and a monthly [SIP](/sip) are enough. [Talk to us](/book-consultation) if you'd like to start one.

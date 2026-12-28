@@ -1,12 +1,12 @@
 {
   "name": "Wisely Invest",
   "legalName": "Wisely Invest",
-  "tagline": "Mutual fund and SIP advice for families and business owners in Gujarat and Maharashtra",
+  "tagline": "AMFI-registered Mutual Fund Distributor for families and business owners in Gujarat and Maharashtra",
   "url": "https://www.wiselyinvest.com",
   "phone": "+91 93747 26576",
   "phoneHref": "+919374726576",
   "whatsapp": "919374726576",
-  "whatsappMessage": "Hi Wisely Invest, I'd like advice on SIP and mutual funds.",
+  "whatsappMessage": "Hi Wisely Invest, I'd like to know more about SIPs and mutual funds.",
   "email": "",
   "address": {
     "street": "403, SNS Platina, 4th Floor, near Reliance Smart Bazaar, Vesu",
@@ -22,7 +22,7 @@
   "euin": "",
   "since": "2018",
   "stats": [
-    { "value": "—", "label": "Crores under advice" },
+    { "value": "—", "label": "Crores invested through us" },
     { "value": "—", "label": "Years of experience" },
     { "value": "—", "label": "Clients served" }
   ],
