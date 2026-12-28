@@ -3,7 +3,7 @@ title: "Understanding Portfolio Management: Meaning, Types and Objectives"
 metaTitle: "Portfolio Management: Meaning, Types & Objectives"
 metaDescription: What portfolio management means, the difference between active, passive, strategic and tactical approaches, and the objectives every portfolio should balance.
 excerpt: Active vs passive, strategic vs tactical, and the four objectives every portfolio has to balance.
-category: Financial Planning
+category: Goal-based Investing
 published: 2023-09-14
 updated: 2026-12-03
 ---
@@ -39,4 +39,4 @@ Suppose your target is 60% equity, 40% debt. After a strong year for shares, it 
 
 For investors with ₹50 lakh or more, SEBI-registered [Portfolio Management Services](/portfolio-management) offer professionally managed stock portfolios held in your own name.
 
-Not sure if your current portfolio is balanced? [Get a free review](/book-consultation).
+Want to start a goal-based SIP? [Book a call](/book-consultation).

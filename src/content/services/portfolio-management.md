@@ -1,5 +1,5 @@
 ---
-title: Portfolio Management Services
+title: PMS Access
 metaTitle: Portfolio Management Services (PMS) in Surat & Mumbai
 metaDescription: Access SEBI-registered PMS strategies from ₹50 lakh. Compare discretionary and non-discretionary PMS, fees and risk with a Surat-based distributor.
 h1: Portfolio Management Services (PMS) for Larger Portfolios
@@ -36,9 +36,11 @@ It is usually not right if you need the money in a few years, or if mutual funds
 
 ## How we help
 
-1. Shortlist strategies that match your goal and risk.
-2. Compare track record across market cycles, drawdowns, portfolio concentration and the full fee structure.
+1. Introduce strategies from SEBI-registered portfolio managers.
+2. Share the published track record across market cycles, drawdowns, portfolio concentration and the full fee structure.
 3. Handle onboarding paperwork.
-4. Review the PMS alongside your mutual funds, so your total exposure stays balanced.
+4. Stay your point of contact for service requests.
+
+We distribute these services. The portfolio manager, not Wisely Invest, manages your money and makes the investment decisions.
 
 > PMS investments are subject to market risks. Past performance of a portfolio manager does not indicate future performance.

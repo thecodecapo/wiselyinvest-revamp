@@ -19,13 +19,17 @@ Edit content locally in the CMS: run `npx decap-server` in a second terminal, th
 |---|---|
 | Business details (NAP, ARN, stats, form endpoint, GTM) | `src/data/site.json` (CMS: Site settings) |
 | Service pillar pages (`/sip`, `/mutual-funds`…) | `src/content/services/*.md` |
-| City landing pages (`/financial-advisor-in-surat`…) | `src/content/cities/*.md` |
+| City landing pages (`/mutual-fund-distributor-in-surat`…) | `src/content/cities/*.md` |
 | Blog posts (`/post/{slug}`, old Wix slugs kept) | `src/content/posts/*.md` |
 | Testimonials, team | `src/content/testimonials`, `src/content/team` |
 | Design tokens (colours, type, radius) | `:root` in `src/styles/global.css` |
 | Redirects and headers | `render.yaml` |
 
 Front-matter is validated at build time (`src/content.config.ts`): SEO titles over 60 characters or descriptions over 160 fail the build.
+
+## Wording rules (mutual fund distributor)
+
+Wisely Invest is an AMFI-registered mutual fund distributor, not a SEBI-registered Investment Adviser. Do not describe it, its team or its services with: advisor/adviser, IFA, wealth manager, financial planner, financial planning, financial or investment advice, free advice, or free portfolio review. Say "mutual fund distributor", "book a call", "goal-based SIPs". Sources: [AMFI FAQs on the role of MFDs](https://www.amfiindia.com/Themes/Theme1/downloads/FAQsonRoleofMFDsAdvts.pdf), [AMFI guidance on nomenclature](https://www.amfiindia.com/Themes/Theme1/downloads/AMFI_GUIDANCE_ON_MFD_NOMENCLATURE.pdf).
 
 ## Applying the Claude Design system
 

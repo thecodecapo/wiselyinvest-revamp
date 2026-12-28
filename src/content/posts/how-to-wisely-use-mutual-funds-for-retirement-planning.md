@@ -3,7 +3,7 @@ title: How to Use Mutual Funds for Retirement Planning
 metaTitle: How to Use Mutual Funds for Retirement Planning
 metaDescription: How to calculate your retirement corpus, build it with SIPs, shift from equity to debt as you near retirement, and draw income with an SWP.
 excerpt: Calculate your retirement number, build it with SIPs, and turn it into income with an SWP.
-category: Financial Planning
+category: Goal-based Investing
 published: 2023-06-15
 updated: 2026-12-03
 ---
@@ -32,4 +32,4 @@ A **Systematic Withdrawal Plan** pays you a fixed amount monthly from your mutua
 - Using retirement savings for other goals.
 - Ignoring inflation and healthcare costs.
 
-See our [retirement planning service](/retirement-planning) or run your numbers in the [SIP calculator](/tools/sip-calculator).
+See how we help you [invest for retirement](/retirement-planning) or run your numbers in the [SIP calculator](/tools/sip-calculator).

@@ -10,11 +10,11 @@ description: Wisely Invest's AMFI registration, how we are paid, and the risk di
 
 Wisely Invest is an AMFI-registered Mutual Fund Distributor, ARN: **[ARN-XXXXXX]**. ARN validity: **[date]**.
 
-We act as a distributor of mutual funds and other financial products. We do not provide investment advice for a separate fee as a SEBI-registered Investment Adviser. **[Confirm, or replace with RIA registration details if applicable.]**
+We act as a distributor of mutual funds and other financial products. We are not a SEBI-registered Investment Adviser and do not offer investment advisory or financial planning services. Any guidance we give is incidental to distributing mutual funds and limited to the schemes we distribute.
 
 ## How we are paid
 
-We recommend regular plans of mutual fund schemes and receive commission from asset management companies, which is included in the scheme's expense ratio. Commission rates differ across schemes and fund houses; details are available on request. Direct plans, which do not pay distributor commission, are available to investors who invest directly with the fund house.
+We distribute regular plans of mutual fund schemes and receive commission from asset management companies, which is included in the scheme's expense ratio. Commission rates differ across schemes and fund houses; details are available on request. Direct plans, which do not pay distributor commission, are available to investors who invest directly with the fund house.
 
 For PMS and other products, we may receive fees or commission from the product provider, disclosed to you before you invest.
 
