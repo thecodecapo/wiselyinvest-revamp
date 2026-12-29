@@ -8,7 +8,8 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(admin|thank-you)/.test(page),
+      // NFO pages hold demo content (noindex). Drop `nfo` here when NFO_DEMO in src/lib/nfo.ts goes.
+      filter: (page) => !/\/(admin|thank-you|nfo)/.test(page),
       // Match the canonical URLs (no trailing slash except the homepage).
       serialize: (item) => ({ ...item, url: item.url.replace(/(\.com\/.+)\/$/, '$1') }),
     }),

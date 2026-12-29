@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import NfoDemoNote from '../../components/NfoDemoNote.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { formatDate, waLink } from '../../lib/site';
+import { NFO_DEMO, isoDay, nfoDescription, nfoStatus } from '../../lib/nfo';
+
+export async function getStaticPaths() {
+  const nfos = await getCollection('nfos', (n) => n.data.enabled);
+  return nfos.map((nfo) => ({ params: { slug: nfo.id }, props: { nfo } }));
+}
+const { nfo } = Astro.props;
+const { Content } = await render(nfo);
+const d = nfo.data;
+const start = isoDay(d.startDate);
+const end = isoDay(d.endDate);
+const labels = { upcoming: 'Opening soon', open: 'Open now', closed: 'Closed' };
+const waMsg = `Hi Wisely Invest, I have a question about the NFO: ${d.title}.`;
+const desc = nfoDescription(nfo.body);
+---
+<Base title={`${d.title}: NFO Details`} description={desc.length > 155 ? `${desc.slice(0, 152).replace(/\s+\S*$/, '')}…` : desc} noindex={NFO_DEMO}>
+  <NfoDemoNote />
+  <PageHead h1={d.title} eyebrow="New Fund Offer" crumbs={[{ name: 'New Fund Offers', href: '/nfo' }, { name: d.title, href: `/nfo/${nfo.id}` }]}>
+    {d.tags.length > 0 && <ul class="nfo-tags" aria-label="Tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+    <dl class="nfo-dates" style="margin-top:20px">
+      <div><dt>Status</dt><dd id="nfo-status" data-start={start} data-end={end}>{labels[nfoStatus(start, end)]}</dd></div>
+      <div><dt>Start date</dt><dd>{formatDate(d.startDate)}</dd></div>
+      <div><dt>End date</dt><dd>{formatDate(d.endDate)}</dd></div>
+    </dl>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/book-consultation">Ask about this NFO <span class="arr">→</span></a>
+      <a class="btn btn--whatsapp" href={waLink(waMsg)} rel="noopener">WhatsApp</a>
+    </div>
+  </PageHead>
+  <section class="section">
+    <div class="container with-aside">
+      <article class="prose">
+        <Content />
+        <blockquote><p>This page is for information and is not a recommendation to invest. We are a mutual fund distributor and may earn commission from the fund house. See our <a href="/disclosures">Disclosures</a>.</p><p>Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p></blockquote>
+      </article>
+      <aside class="aside-sticky">
+        <div class="card"><LeadForm compact interest="nfo" context={`NFO: ${d.title}`} heading="Get a call back" /></div>
+        <a class="card" href="/nfo"><strong>All open NFOs</strong><span class="muted small">Back to the list →</span></a>
+      </aside>
+    </div>
+    <div class="container" style="margin-top:56px"><CtaBand waMessage={waMsg} /></div>
+  </section>
+  <script>
+    import { nfoStatus } from '../../lib/nfo';
+    const el = document.getElementById('nfo-status')!;
+    el.textContent = { upcoming: 'Opening soon', open: 'Open now', closed: 'Closed' }[nfoStatus(el.dataset.start!, el.dataset.end!)];
+  </script>
+</Base>

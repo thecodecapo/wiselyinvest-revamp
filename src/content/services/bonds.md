@@ -5,7 +5,7 @@ metaDescription: Build regular income with government, PSU and high-rated corpor
 h1: Bonds and Fixed-Income Investments for Regular Income
 summary: Government, PSU and high-rated corporate bonds and debt funds, for predictable income and lower volatility than equity.
 cta: Explore bond options
-order: 6
+order: 8
 updated: 2026-12-03
 highlights:
   - Government, PSU and AAA/AA-rated corporate bonds

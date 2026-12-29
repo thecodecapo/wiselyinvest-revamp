@@ -59,6 +59,19 @@ const posts = defineCollection({
   }),
 });
 
+// New fund offers. The fields match the planned admin console: title, start and end date,
+// enabled, tags, and one rich text body. The listing description is the body's first paragraph.
+const nfos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/nfos' }),
+  schema: z.object({
+    title: z.string(),
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date(),
+    enabled: z.boolean().default(true),
+    tags: z.array(z.string()).default([]),
+  }).refine((n) => n.endDate >= n.startDate, { message: 'endDate must not be before startDate' }),
+});
+
 const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
@@ -81,4 +94,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { services, cities, posts, testimonials, team };
+export const collections = { services, cities, posts, nfos, testimonials, team };

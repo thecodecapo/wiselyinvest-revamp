@@ -2,15 +2,15 @@
 city: Mumbai
 state: Maharashtra
 order: 3
-metaTitle: Mutual Fund Distributor in Mumbai | SIP & ELSS
-metaDescription: AMFI-registered mutual fund distributor serving Mumbai, Thane and Navi Mumbai online. Goal-based SIPs, ELSS, PMS access and yearly check-ins.
+metaTitle: Mutual Fund Distributor in Mumbai | SIP Investment
+metaDescription: AMFI-registered mutual fund distributor serving Mumbai, Thane and Navi Mumbai online. Goal-based SIPs, PMS access and yearly check-ins.
 h1: Mutual Fund Distributor in Mumbai
 intro: Mumbai investors have no shortage of apps and tips. What's missing is someone who picks up the phone. We serve clients across Mumbai, Thane and Navi Mumbai online, with the attention of a personal distributor.
 areas: [Andheri, Bandra, Powai, Goregaon, Malad, Borivali, Lower Parel, Chembur, Ghatkopar, Thane, Navi Mumbai]
 updated: 2026-12-03
 audiences:
   - title: Corporate professionals
-    text: Bonuses, ESOPs and RSUs arrive in lumps. We help you invest them in mutual funds through STPs, and use ELSS if you file under the old regime.
+    text: Bonuses, ESOPs and RSUs arrive in lumps. We help you invest them in mutual funds through STPs, instead of all at once.
   - title: Investors with scattered portfolios
     text: Many Mumbai investors hold 15 to 25 funds across several apps. We help you see them in one place and spot the overlap.
   - title: Larger portfolios
@@ -28,7 +28,6 @@ faqs:
 
 - **Goal-based SIPs** with annual step-ups.
 - **Lump-sum deployment** through Systematic Transfer Plans.
-- **ELSS** for tax saving under the old regime.
 - **PMS and bonds** for larger portfolios.
 
 ## How onboarding works

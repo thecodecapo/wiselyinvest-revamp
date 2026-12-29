@@ -14,22 +14,22 @@ unlock-the-power-of-nfo-a-smart-investor-s-guide, why-sip-is-the-most-preferred-
 | Old slug | Redirect to |
 |---|---|
 | what-is-sip-mutual-funds | /post/what-is-sip |
-| top-5-elss-tax-saving-mutual-funds-2019 | /tax-planning |
+| top-5-elss-tax-saving-mutual-funds-2019 | /post/tax-planning-everything-you-need-to-know |
 | tips-to-become-a-smart-investor | /post/7-things-to-consider-before-investing-in-mutual-funds-for-beginners |
 | top-10-investment-options-to-consider | /post/5-types-of-short-term-investment-options-everyone-must-know |
 | where-can-you-invest | /post/5-types-of-short-term-investment-options-everyone-must-know |
 | mutual-funds-for-long-term | /mutual-funds |
-| long-term-equity-savings | /tax-planning |
+| long-term-equity-savings | /post/tax-planning-everything-you-need-to-know |
 | choose-rightly-invest-wisely | /about |
 | wisely-invest | /about |
 | good-financial-advice-is-important-to-good-investment | /about |
 | bitcoin-vs-safe-investment-plansip | /sip |
 | peer-to-peer-lending-everything-you-need-to-know | /bonds |
-| filing-income-tax-return-for-businesses-is-important | /tax-planning |
+| filing-income-tax-return-for-businesses-is-important | /post/tax-planning-everything-you-need-to-know |
 | top-6-signs-that-you-are-not-making-enough-money | /blog |
 | top-3-financial-advice-parents-should-stop-giving | /blog |
 | saving-habits-for-generation-next | /blog |
-| know-these-financial-deadlines-before-it-is-too-late | /tax-planning |
+| know-these-financial-deadlines-before-it-is-too-late | /post/tax-planning-everything-you-need-to-know |
 
 ## Drop (dated news, redirect to /blog)
 

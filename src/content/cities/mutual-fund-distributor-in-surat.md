@@ -3,8 +3,8 @@ city: Surat
 state: Gujarat
 hq: true
 order: 1
-metaTitle: Mutual Fund Distributor in Surat | SIP & ELSS
-metaDescription: Surat-based mutual fund distributor in Vesu. SIPs, ELSS and retirement investing for families, professionals and textile & diamond business owners.
+metaTitle: Mutual Fund Distributor in Surat | SIP Investment
+metaDescription: Surat-based mutual fund distributor in Vesu. SIPs, bonds and retirement investing for families, professionals and textile & diamond business owners.
 h1: Mutual Fund Distributor in Surat
 intro: Wisely Invest is based in Vesu, Surat. We help Surat families, salaried professionals and business owners invest in mutual funds with clear goals, and we're a short drive or a WhatsApp message away.
 areas: [Vesu, Adajan, Athwa, Piplod, City Light, Pal, Althan, Udhna, Varachha, Katargam, Bhatar, Ghod Dod Road]
@@ -13,7 +13,7 @@ audiences:
   - title: Textile and diamond business owners
     text: Cash flow in Surat's textile and diamond trades is seasonal. We use flexible SIPs, liquid funds for working-capital surpluses, and step-up plans in good years, so investing doesn't compete with the business.
   - title: Salaried professionals
-    text: For employees at Hazira, the SEZ and Surat's growing IT and services firms, we set up SIPs aligned to salary dates, ELSS for tax, and SIPs for retirement alongside your EPF.
+    text: For employees at Hazira, the SEZ and Surat's growing IT and services firms, we set up SIPs aligned to salary dates, and SIPs for retirement alongside your EPF.
   - title: Families planning big goals
     text: Children's education, a home in Vesu or Pal, a daughter's wedding. We give each goal its own SIP and timeline, so one doesn't eat into another.
 faqs:

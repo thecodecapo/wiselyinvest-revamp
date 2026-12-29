@@ -1,10 +1,13 @@
 export const services = [
   { href: '/sip', label: 'SIP Investment' },
   { href: '/mutual-funds', label: 'Mutual Funds' },
-  { href: '/tax-planning', label: 'Tax Saving (ELSS)' },
   { href: '/retirement-planning', label: 'Investing for Retirement' },
   { href: '/portfolio-management', label: 'PMS Access' },
+  { href: '/sif', label: 'Specialized Investment Funds (SIF)' },
+  { href: '/aif', label: 'Alternative Investment Funds (AIF)' },
   { href: '/bonds', label: 'Bonds' },
+  { href: '/real-estate-bonds', label: 'Real Estate Bonds' },
+  { href: '/gift-city-nri-investment', label: 'GIFT City & NRI Investment' },
 ];
 
 export const tools = [
@@ -12,3 +15,7 @@ export const tools = [
   { href: '/tools/lumpsum-vs-sip-calculator', label: 'Lump Sum vs SIP' },
   { href: '/tools/tax-saving-calculator', label: 'Tax Saving Calculator' },
 ];
+
+// Header CTA. AMFI's distributor FAQs (Q.8c) name "free portfolio review" as an inducement
+// distributors should avoid, so the label stays neutral. See README > Wording rules.
+export const headerCta = { href: '/book-consultation', label: 'Share your CAS' };

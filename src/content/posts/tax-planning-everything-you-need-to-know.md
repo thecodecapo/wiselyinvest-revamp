@@ -25,7 +25,7 @@ The new regime has lower slab rates but almost no deductions. The old regime has
 
 | Option | Lock-in | Return type |
 |---|---|---|
-| [ELSS mutual funds](/tax-planning) | 3 years | Market-linked |
+| ELSS mutual funds | 3 years | Market-linked |
 | PPF | 15 years | Government-set fixed rate |
 | Tax-saver FD | 5 years | Fixed |
 | NSC | 5 years | Fixed |

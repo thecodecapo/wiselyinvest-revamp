@@ -2,7 +2,7 @@
 city: Ahmedabad
 state: Gujarat
 order: 2
-metaTitle: Mutual Fund Distributor in Ahmedabad | SIP & ELSS
+metaTitle: Mutual Fund Distributor in Ahmedabad | SIP Investment
 metaDescription: Mutual funds and SIPs for Ahmedabad business families and professionals. Online onboarding, video reviews and regular visits from our Surat team.
 h1: Mutual Fund Distributor in Ahmedabad
 intro: We work with Ahmedabad investors entirely online, with video reviews and e-KYC, backed by our Surat office. Same people, same service, without the commute.
@@ -12,7 +12,7 @@ audiences:
   - title: Family businesses
     text: Ahmedabad's trading and manufacturing families often keep surplus cash idle in current accounts. We help them put it to work through liquid and short-duration funds, and set up long-term equity SIPs for each family member.
   - title: Pharma, engineering and IT professionals
-    text: For professionals around SG Highway, GIFT City and the industrial estates, we set up ELSS, step-up SIPs and SIPs for retirement around your salary.
+    text: For professionals around SG Highway, GIFT City and the industrial estates, we set up step-up SIPs and SIPs for retirement around your salary.
   - title: Next-generation investors
     text: Many of our Ahmedabad clients are the second generation, investing for the first time on their own. We keep it simple, explain every fund, and build habits that last.
 faqs:
@@ -33,4 +33,4 @@ faqs:
 
 ## What we help with
 
-SIPs for each family goal, ELSS for tax saving, SIPs for retirement, service on funds you already hold, and access to PMS and bonds for larger portfolios.
+SIPs for each family goal, SIPs for retirement, service on funds you already hold, and access to PMS and bonds for larger portfolios.

@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import NfoDemoNote from '../../components/NfoDemoNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { formatDate } from '../../lib/site';
+import { NFO_DEMO, isoDay, nfoDescription, nfoStatus } from '../../lib/nfo';
+const nfos = (await getCollection('nfos', (n) => n.data.enabled)).sort((a, b) => +b.data.startDate - +a.data.startDate);
+const isOpen = (n: (typeof nfos)[number]) => nfoStatus(isoDay(n.data.startDate), isoDay(n.data.endDate)) === 'open';
+---
+<Base title="New Fund Offers (NFO) Open Now" description="New mutual fund offers open for subscription: what each fund invests in, its start and end dates, and the risks to know." noindex={NFO_DEMO}>
+  <NfoDemoNote />
+  <PageHead h1="New Fund Offers open now" lead="A New Fund Offer (NFO) is the first time a mutual fund scheme is open to investors. Open a fund to read what it does before you decide." crumbs={[{ name: 'New Fund Offers', href: '/nfo' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="nfo-list" id="nfo-list">
+        {nfos.map((n) => (
+          <article class="card nfo-card" data-start={isoDay(n.data.startDate)} data-end={isoDay(n.data.endDate)} hidden={!isOpen(n)}>
+            <div class="nfo-card__main">
+              <h2><a href={`/nfo/${n.id}`}>{n.data.title}</a></h2>
+              <p>{nfoDescription(n.body)}</p>
+              {n.data.tags.length > 0 && <ul class="nfo-tags" aria-label="Tags">{n.data.tags.map((t) => <li>{t}</li>)}</ul>}
+            </div>
+            <div class="nfo-card__side">
+              <dl class="nfo-dates">
+                <div><dt>Start date</dt><dd>{formatDate(n.data.startDate)}</dd></div>
+                <div><dt>End date</dt><dd>{formatDate(n.data.endDate)}</dd></div>
+              </dl>
+              <a class="btn btn--primary" href={`/nfo/${n.id}`} aria-label={`View details of ${n.data.title}`}>View details <span class="arr">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="card" id="nfo-empty" hidden={nfos.some(isOpen)}>
+        <h2 style="font-size:1.4rem">No new fund offers are open today</h2>
+        <p class="muted" style="margin:0">Existing mutual funds are open all year. <a href="/mutual-funds">See how mutual funds work</a>.</p>
+      </div>
+      <p class="small muted" style="margin:24px 0 0">Being listed here is not a recommendation to invest. A new fund has no past performance to look at. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+      <div style="margin-top:56px"><CtaBand heading="Not sure what an NFO does?" text="Call us and we will go through the scheme document with you in plain words. You decide." waMessage="Hi Wisely Invest, I have a question about a new fund offer (NFO)." /></div>
+    </div>
+  </section>
+  <script>
+    import { nfoStatus } from '../../lib/nfo';
+    // The page is built ahead of time, so recheck the dates on the day it is viewed.
+    let open = 0;
+    document.querySelectorAll<HTMLElement>('#nfo-list > [data-start]').forEach((el) => {
+      el.hidden = nfoStatus(el.dataset.start!, el.dataset.end!) !== 'open';
+      if (!el.hidden) open++;
+    });
+    document.getElementById('nfo-empty')!.hidden = open > 0;
+  </script>
+</Base>

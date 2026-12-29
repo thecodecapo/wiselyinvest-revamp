@@ -3,7 +3,7 @@ city: Pune
 state: Maharashtra
 order: 4
 metaTitle: Mutual Fund Distributor in Pune | SIPs for IT Pros
-metaDescription: AMFI-registered mutual fund distributor for Pune's IT and engineering professionals. Step-up SIPs, ELSS and early-retirement goals, all online.
+metaDescription: AMFI-registered mutual fund distributor for Pune's IT and engineering professionals. Step-up SIPs and early-retirement goals, all online.
 h1: Mutual Fund Distributor in Pune
 intro: Pune's IT and engineering professionals often start earning well early but invest without a goal in mind. We help you put a good salary to work through SIPs built around clear goals.
 areas: [Hinjewadi, Kharadi, Baner, Wakad, Viman Nagar, Magarpatta, Hadapsar, Kothrud, Aundh, Pimpri-Chinchwad]
@@ -27,7 +27,6 @@ faqs:
 ## What we do for Pune investors
 
 - Goal-based SIPs with annual step-ups.
-- ELSS for tax saving under the old regime.
 - SIPs for early-retirement goals.
 - Service on mutual funds you already hold.
 
