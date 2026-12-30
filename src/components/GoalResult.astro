@@ -1,0 +1,26 @@
+---
+// Result panel and script shared by the education, marriage and goal calculators.
+// Fields: cost, infl, rate, saved, and either `yrs` or the child's age `now` and `at`.
+interface Props { costLabel: string }
+---
+<span class="muted">Monthly SIP needed</span>
+<span class="calc__big" data-out="sip">–</span>
+<p class="small muted" data-out="note" style="margin:0"></p>
+<div class="calc__rows">
+  <div><span>{Astro.props.costLabel}</span><strong data-out="cost">–</strong></div>
+  <div><span>Your savings could grow to</span><strong data-out="savings">–</strong></div>
+  <div><span>Or a SIP rising 10% a year, from</span><strong data-out="stepSip">–</strong></div>
+  <div><span>Or a one-time investment today</span><strong data-out="lumpsum">–</strong></div>
+</div>
+<script>
+  import { inr, pct, yrs, bindCalc } from '../lib/calc';
+  import { goal } from '../lib/calc-math';
+  bindCalc('#goal', { cost: inr, infl: pct, rate: pct, saved: inr, yrs, now: yrs, at: yrs }, (v) => {
+    const years = v.yrs ?? v.at - v.now;
+    const g = goal(v.cost, years, v.infl, v.rate, v.saved);
+    return {
+      sip: inr(g.sip), cost: inr(g.cost), savings: inr(g.savings), stepSip: inr(g.stepSip), lumpsum: inr(g.lumpsum),
+      note: g.gap === 0 ? 'At these rates, your savings could already cover this goal.' : `for ${years} ${years === 1 ? 'year' : 'years'}`,
+    };
+  });
+</script>

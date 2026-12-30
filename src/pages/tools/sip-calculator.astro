@@ -29,7 +29,7 @@ const faqs = [
             <div><span>Total invested</span><strong data-out="inv">–</strong></div>
             <div><span>Estimated gains</span><strong data-out="gain">–</strong></div>
           </div>
-          <p class="small muted" style="margin-top:14px">Cream: your money. Gold: estimated gains. Illustration only, assuming a constant return.</p>
+          <p class="small muted" style="margin-top:14px">Green: your money. Grey: estimated gains. Illustration only, assuming a constant return.</p>
           <a class="btn btn--primary" href="/book-consultation" style="margin-top:8px">Start a SIP for this goal</a>
         </div>
       </div>
@@ -38,16 +38,11 @@ const faqs = [
     </div>
   </section>
   <script>
-    import { inr, bindCalc } from '../../lib/calc';
-    bindCalc('#sip', { amt: inr, rate: (v) => v + '%', yrs: (v) => v + ' yrs', step: (v) => v + '%' }, ({ amt, rate, yrs, step }) => {
-      const r = rate / 100 / 12;
-      let fv = 0, inv = 0, m = amt;
-      for (let i = 0; i < yrs * 12; i++) {
-        if (i > 0 && i % 12 === 0) m = m * (1 + step / 100);
-        fv = (fv + m) * (1 + r);
-        inv += m;
-      }
-      return { fv: inr(fv), inv: inr(inv), gain: inr(fv - inv), bar: (inv / fv) * 100 };
+    import { inr, pct, yrs, bindCalc } from '../../lib/calc';
+    import { sip } from '../../lib/calc-math';
+    bindCalc('#sip', { amt: inr, rate: pct, yrs, step: pct }, (v) => {
+      const { value, invested } = sip(v.amt, v.rate, v.yrs, v.step);
+      return { fv: inr(value), inv: inr(invested), gain: inr(value - invested), bar: (invested / value) * 100 };
     });
   </script>
 </Base>

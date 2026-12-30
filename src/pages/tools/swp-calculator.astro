@@ -1,0 +1,55 @@
+---
+import Calculator from '../../layouts/Calculator.astro';
+import RangeField from '../../components/RangeField.astro';
+const faqs = [
+  { q: 'What is an SWP?', a: 'A Systematic Withdrawal Plan sells a small part of your mutual fund units every month and pays the money to your bank account. The rest stays invested.' },
+  { q: 'Can the money run out?', a: 'Yes. If you withdraw more than the investment earns, the balance falls every month. A market fall early on can make it run out sooner than this calculator shows.' },
+  { q: 'Is SWP income taxed?', a: 'Each withdrawal is a sale of units, so only the gain in it is taxed as capital gains. The rate depends on the type of fund and how long you held the units. Please check with your CA.' },
+];
+---
+<Calculator
+  path="/tools/swp-calculator"
+  id="swp"
+  name="SWP Calculator"
+  title="SWP Calculator | Monthly Income from Mutual Funds"
+  description="Free SWP calculator. See how long your investment could last if you withdraw a fixed amount every month, and what could be left."
+  lead="Withdraw a fixed amount every month and see how long your money could last."
+  note="Assumes the same return every month, before tax and exit load."
+  cta="Talk to us about an SWP"
+  bandHeading="Need a regular income from your investments?"
+  bandText="We’ll explain how a Systematic Withdrawal Plan works, including tax and exit loads, and set up the one you choose."
+  faqs={faqs}
+>
+  <Fragment slot="fields">
+    <RangeField id="corpus" label="Amount invested" min={100000} max={50000000} step={100000} value={5000000} />
+    <RangeField id="out" label="Monthly withdrawal" min={1000} max={500000} step={1000} value={30000} />
+    <RangeField id="rate" label="Expected return (% a year)" min={1} max={15} step={0.5} value={8} />
+    <RangeField id="yrs" label="Withdraw for (years)" min={1} max={40} step={1} value={20} />
+  </Fragment>
+  <Fragment slot="result">
+    <span class="muted" data-out="label">Value left at the end</span>
+    <span class="calc__big" data-out="big">–</span>
+    <div class="calc__rows">
+      <div><span>Amount invested</span><strong data-out="inv">–</strong></div>
+      <div><span>Total withdrawn</span><strong data-out="withdrawn">–</strong></div>
+      <div><span>Money lasts</span><strong data-out="lasts">–</strong></div>
+    </div>
+  </Fragment>
+  <script>
+    import { inr, pct, yrs, bindCalc } from '../../lib/calc';
+    import { swp } from '../../lib/calc-math';
+    const span = (months: number) => {
+      const y = Math.floor(months / 12), m = months % 12;
+      return [y && yrs(y), m && `${m} ${m === 1 ? 'month' : 'months'}`].filter(Boolean).join(' ') || 'Under a month';
+    };
+    bindCalc('#swp', { corpus: inr, out: inr, rate: pct, yrs }, (v) => {
+      const res = swp(v.corpus, v.out, v.rate, v.yrs);
+      return {
+        label: res.ranOut ? 'Money runs out after' : `Value left after ${yrs(v.yrs)}`,
+        big: res.ranOut ? span(res.lasted) : inr(res.left),
+        inv: inr(v.corpus), withdrawn: inr(res.withdrawn),
+        lasts: res.ranOut ? span(res.lasted) : `${yrs(v.yrs)} or more`,
+      };
+    });
+  </script>
+</Calculator>

@@ -51,6 +51,7 @@ services:
       - { type: redirect, source: /sip-advisor-in-pune, destination: /mutual-fund-distributor-in-pune }
       # ELSS / tax saving is no longer a service page
       - { type: redirect, source: /tax-planning, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /tools/tax-saving-calculator, destination: /tools }
       # Old Wix blog category URLs
       - { type: redirect, source: /blog/categories/*, destination: /blog }
       # Retired Wix blog posts (docs/blog-migration.md)

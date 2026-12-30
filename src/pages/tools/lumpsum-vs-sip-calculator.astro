@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
 ---
-<Base title="Lump Sum vs SIP Calculator" description="Compare investing a lump sum today with spreading the same amount through a monthly SIP. See the estimated value of each over your time period.">
-  <PageHead h1="Lump Sum vs SIP Calculator" lead="Have a sum to invest? Compare putting it all in now with spreading it out through a monthly SIP." crumbs={[{ name: 'Calculators', href: '/tools' }, { name: 'Lump Sum vs SIP', href: '/tools/lumpsum-vs-sip-calculator' }]} />
+<Base title="Lumpsum vs SIP Calculator" description="Compare investing a lump sum today with spreading the same amount through a monthly SIP. See the estimated value of each over your time period.">
+  <PageHead h1="Lumpsum vs SIP Calculator" lead="Have a sum to invest? Compare putting it all in now with spreading it out through a monthly SIP." crumbs={[{ name: 'Calculators', href: '/tools' }, { name: 'Lumpsum vs SIP', href: '/tools/lumpsum-vs-sip-calculator' }]} />
   <section class="section">
     <div class="container">
       <div class="calc" id="lvs">
@@ -28,15 +28,11 @@ import CtaBand from '../../components/CtaBand.astro';
     </div>
   </section>
   <script>
-    import { inr, bindCalc } from '../../lib/calc';
-    bindCalc('#lvs', { total: inr, months: (v) => String(v), rate: (v) => v + '%', yrs: (v) => v + ' yrs' }, ({ total, months, rate, yrs }) => {
-      const r = rate / 100 / 12, n = yrs * 12;
-      const ls = total * Math.pow(1 + r, n);
-      const m = Math.min(months, n), inst = total / m;
-      let v = 0;
-      for (let i = 0; i < m; i++) v = (v + inst) * (1 + r);
-      v = v * Math.pow(1 + r, n - m);
-      return { ls: inr(ls), sip: inr(v), diff: inr(ls - v), m: String(m) };
+    import { inr, pct, yrs, bindCalc } from '../../lib/calc';
+    import { lumpsumVsSip } from '../../lib/calc-math';
+    bindCalc('#lvs', { total: inr, months: String, rate: pct, yrs }, (v) => {
+      const res = lumpsumVsSip(v.total, v.months, v.rate, v.yrs);
+      return { ls: inr(res.lumpsum), sip: inr(res.spread), diff: inr(res.lumpsum - res.spread), m: res.months };
     });
   </script>
 </Base>

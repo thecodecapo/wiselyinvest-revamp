@@ -1,5 +1,7 @@
 export const inr = (n: number) =>
   '₹' + Math.round(n).toLocaleString('en-IN');
+export const pct = (n: number) => `${n}%`;
+export const yrs = (n: number) => `${n} ${n === 1 ? 'yr' : 'yrs'}`;
 
 type Fmt = Record<string, (v: number) => string>;
 type Out = Record<string, string | number>;

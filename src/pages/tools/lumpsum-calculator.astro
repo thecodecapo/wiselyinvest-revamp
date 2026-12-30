@@ -1,0 +1,45 @@
+---
+import Calculator from '../../layouts/Calculator.astro';
+import RangeField from '../../components/RangeField.astro';
+const faqs = [
+  { q: 'How is lumpsum growth calculated?', a: 'We compound the amount once a year at the return you choose. ₹1 lakh at 12% a year for 10 years becomes about ₹3.11 lakh.' },
+  { q: 'What return should I assume?', a: 'Use a conservative figure. Try 10% to 12% for diversified equity funds and 6% to 7% for debt funds as illustrations, not promises. Real markets never deliver the same return every year.' },
+  { q: 'Should I invest it all at once?', a: 'A lumpsum has more time in the market, but carries the risk of investing just before a fall. Spreading it out reduces that risk. Our Lumpsum vs SIP calculator compares the two.' },
+];
+---
+<Calculator
+  path="/tools/lumpsum-calculator"
+  id="lump"
+  name="Lumpsum Calculator"
+  title="Lumpsum Calculator | One-Time Investment Returns"
+  description="Free lumpsum calculator. See what a one-time mutual fund investment could grow to over the years, and the estimated gains."
+  lead="See what a one-time investment could grow to."
+  note="Green: your money. Grey: estimated gains. Assumes the same return every year."
+  cta="Talk to us about investing it"
+  bandHeading="Got a bonus, sale proceeds or maturity amount?"
+  bandText="We’ll explain how a lumpsum and a Systematic Transfer Plan work, and set up the one you choose."
+  faqs={faqs}
+>
+  <Fragment slot="fields">
+    <RangeField id="amt" label="One-time investment" min={5000} max={10000000} step={5000} value={500000} />
+    <RangeField id="rate" label="Expected return (% a year)" min={1} max={20} step={0.5} value={12} />
+    <RangeField id="yrs" label="Time period (years)" min={1} max={40} step={1} value={10} />
+  </Fragment>
+  <Fragment slot="result">
+    <span class="muted">Estimated value</span>
+    <span class="calc__big" data-out="fv">–</span>
+    <div class="bar" aria-hidden="true"><span data-out="bar"></span></div>
+    <div class="calc__rows">
+      <div><span>Amount invested</span><strong data-out="inv">–</strong></div>
+      <div><span>Estimated gains</span><strong data-out="gain">–</strong></div>
+    </div>
+  </Fragment>
+  <script>
+    import { inr, pct, yrs, bindCalc } from '../../lib/calc';
+    import { grow } from '../../lib/calc-math';
+    bindCalc('#lump', { amt: inr, rate: pct, yrs }, (v) => {
+      const fv = grow(v.amt, v.rate, v.yrs);
+      return { fv: inr(fv), inv: inr(v.amt), gain: inr(fv - v.amt), bar: (v.amt / fv) * 100 };
+    });
+  </script>
+</Calculator>
