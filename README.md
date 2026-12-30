@@ -49,7 +49,7 @@ Components only read the CSS variables in `:root`. Swap those values (and the fo
 ## Deploying on Render
 
 1. In Render: **New > Blueprint**, pick this repo. `render.yaml` creates a static site that builds `main`, with PR previews on.
-2. DNS stays on Wix until the demo is approved. To launch: add `www.wiselyinvest.com` as a custom domain in Render, then point DNS (Cloudflare) at it.
+2. DNS stays on Wix until the demo is approved. To launch: add `www.wiselyinvest.com` as a custom domain in Render, then point DNS (Cloudflare) at it. Then change `site_url` and `display_url` in `public/admin/config.yml`, which the CMS uses for its View Live links, and add the new address to `ALLOWED_ORIGIN` on the admin server.
 3. After launch: submit `https://www.wiselyinvest.com/sitemap-index.xml` in Search Console and set the target country to India.
 4. Check that `/sip` (no trailing slash) serves the page directly on Render; canonicals and the sitemap use no trailing slash.
 
