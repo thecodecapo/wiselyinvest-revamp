@@ -1,13 +1,32 @@
 ---
 title: Demo India Manufacturing Fund
+description: "An open-ended equity scheme that invests mainly in Indian companies that make goods, from auto parts and chemicals to electronics and capital equipment."
 startDate: 2026-12-28
 endDate: 2027-01-11
 enabled: true
 demo: true
 tags: [Equity, Thematic, Very high risk]
----
+presentation: /files/nfo/demo-fund-presentation.pdf
+reasons: |-
+  - Companies are adding factory capacity in India for both local demand and exports.
+  - The theme covers many industries, so the fund is not tied to a single sector.
+  - The manager picks companies on balance sheet strength, order books and cash flow.
+faqs:
+  - q: "What is the minimum investment?"
+    a: |-
+      You can start with **₹500**, in one go or as a SIP once the fund reopens.
+  - q: "Can I withdraw at any time?"
+    a: |-
+      Yes. The fund is open-ended.
 
-An open-ended equity scheme that invests mainly in Indian companies that make goods, from auto parts and chemicals to electronics and capital equipment.
+      - Within 1 year: 1% exit load
+      - After 1 year: no exit load
+  - q: "What happens after the NFO closes?"
+    a: |-
+      Units are allotted, and the fund reopens for daily buying and selling at its NAV.
+knowMore: |-
+  This is a demo fund, so there are no fund house documents. On a real fund, links to the scheme document, factsheet and fund page go here.
+---
 
 ## What the fund does
 
@@ -21,14 +40,6 @@ The fund puts at least 80% of its money in shares of companies in the manufactur
 | Minimum investment | ₹500 |
 | Exit load | 1% if redeemed within 1 year |
 | Risk-o-meter | Very high |
-
-## Investment rationale
-
-As stated by the fund house in its scheme document:
-
-- Companies are adding factory capacity in India for both local demand and exports.
-- The theme covers many industries, so the fund is not tied to a single sector.
-- The manager picks companies on balance sheet strength, order books and cash flow.
 
 ## Risks to know
 

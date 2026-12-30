@@ -32,7 +32,7 @@
     "instagram": "",
     "googleBusiness": ""
   },
-  "formEndpoint": "",
+  "formEndpoint": "https://wiselyinvest-cms-auth.onrender.com/leads",
   "gaId": "",
   "gtmId": ""
 }

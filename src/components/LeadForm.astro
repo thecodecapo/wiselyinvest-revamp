@@ -37,9 +37,12 @@ const { context = 'Website', compact = false, heading, interest } = Astro.props;
   <p class="form__status" role="status" aria-live="polite"></p>
 </form>
 <script>
-  // Sends the lead to formEndpoint when one is configured (site settings),
-  // otherwise opens WhatsApp with the details pre-filled so no lead is lost in the demo.
+  // Sends the lead to formEndpoint when one is configured (site settings), otherwise opens WhatsApp
+  // with the details pre-filled. If sending fails, the visitor gets the same WhatsApp message as a link.
   document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
+    const endpoint = form.dataset.endpoint;
+    // The server may be asleep. Wake it when the visitor starts typing, so sending is quick.
+    if (endpoint) form.addEventListener('focusin', () => { fetch(`${endpoint}/ping`, { mode: 'no-cors' }).catch(() => {}); }, { once: true });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = form.querySelector('.form__status') as HTMLElement;
@@ -50,18 +53,24 @@ const { context = 'Website', compact = false, heading, interest } = Astro.props;
       data.context = form.dataset.context || '';
       const w = window as any;
       (w.dataLayer = w.dataLayer || []).push({ event: 'lead_submit', lead_type: data.interest, page: data.page });
-      const endpoint = form.dataset.endpoint;
-      if (endpoint) {
-        try {
-          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-          if (!res.ok) throw new Error();
-          location.href = '/thank-you';
-          return;
-        } catch { status.textContent = 'Something went wrong. Please call or WhatsApp us instead.'; return; }
-      }
       const lines = [`Hi Wisely Invest, I'd like a call back.`, `Name: ${data.name}`, `Phone: ${data.phone}`, data.city && `City: ${data.city}`, `Need: ${data.interest}`, data.message && `Note: ${data.message}`].filter(Boolean);
-      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
-      status.textContent = 'Thanks! WhatsApp has opened with your details. Press send and we will reply shortly.';
+      const whatsapp = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (!endpoint) {
+        window.open(whatsapp, '_blank', 'noopener');
+        status.textContent = 'Thanks! WhatsApp has opened with your details. Press send and we will reply shortly.';
+        return;
+      }
+      const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      button.disabled = true;
+      status.textContent = 'Sending your details…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(30_000) });
+        if (!res.ok) throw new Error();
+        location.href = '/thank-you';
+      } catch {
+        const a = Object.assign(document.createElement('a'), { href: whatsapp, target: '_blank', rel: 'noopener', textContent: 'Send them on WhatsApp' });
+        status.replaceChildren('We could not send your details. ', a, ' instead, or call us.');
+      } finally { button.disabled = false; }
     });
   });
 </script>

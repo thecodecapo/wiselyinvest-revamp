@@ -6,10 +6,13 @@ backend:
   name: github
   repo: thecodecapo/wiselyinvest-revamp
   branch: main
-  # GitHub login goes through the small OAuth service in /oauth (render.yaml: wiselyinvest-cms-auth).
+  # Login and GitHub access go through the admin server in /oauth. When it moves to another host, change
+  # base_url and api_root here, ADMIN_API in src/lib/site.ts and the form endpoint in Site settings.
   base_url: https://wiselyinvest-cms-auth.onrender.com
   auth_endpoint: auth
+  api_root: https://wiselyinvest-cms-auth.onrender.com/github
 
+locale: wisely # English with a plain Log in button (see index.html)
 publish_mode: editorial_workflow
 media_folder: public/images/uploads
 public_folder: /images/uploads
@@ -20,6 +23,48 @@ slug:
   clean_accents: true
 
 collections:
+  - name: nfos
+    label: New fund offers (NFO)
+    label_singular: NFO
+    description: Each fund here gets its own page. A fund shows on the site from its start date to its end date, then moves to "Recently closed".
+    folder: src/content/nfos
+    create: true
+    slug: "{{slug}}"
+    preview_path: nfo/{{slug}}
+    summary: "{{title}} ({{startDate}} to {{endDate}})"
+    sortable_fields: [startDate, endDate, title]
+    view_filters:
+      - { label: Switched off, field: enabled, pattern: false }
+    fields:
+      - { label: Fund name, name: title, widget: string }
+      - { label: Description, name: description, widget: text, hint: "One or two sentences. Shown on the home page, the NFO list and at the top of the fund page." }
+      - { label: Start date, name: startDate, widget: datetime, format: YYYY-MM-DD, date_format: DD MMM YYYY, time_format: false, default: "" }
+      - { label: End date, name: endDate, widget: datetime, format: YYYY-MM-DD, date_format: DD MMM YYYY, time_format: false, default: "", hint: "The last day investors can apply. Must be on or after the start date." }
+      - { label: Show on the website, name: enabled, widget: boolean, default: true, hint: "Switch off to hide this fund completely." }
+      - { label: Tags, name: tags, widget: list, required: false, hint: "Separate with commas, e.g. Equity, Index fund. Add SIF for a Specialized Investment Fund: it switches the risk warning to the SIF one." }
+      - label: Presentation file
+        name: presentation
+        widget: file
+        required: false
+        media_folder: /public/files/nfo
+        public_folder: /files/nfo
+        media_library: { config: { max_file_size: 25000000 } } # bytes
+        hint: "PDF from the fund house, up to 25 MB. Visitors get a Download presentation button."
+      - { label: About the fund, name: body, widget: markdown, editor_components: [image], hint: "What the fund does, key details and the risks to know." }
+      - { label: Reasons to invest, name: reasons, widget: markdown, required: false, editor_components: [], hint: "Use the fund house's own reasons. The page says they are stated by the fund house." }
+      - label: FAQs
+        label_singular: question
+        name: faqs
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.q}}"
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: markdown, editor_components: [] }
+      - { label: To know more, name: knowMore, widget: markdown, required: false, editor_components: [], hint: "Links to the fund page, scheme documents and anything else worth reading." }
+      - { label: Demo fund, name: demo, widget: boolean, default: false, required: false, hint: "Only for made-up examples. Shows a notice that the fund is not real." }
+
   - name: posts
     label: Blog posts
     label_singular: Blog post

@@ -15,9 +15,3 @@ export function nfoStatus(startDay: string, endDay: string, now = new Date()): N
 
 /** Front-matter dates are parsed as UTC midnight, so the UTC day is the day that was written. */
 export const isoDay = (d: Date) => d.toISOString().slice(0, 10);
-
-/** First paragraph of the rich text body as plain text: the listing description. */
-export function nfoDescription(body = ''): string {
-  const para = body.split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !/^(#|[-*>|]|\d+\.|!\[|<)/.test(p)) ?? '';
-  return para.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ');
-}

@@ -5,8 +5,10 @@ import PageHead from '../../components/PageHead.astro';
 import NfoDemoNote from '../../components/NfoDemoNote.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { formatDate, waLink } from '../../lib/site';
-import { NFO_DEMO, isoDay, nfoDescription, nfoStatus } from '../../lib/nfo';
+import Faq from '../../components/Faq.astro';
+import { faqSchema, formatDate, waLink } from '../../lib/site';
+import { markdownToHtml } from '../../lib/markdown';
+import { NFO_DEMO, isoDay, nfoStatus } from '../../lib/nfo';
 
 export async function getStaticPaths() {
   const nfos = await getCollection('nfos', (n) => n.data.enabled);
@@ -17,14 +19,18 @@ const { Content } = await render(nfo);
 const d = nfo.data;
 const start = isoDay(d.startDate);
 const end = isoDay(d.endDate);
-const isSif = d.tags.includes('SIF');
+const isSif = d.tags.some((t) => t.trim().toUpperCase() === 'SIF');
 const labels = { upcoming: 'Opening soon', open: 'Open now', closed: 'Closed' };
 const waMsg = `Hi Wisely Invest, I have a question about the NFO: ${d.title}.`;
-const desc = nfoDescription(nfo.body);
+const desc = d.description.replace(/\s+/g, ' ').trim();
+const reasons = await markdownToHtml(d.reasons);
+const knowMore = await markdownToHtml(d.knowMore);
+const faqs = await Promise.all(d.faqs.map(async (f) => ({ ...f, html: await markdownToHtml(f.a) })));
+const fileType = d.presentation?.match(/\.(\w+)$/)?.[1].toUpperCase();
 ---
-<Base title={`${d.title}: NFO Details`} description={desc.length > 155 ? `${desc.slice(0, 152).replace(/\s+\S*$/, '')}…` : desc} noindex={NFO_DEMO}>
+<Base title={`${d.title}: NFO Details`} description={desc.length > 155 ? `${desc.slice(0, 152).replace(/\s+\S*$/, '')}…` : desc} noindex={NFO_DEMO} schema={[faqSchema(faqs.map((f) => ({ q: f.q, a: f.html })))]}>
   {d.demo && <NfoDemoNote text="This fund is fictional. It is not a real offer and you cannot invest in it." />}
-  <PageHead h1={d.title} eyebrow="New Fund Offer" crumbs={[{ name: 'New Fund Offers', href: '/nfo' }, { name: d.title, href: `/nfo/${nfo.id}` }]}>
+  <PageHead h1={d.title} eyebrow="New Fund Offer" lead={desc} crumbs={[{ name: 'New Fund Offers', href: '/nfo' }, { name: d.title, href: `/nfo/${nfo.id}` }]}>
     {d.tags.length > 0 && <ul class="nfo-tags" aria-label="Tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
     <dl class="nfo-dates" style="margin-top:20px">
       <div><dt>Status</dt><dd id="nfo-status" data-start={start} data-end={end}>{labels[nfoStatus(start, end)]}</dd></div>
@@ -34,12 +40,27 @@ const desc = nfoDescription(nfo.body);
     <div class="btn-row">
       <a class="btn btn--primary" href="/book-consultation">Ask about this fund <span class="arr">→</span></a>
       <a class="btn btn--whatsapp" href={waLink(waMsg)} rel="noopener">WhatsApp</a>
+      {d.presentation && <a class="btn btn--ghost" href={d.presentation} download>Download presentation{fileType && ` (${fileType})`}</a>}
     </div>
   </PageHead>
   <section class="section">
     <div class="container with-aside">
       <article class="prose">
         <Content />
+        {reasons && (
+          <section id="reasons">
+            <h2>Reasons to invest</h2>
+            <p class="muted">As stated by the fund house in its own material.</p>
+            <Fragment set:html={reasons} />
+          </section>
+        )}
+        {faqs.length > 0 && <div id="faqs" style="margin-top:3em"><Faq faqs={faqs} /></div>}
+        {knowMore && (
+          <section id="know-more">
+            <h2>To know more</h2>
+            <Fragment set:html={knowMore} />
+          </section>
+        )}
         <blockquote><p>This page is for information and is not a recommendation to invest. We are a mutual fund distributor and may earn commission from the fund house. See our <a href="/disclosures">Disclosures</a>.</p><p>{isSif ? 'Investments in Specialized Investment Fund involves relatively higher risk including potential loss of capital, liquidity risk and market volatility. Please read all investment strategy related documents carefully before making the investment decision.' : 'Mutual fund investments are subject to market risks, read all scheme related documents carefully.'}</p></blockquote>
       </article>
       <aside class="aside-sticky">

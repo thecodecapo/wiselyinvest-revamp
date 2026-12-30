@@ -11,6 +11,7 @@
     "cms": "npx decap-server"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.13"
   }
