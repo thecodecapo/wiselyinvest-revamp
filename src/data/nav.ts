@@ -25,5 +25,5 @@ export const tools = [
 ];
 
 // Header CTA. AMFI's distributor FAQs (Q.8c) name "free portfolio review" as an inducement
-// distributors should avoid, so the label stays neutral. See README > Wording rules.
-export const headerCta = { href: '/book-consultation', label: 'Share your CAS' };
+// distributors should avoid, so the label leaves out "free". See README > Wording rules.
+export const headerCta = { href: '/portfolio-review', label: 'Portfolio review' };

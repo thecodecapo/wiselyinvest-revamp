@@ -2,12 +2,14 @@
 //   /auth, /login, /callback  login for the CMS and the submissions page (accounts.mjs, or GitHub)
 //   /github/*                 the CMS's access to the content repo (github-proxy.mjs)
 //   /leads*                   contact submissions (leads.mjs)
+//   /review*                  AI summary for the portfolio review page (review.mjs)
 // Settings are listed in the README under "Admin server".
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { hasAccounts, logIn } from './accounts.mjs';
 import { handleGitHub } from './github-proxy.mjs';
 import { handleLeads, rateLimit, visitorIp } from './leads.mjs';
+import { handleReview } from './review.mjs';
 
 const { GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ALLOWED_ORIGIN = '', PORT = 10000 } = process.env;
 const origins = ALLOWED_ORIGIN.split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
@@ -54,10 +56,11 @@ function corsHeaders(req) {
 async function handle(req, res) {
   const url = new URL(req.url, `https://${req.headers.host}`);
   const path = url.pathname;
-  const api = /^\/(leads|github)(\/|$)/.exec(path)?.[1];
+  const api = /^\/(leads|github|review)(\/|$)/.exec(path)?.[1];
   if (api) {
     const headers = corsHeaders(req);
     if (req.method === 'OPTIONS') return res.writeHead(204, headers).end();
+    if (api === 'review') return handleReview(req, res, path, headers);
     return api === 'leads' ? handleLeads(req, res, path, headers) : handleGitHub(req, res, url, headers);
   }
   const scope = url.searchParams.get('scope') || 'repo';

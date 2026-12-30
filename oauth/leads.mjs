@@ -11,7 +11,7 @@ const MAX_BODY = 10_000; // bytes
 const FIELDS = { name: 120, phone: 20, email: 200, city: 80, interest: 80, message: 3000, page: 200, context: 200 };
 const LIST_LIMIT = 5000;
 
-class HttpError extends Error {
+export class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 
@@ -58,12 +58,12 @@ function postgresStore() {
 
 const store = DATABASE_URL ? postgresStore() : memoryStore();
 
-async function readJson(req) {
+export async function readJson(req, max = MAX_BODY) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > MAX_BODY) throw new HttpError(413, 'Message is too long.');
+    if (size > max) throw new HttpError(413, 'Message is too long.');
     chunks.push(chunk);
   }
   try {
