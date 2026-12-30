@@ -24,4 +24,4 @@ Mutual fund investments are subject to market risks. Read all scheme-related doc
 
 ## Grievances
 
-Contact us first at **[email]** or +91 93747 26576. If unresolved, you may approach the fund house, AMFI, or SEBI through SCORES (scores.sebi.gov.in).
+Contact us first at wiselyinvest20@gmail.com or +91 93747 26576. If unresolved, you may approach the fund house, AMFI, or SEBI through SCORES (scores.sebi.gov.in).

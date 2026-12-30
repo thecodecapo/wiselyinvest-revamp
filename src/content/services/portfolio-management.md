@@ -1,6 +1,6 @@
 ---
 title: PMS Access
-metaTitle: Portfolio Management Services (PMS) in Surat & Mumbai
+metaTitle: Portfolio Management Services (PMS) in Surat
 metaDescription: Access SEBI-registered PMS strategies from ₹50 lakh. Compare discretionary and non-discretionary PMS, fees and risk with a Surat-based distributor.
 h1: Portfolio Management Services (PMS) for Larger Portfolios
 summary: Professionally managed, concentrated stock portfolios held in your own name, for investors with ₹50 lakh or more.

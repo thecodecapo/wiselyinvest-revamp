@@ -3,7 +3,7 @@
 Six posts are rewritten for 2026 and live at their original `/post/{slug}` URLs. For the rest, the recommended action is below.
 Copy couldn't be exported automatically, so each needs the original text pasted in (Wix: Blog > Posts > export, or copy from the live page), then refreshed.
 
-**Done (rewritten, same URL):** what-is-sip, understanding-portfolio-management-meaning-types-and-objectives, 7-things-to-consider-before-investing-in-mutual-funds-for-beginners, how-to-wisely-use-mutual-funds-for-retirement-planning, tax-planning-everything-you-need-to-know, 5-types-of-short-term-investment-options-everyone-must-know
+**Done (rewritten, same URL):** what-is-sip, understanding-portfolio-management-meaning-types-and-objectives, 7-things-to-consider-before-investing-in-mutual-funds-for-beginners, how-to-wisely-use-mutual-funds-for-retirement-planning, 5-types-of-short-term-investment-options-everyone-must-know
 
 ## Refresh and keep (evergreen)
 
@@ -14,22 +14,22 @@ unlock-the-power-of-nfo-a-smart-investor-s-guide, why-sip-is-the-most-preferred-
 | Old slug | Redirect to |
 |---|---|
 | what-is-sip-mutual-funds | /post/what-is-sip |
-| top-5-elss-tax-saving-mutual-funds-2019 | /tax-planning |
+| top-5-elss-tax-saving-mutual-funds-2019 | /blog |
 | tips-to-become-a-smart-investor | /post/7-things-to-consider-before-investing-in-mutual-funds-for-beginners |
 | top-10-investment-options-to-consider | /post/5-types-of-short-term-investment-options-everyone-must-know |
 | where-can-you-invest | /post/5-types-of-short-term-investment-options-everyone-must-know |
 | mutual-funds-for-long-term | /mutual-funds |
-| long-term-equity-savings | /tax-planning |
+| long-term-equity-savings | /blog |
 | choose-rightly-invest-wisely | /about |
 | wisely-invest | /about |
 | good-financial-advice-is-important-to-good-investment | /about |
 | bitcoin-vs-safe-investment-plansip | /sip |
 | peer-to-peer-lending-everything-you-need-to-know | /bonds |
-| filing-income-tax-return-for-businesses-is-important | /tax-planning |
+| filing-income-tax-return-for-businesses-is-important | /blog |
 | top-6-signs-that-you-are-not-making-enough-money | /blog |
 | top-3-financial-advice-parents-should-stop-giving | /blog |
 | saving-habits-for-generation-next | /blog |
-| know-these-financial-deadlines-before-it-is-too-late | /tax-planning |
+| know-these-financial-deadlines-before-it-is-too-late | /blog |
 
 ## Drop (dated news, redirect to /blog)
 

@@ -4,11 +4,11 @@ import Base from '../layouts/Base.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import PostCard from '../components/PostCard.astro';
 import Faq from '../components/Faq.astro';
+import NfoBanner from '../components/NfoBanner.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { faqSchema, site, telLink, waLink } from '../lib/site';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('posts', (p) => !p.data.draft))
   .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
   .slice(0, 3);
@@ -16,7 +16,7 @@ const testimonials = await getCollection('testimonials');
 const problems = [
   { t: "Your SIP is running, but is it in the right fund?", en: 'You started SIPs years ago, but nobody has checked if those funds still fit your goals.' },
   { t: "So many funds, no idea what each one does.", en: 'Ten funds that hold the same stocks is not diversification. We help you spot the overlap.' },
-  { t: "Every March, a last-minute rush to save tax?", en: 'Plan ELSS and other tax savers through the year instead of rushing in the last week.' },
+  { t: "Heard about a new fund, but unsure what it does?", en: 'We explain what an NFO invests in, what it costs and its risks, before you decide.' },
   { t: "Nobody ever worked out your retirement number.", en: 'Our calculators show what a monthly SIP could grow to, so you can set a target.' },
   { t: "Market fell, and you stopped your SIP in panic?", en: 'Stopping at the bottom costs the most. Talk to us before you decide.' },
   { t: "Sold a fund, then never got a call back?", en: 'KYC, nominations, switches and redemptions: we handle the service after the sale.' },
@@ -31,8 +31,8 @@ const faqs = [
 ];
 ---
 <Base
-  title="Mutual Fund Distributor in Surat | SIP & ELSS | Wisely Invest"
-  description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, ELSS tax saving and retirement investing for families across Gujarat and Maharashtra."
+  title="Mutual Fund Distributor in Surat | SIP & NFO | Wisely Invest"
+  description="Surat-based AMFI-registered mutual fund distributor. Goal-based SIPs, bonds and retirement investing for families across Gujarat and Maharashtra."
   schema={[faqSchema(faqs)]}
 >
   <section class="hero" id="hero">
@@ -40,9 +40,10 @@ const faqs = [
       <div>
         <h1 class="hero__h1">AMFI-registered mutual fund distributor in Surat</h1>
         <p class="hero__display">Invest wisely. Plan with <span class="hi" lang="hi">भरोसा</span>.</p>
-        <p class="hero__sub">SIPs, ELSS tax saving and retirement investing for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
+        <p class="hero__sub">SIPs, bonds and retirement investing for families across Gujarat and Maharashtra, explained in plain words and reviewed every year.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/book-consultation">Book a call <span class="arr">→</span></a>
+          <a class="btn btn--white" href="/nfo">Explore NFO</a>
           <a class="btn btn--ghost" href={waLink()} rel="noopener">WhatsApp us</a>
         </div>
         <ul class="hero__checks">
@@ -66,6 +67,8 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <NfoBanner />
 
   <section class="section" style="padding-bottom:0">
     <div class="container" data-reveal><TrustStrip /></div>
@@ -129,30 +132,6 @@ const faqs = [
       <div class="btn-row" style="margin-top:28px">
         <a class="btn btn--brand" href="/about">Meet the team <span class="arr">→</span></a>
         <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--brand">
-    <div class="container">
-      <div class="grid grid-2" style="align-items:end;margin-bottom:28px" data-reveal>
-        <div>
-          <span class="eyebrow">Where we work</span>
-          <h2>Surat first. Then all of Gujarat and Maharashtra.</h2>
-        </div>
-        <p class="lead">Meet us at our office in Vesu, or do everything online with video calls and Aadhaar e-KYC.</p>
-      </div>
-      <div class="cities" data-reveal>
-        {cities.map((c) => (
-          <a class="city" href={`/${c.id}`}>
-            <span class="city__n">{c.data.city}</span>
-            <span class="city__s">{c.data.hq && <b>Head office</b>}{c.data.state}</span>
-          </a>
-        ))}
-      </div>
-      <div class="city-more">
-        {['Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane'].map((c) => <span class="chip">{c}</span>)}
-        <a class="chip" href="/locations">All cities →</a>
       </div>
     </div>
   </section>

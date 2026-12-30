@@ -48,7 +48,7 @@ const posts = defineCollection({
     ...seo,
     title: z.string(),
     excerpt: z.string(),
-    category: z.enum(['Mutual Funds', 'SIP', 'Tax Saving', 'Goal-based Investing', 'Regular Income']),
+    category: z.enum(['Mutual Funds', 'SIP', 'Goal-based Investing', 'Regular Income']),
     author: z.string().default('Wisely Invest Research Desk'),
     reviewedBy: z.string().optional(),
     published: z.coerce.date(),
@@ -57,6 +57,20 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     faqs: z.array(faq).default([]),
   }),
+});
+
+// New fund offers. The fields match the planned admin console: title, start and end date,
+// enabled, tags, and one rich text body. The listing description is the body's first paragraph.
+const nfos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/nfos' }),
+  schema: z.object({
+    title: z.string(),
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date(),
+    enabled: z.boolean().default(true),
+    tags: z.array(z.string()).default([]),
+    demo: z.boolean().default(false), // fictional fund, shown with a notice
+  }).refine((n) => n.endDate >= n.startDate, { message: 'endDate must not be before startDate' }),
 });
 
 const testimonials = defineCollection({
@@ -81,4 +95,4 @@ const team = defineCollection({
   }),
 });
 
-export const collections = { services, cities, posts, testimonials, team };
+export const collections = { services, cities, posts, nfos, testimonials, team };

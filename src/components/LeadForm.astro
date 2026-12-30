@@ -1,7 +1,7 @@
 ---
 import { site, waLink } from '../lib/site';
-interface Props { context?: string; compact?: boolean; heading?: string }
-const { context = 'Website', compact = false, heading } = Astro.props;
+interface Props { context?: string; compact?: boolean; heading?: string; interest?: string }
+const { context = 'Website', compact = false, heading, interest } = Astro.props;
 ---
 <form class="form lead-form" data-endpoint={site.formEndpoint} data-context={context} data-wa={site.whatsapp} novalidate>
   {heading && <h2 style="font-size:1.4rem">{heading}</h2>}
@@ -19,10 +19,14 @@ const { context = 'Website', compact = false, heading } = Astro.props;
     <select name="interest">
       <option>Start a SIP</option>
       <option>Service my existing mutual funds</option>
-      <option>Save tax (ELSS)</option>
+      <option>Children's education or marriage</option>
       <option>Investing for retirement</option>
       <option>PMS access</option>
+      <option>SIF or AIF</option>
       <option>Bonds / regular income</option>
+      <option>Unlisted shares</option>
+      <option>GIFT City or NRI investment</option>
+      <option selected={interest === 'nfo'}>New fund offer (NFO)</option>
       <option>Something else</option>
     </select>
   </label>
