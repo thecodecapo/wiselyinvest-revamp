@@ -34,13 +34,13 @@ Wisely Invest is an AMFI-registered mutual fund distributor, not a SEBI-register
 
 ## New fund offers (NFOs)
 
-Each file in `src/content/nfos` has `title`, `startDate`, `endDate`, `enabled`, `tags` and a body. The first paragraph of the body is the description on the listing page. A fund is listed only while it is enabled and between its two dates (India time); the browser rechecks this, so a fund closes on time without a rebuild.
+Staff add and edit funds at `/admin` > New fund offers. Each file in `src/content/nfos` has `title`, `description`, `startDate`, `endDate`, `enabled`, `tags`, `presentation` (an uploaded file in `public/files/nfo`), `reasons`, `faqs`, `knowMore` and a body ("About the fund"). Empty sections are left off the page. A fund is listed only while it is enabled and between its two dates (India time); the browser rechecks this, so a fund closes on time without a rebuild.
 
 Funds past their end date move to "Recently closed"; set `enabled: false` to take one off the site.
 
 Funds marked `demo: true` are fictional and show a notice. The Kotak Infinity fund is real; its facts need checking against the fund house's ISID. While `NFO_DEMO` in `src/lib/nfo.ts` is `true`, all NFO pages stay out of search engines. Before launch: delete the demo files, set `NFO_DEMO` to `false`, and remove `nfo` from the sitemap filter in `astro.config.mjs`.
 
-AMFI's distributor FAQs (Q.13) say distributors must use scheme marketing material supplied by the fund house, and need its prior approval for write-ups that name a scheme. Take the "Investment rationale" text from the fund house and credit it as theirs.
+AMFI's distributor FAQs (Q.13) say distributors must use scheme marketing material supplied by the fund house, and need its prior approval for write-ups that name a scheme. Take the "Reasons to invest" text from the fund house and credit it as theirs.
 
 ## Applying the Claude Design system
 
@@ -53,22 +53,29 @@ Components only read the CSS variables in `:root`. Swap those values (and the fo
 3. After launch: submit `https://www.wiselyinvest.com/sitemap-index.xml` in Search Console and set the target country to India.
 4. Check that `/sip` (no trailing slash) serves the page directly on Render; canonicals and the sitemap use no trailing slash.
 
-## CMS login on the live site
+## Admin server
 
-`/admin` signs in with GitHub through a tiny OAuth service in `oauth/` (deployed by the Blueprint as `wiselyinvest-cms-auth`).
+`/admin` (content) and `/admin/submissions` (contact forms) share one login, served by the small Node server in `oauth/`. The Blueprint runs it on Render as `wiselyinvest-cms-auth`, but it is plain Node and runs on any host: `cd oauth && npm ci && node server.mjs`.
 
-1. GitHub > Settings > Developer settings > OAuth Apps > **New OAuth App**
-   - Homepage URL: your site URL (e.g. `https://wiselyinvest.onrender.com`)
-   - Authorization callback URL: `https://wiselyinvest-cms-auth.onrender.com/callback`
-2. In Render, open `wiselyinvest-cms-auth` > Environment and set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (from the OAuth App) and `ALLOWED_ORIGIN` (the site URL, comma-separate several).
-3. If Render gives the auth service a different URL, update `backend.base_url` in `public/admin/config.yml` and the callback URL in the OAuth App.
+| Setting | What it does |
+|---|---|
+| `ALLOWED_ORIGIN` | Site address, e.g. `https://wiselyinvest.onrender.com` (comma-separate several). Password login needs it |
+| `ADMIN_USERS` | Username and password accounts, comma-separated. Make each entry with `node oauth/add-user.mjs <username>`; it holds a hash, never the password |
+| `SESSION_SECRET` | Long random text that signs logins. Optional when `GITHUB_CLIENT_SECRET` is set |
+| `CMS_GITHUB_TOKEN` | Lets those accounts edit content. A GitHub fine-grained token for this one repo, with read and write on Contents, Pull requests and Issues. It stays on the server |
+| `CMS_REPO` | Content repo, defaults to `thecodecapo/wiselyinvest-revamp` |
+| `DATABASE_URL` | Postgres for contact submissions. **Without it, submissions are kept in memory and lost on every restart: demo only** |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Optional "Log in with GitHub", from a GitHub OAuth App with callback `{server}/callback`. Works for people with write access to the repo |
 
-The free Render plan sleeps when idle, so the first login of the day can take ~30 seconds.
-Locally you can skip all this: run `npx decap-server` next to `npm run dev`.
+Moving to another host: set these there, then change the server address in `public/admin/config.yml` (`base_url`, `api_root`), `ADMIN_API` in `src/lib/site.ts` and `formEndpoint` in `src/data/site.json`.
 
-## Lead form
+On Render's free plan the server sleeps when idle, so the first login of the day can take about a minute. Locally you can skip the login: run `npx decap-server` next to `npm run dev`.
 
-`formEndpoint` in site settings is empty, so forms open WhatsApp with the lead's details pre-filled. Point it at any JSON endpoint (Formspree, a Google Apps Script, a CRM webhook) to receive submissions directly; the form then redirects to `/thank-you`.
+## Contact submissions
+
+Forms post to `formEndpoint` in site settings, then go to `/thank-you`. If sending fails, the visitor gets a WhatsApp link with the same details. Leave `formEndpoint` empty to send everything to WhatsApp. Submissions are personal data: they are never written to this repo.
+
+Before launch: set `DATABASE_URL`, replace the demo account, and add email alerts if the client wants them.
 Calls, WhatsApp clicks and form submissions push `lead_click` / `lead_submit` events to `dataLayer` for GTM/GA4 once `gtmId` is set.
 
 ## Before launch (placeholders highlighted in yellow on the site)

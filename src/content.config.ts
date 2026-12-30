@@ -59,16 +59,23 @@ const posts = defineCollection({
   }),
 });
 
-// New fund offers. The fields match the planned admin console: title, start and end date,
-// enabled, tags, and one rich text body. The listing description is the body's first paragraph.
+// Decap writes an empty string when an optional field is cleared.
+const optionalText = z.string().optional().transform((v) => v?.trim() || undefined);
+
+// New fund offers, edited in the CMS (public/admin/config.yml > nfos). The body is "About the fund".
 const nfos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/nfos' }),
   schema: z.object({
     title: z.string(),
+    description: z.string(),
     startDate: z.coerce.date(),
     endDate: z.coerce.date(),
     enabled: z.boolean().default(true),
     tags: z.array(z.string()).default([]),
+    presentation: optionalText, // path of the uploaded file, offered as a download
+    reasons: optionalText, // Markdown
+    faqs: z.array(faq).default([]), // answers are Markdown
+    knowMore: optionalText, // Markdown
     demo: z.boolean().default(false), // fictional fund, shown with a notice
   }).refine((n) => n.endDate >= n.startDate, { message: 'endDate must not be before startDate' }),
 });

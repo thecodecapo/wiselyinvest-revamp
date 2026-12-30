@@ -10,5 +10,27 @@
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+    <a class="submissions-link" href="/admin/submissions">Contact submissions</a>
+    <style>
+      .submissions-link { position: fixed; left: 16px; bottom: 16px; z-index: 1000; padding: 10px 16px; border-radius: 6px; background: #0f1411; color: #fff; font: 600 15px/1.2 system-ui, sans-serif; text-decoration: none; }
+      .submissions-link[hidden] { display: none; }
+    </style>
+    <script>
+      CMS.registerLocale('wisely', { auth: { loginWithGitHub: 'Log in' } });
+      // Keep the submissions link off the editing screens, where it would cover fields.
+      const placeLink = () => { document.querySelector('.submissions-link').hidden = /\/(entries|new)/.test(location.hash); };
+      addEventListener('hashchange', placeLink); addEventListener('popstate', placeLink); placeLink();
+      // A fund that ends before it starts would stop the website from building, so refuse to save it.
+      CMS.registerEventListener({
+        name: 'preSave',
+        handler: ({ entry }) => {
+          const start = entry.getIn(['data', 'startDate']);
+          const end = entry.getIn(['data', 'endDate']);
+          if (entry.get('collection') === 'nfos' && start && end && String(end) < String(start)) {
+            throw new Error('The end date is before the start date. Please correct the dates and save again.');
+          }
+        },
+      });
+    </script>
   </body>
 </html>

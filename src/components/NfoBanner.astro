@@ -3,7 +3,7 @@
 // Pages are built ahead of time, so the script rechecks the dates and hides the section when nothing is open.
 import { getCollection } from 'astro:content';
 import { formatDate } from '../lib/site';
-import { isoDay, nfoDescription, nfoStatus } from '../lib/nfo';
+import { isoDay, nfoStatus } from '../lib/nfo';
 const MAX = 3;
 const nfos = (await getCollection('nfos', (n) => n.data.enabled)).sort((a, b) => +b.data.startDate - +a.data.startDate);
 const shown = new Set(nfos.filter((n) => nfoStatus(isoDay(n.data.startDate), isoDay(n.data.endDate)) === 'open').slice(0, MAX));
@@ -26,7 +26,7 @@ const shown = new Set(nfos.filter((n) => nfoStatus(isoDay(n.data.startDate), iso
             <li data-start={isoDay(n.data.startDate)} data-end={isoDay(n.data.endDate)} hidden={!shown.has(n)}>
               <a href={`/nfo/${n.id}`}>
                 <span class="nfo-hero__name">{n.data.title}</span>
-                <span class="nfo-hero__desc">{nfoDescription(n.body)}</span>
+                <span class="nfo-hero__desc">{n.data.description}</span>
                 <span class="nfo-hero__date">Open {formatDate(n.data.startDate)} to {formatDate(n.data.endDate)}</span>
               </a>
             </li>

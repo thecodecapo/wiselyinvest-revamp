@@ -2,6 +2,9 @@ import site from '../data/site.json';
 
 export { site };
 
+/** The admin server in /oauth. Fixed here, not in the CMS settings, because staff logins are sent to it. */
+export const ADMIN_API: string = import.meta.env.PUBLIC_ADMIN_API || 'https://wiselyinvest-cms-auth.onrender.com';
+
 export const waLink = (msg: string = site.whatsappMessage) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 

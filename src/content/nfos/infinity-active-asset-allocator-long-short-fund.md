@@ -1,13 +1,20 @@
 ---
 title: Infinity Active Asset Allocator Long-Short Fund
+description: "A Specialized Investment Fund strategy from Kotak Mahindra Mutual Fund that combines actively managed debt with arbitrage."
 startDate: 2026-12-14
 endDate: 2026-12-22
 enabled: true
 demo: false
 tags: [SIF, Interval strategy, Kotak Mahindra Mutual Fund]
+reasons: |-
+  - The arbitrage part aims to capture price spreads with fully hedged exposure.
+  - Units are to be listed, so gains on units held for more than one year are expected to be taxed at 12.5%. Slide 7 of the fund house's presentation explains the tax treatment.
+knowMore: |-
+  - [Fund page](https://infinitysif.kotakmf.com/funds/active-asset-allocator-long-short)
+  - [Presentation](https://kotakmf.com/documents/Infinity_Active_Asset_Allocator_Long_Short_SIF_Final_PPT)
+  - [Frequently asked questions](https://kotakmf.com/documents/FAQs_Infinity_Asset_Allocator_Long-Short_Fund)
+  - [Key reasons to invest, by the fund house](https://kotakmf.com/documents/Infinity_Active_Asset_Allocator_LS_Fund_Key_Reasons_to_Invest)
 ---
-
-A Specialized Investment Fund strategy from Kotak Mahindra Mutual Fund that combines actively managed debt with arbitrage.
 
 ## What the fund does
 
@@ -25,13 +32,6 @@ The strategy brings together two parts. The debt part invests in bonds and money
 
 Please check every detail against the fund house's latest Investment Strategy Information Document (ISID).
 
-## Investment rationale
-
-As stated by the fund house in its launch material:
-
-- The arbitrage part aims to capture price spreads with fully hedged exposure.
-- Units are to be listed, so gains on units held for more than one year are expected to be taxed at 12.5%. Slide 7 of the fund house's presentation explains the tax treatment.
-
 ## Risks to know
 
 - **Derivatives risk.** The strategy may use derivatives, including limited unhedged short positions, which can lead to losses.
@@ -39,10 +39,3 @@ As stated by the fund house in its launch material:
 - **Liquidity risk.** You can redeem only on set days, and listed units may trade rarely or below their NAV.
 - **Tax risk.** Tax rules can change. Please confirm your position with a Chartered Accountant.
 - **No track record.** A new strategy has no past performance to judge.
-
-## Fund house documents
-
-- [Fund page](https://infinitysif.kotakmf.com/funds/active-asset-allocator-long-short)
-- [Presentation](https://kotakmf.com/documents/Infinity_Active_Asset_Allocator_Long_Short_SIF_Final_PPT)
-- [Frequently asked questions](https://kotakmf.com/documents/FAQs_Infinity_Asset_Allocator_Long-Short_Fund)
-- [Key reasons to invest, by the fund house](https://kotakmf.com/documents/Infinity_Active_Asset_Allocator_LS_Fund_Key_Reasons_to_Invest)
