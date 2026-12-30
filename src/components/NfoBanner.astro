@@ -1,26 +1,51 @@
 ---
-// Home page strip below the hero. The script hides it when no offer is open today.
+// Second hero on the home page: pitch on the left, up to three open offers on the right.
+// Pages are built ahead of time, so the script rechecks the dates and hides the section when nothing is open.
 import { getCollection } from 'astro:content';
-import { isoDay } from '../lib/nfo';
-const nfos = await getCollection('nfos', (n) => n.data.enabled);
-const windows = nfos.map((n) => [isoDay(n.data.startDate), isoDay(n.data.endDate)]);
+import { formatDate } from '../lib/site';
+import { isoDay, nfoDescription, nfoStatus } from '../lib/nfo';
+const MAX = 3;
+const nfos = (await getCollection('nfos', (n) => n.data.enabled)).sort((a, b) => +b.data.startDate - +a.data.startDate);
+const shown = new Set(nfos.filter((n) => nfoStatus(isoDay(n.data.startDate), isoDay(n.data.endDate)) === 'open').slice(0, MAX));
 ---
-{windows.length > 0 && (
-  <section class="nfo-banner" id="nfo-banner" aria-label="New fund offers" data-windows={JSON.stringify(windows)}>
-    <div class="container nfo-banner__in">
+{nfos.length > 0 && (
+  <section class="nfo-hero" id="nfo-hero" aria-labelledby="nfo-hero-title" data-max={MAX} hidden={shown.size === 0}>
+    <div class="container nfo-hero__in">
       <div>
-        <p class="nfo-banner__t">New fund offers open now{nfos.some((n) => n.data.demo) && ' (demo)'}</p>
-        <p>See what each new fund invests in, when it opened and the risks to know.</p>
+        <span class="eyebrow">New Fund Offers open now</span>
+        <h2 class="nfo-hero__t" id="nfo-hero-title">New funds, explained before you decide.</h2>
+        <p class="nfo-hero__sub">See what each new fund invests in, why the fund house launched it, and the risks to know. All in plain words.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/nfo">Explore NFO <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="/book-consultation">Ask us about an NFO</a>
+        </div>
       </div>
-      <a class="btn btn--primary" href="/nfo">Explore NFO <span class="arr">→</span></a>
+      <div>
+        <ul class="nfo-hero__list">
+          {nfos.map((n) => (
+            <li data-start={isoDay(n.data.startDate)} data-end={isoDay(n.data.endDate)} hidden={!shown.has(n)}>
+              <a href={`/nfo/${n.id}`}>
+                <span class="nfo-hero__name">{n.data.title}</span>
+                <span class="nfo-hero__desc">{nfoDescription(n.body)}</span>
+                <span class="nfo-hero__date">Open {formatDate(n.data.startDate)} to {formatDate(n.data.endDate)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="nfo-hero__fine">{nfos.some((n) => n.data.demo) && 'Funds with “Demo” in the name are fictional examples. '}Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+      </div>
     </div>
   </section>
 )}
 <script>
   import { nfoStatus } from '../lib/nfo';
-  const banner = document.getElementById('nfo-banner');
-  if (banner) {
-    const windows: [string, string][] = JSON.parse(banner.dataset.windows!);
-    banner.hidden = !windows.some(([s, e]) => nfoStatus(s, e) === 'open');
+  const hero = document.getElementById('nfo-hero');
+  if (hero) {
+    let shown = 0;
+    hero.querySelectorAll<HTMLElement>('[data-start]').forEach((el) => {
+      el.hidden = shown >= Number(hero.dataset.max) || nfoStatus(el.dataset.start!, el.dataset.end!) !== 'open';
+      if (!el.hidden) shown++;
+    });
+    hero.hidden = shown === 0;
   }
 </script>
