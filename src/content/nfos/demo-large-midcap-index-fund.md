@@ -3,6 +3,7 @@ title: Demo Large & Midcap Index Fund
 startDate: 2026-12-24
 endDate: 2027-01-07
 enabled: true
+demo: true
 tags: [Index fund, Large cap, Mid cap]
 ---
 

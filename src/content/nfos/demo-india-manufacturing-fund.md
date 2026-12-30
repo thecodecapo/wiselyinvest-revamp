@@ -3,6 +3,7 @@ title: Demo India Manufacturing Fund
 startDate: 2026-12-28
 endDate: 2027-01-11
 enabled: true
+demo: true
 tags: [Equity, Thematic, Very high risk]
 ---
 

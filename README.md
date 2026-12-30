@@ -19,7 +19,7 @@ Edit content locally in the CMS: run `npx decap-server` in a second terminal, th
 |---|---|
 | Business details (NAP, ARN, stats, form endpoint, GTM) | `src/data/site.json` (CMS: Site settings) |
 | Service pillar pages (`/sip`, `/mutual-funds`…) | `src/content/services/*.md` |
-| City landing pages (`/mutual-fund-distributor-in-surat`…) | `src/content/cities/*.md` |
+| City landing page (`/mutual-fund-distributor-in-surat`) | `src/content/cities/*.md` |
 | New fund offers (`/nfo`, `/nfo/{slug}`) | `src/content/nfos/*.md` (demo content; see below) |
 | Blog posts (`/post/{slug}`, old Wix slugs kept) | `src/content/posts/*.md` |
 | Testimonials, team | `src/content/testimonials`, `src/content/team` |
@@ -36,7 +36,9 @@ Wisely Invest is an AMFI-registered mutual fund distributor, not a SEBI-register
 
 Each file in `src/content/nfos` has `title`, `startDate`, `endDate`, `enabled`, `tags` and a body. The first paragraph of the body is the description on the listing page. A fund is listed only while it is enabled and between its two dates (India time); the browser rechecks this, so a fund closes on time without a rebuild.
 
-The current funds are fictional. While `NFO_DEMO` in `src/lib/nfo.ts` is `true`, the pages show a demo notice and stay out of search engines. Before real NFOs go live: replace the demo files, set `NFO_DEMO` to `false`, and remove `nfo` from the sitemap filter in `astro.config.mjs`.
+Funds past their end date move to "Recently closed"; set `enabled: false` to take one off the site.
+
+Funds marked `demo: true` are fictional and show a notice. The Kotak Infinity fund is real; its facts need checking against the fund house's ISID. While `NFO_DEMO` in `src/lib/nfo.ts` is `true`, all NFO pages stay out of search engines. Before launch: delete the demo files, set `NFO_DEMO` to `false`, and remove `nfo` from the sitemap filter in `astro.config.mjs`.
 
 AMFI's distributor FAQs (Q.13) say distributors must use scheme marketing material supplied by the fund house, and need its prior approval for write-ups that name a scheme. Take the "Investment rationale" text from the fund house and credit it as theirs.
 

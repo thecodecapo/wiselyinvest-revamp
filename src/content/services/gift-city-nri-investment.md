@@ -1,11 +1,11 @@
 ---
-title: GIFT City & NRI Investment
+title: GIFT City & NRI Investing
 metaTitle: GIFT City & NRI Investment | Surat Distributor
 metaDescription: How NRIs can invest in Indian mutual funds and how GIFT City funds work for NRIs and residents. Accounts, currency, tax basics and risks.
 h1: GIFT City and NRI Investment
 summary: How NRIs can invest in India from abroad, and how GIFT City funds work in foreign currency.
 cta: Ask an NRI or GIFT City question
-order: 10
+order: 11
 updated: 2026-12-29
 highlights:
   - NRI investing through NRE and NRO accounts

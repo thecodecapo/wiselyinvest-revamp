@@ -20,4 +20,4 @@ We share information only with fund houses, registrars (CAMS, KFintech) and KYC 
 
 ## Your choices
 
-You can ask us to access, correct or delete your information by contacting **[email]** or +91 93747 26576.
+You can ask us to access, correct or delete your information by contacting wiselyinvest20@gmail.com or +91 93747 26576.

@@ -3,6 +3,7 @@ title: Demo Short Duration Debt Fund
 startDate: 2026-12-29
 endDate: 2027-01-12
 enabled: true
+demo: true
 tags: [Debt, Short duration, Moderate risk]
 ---
 

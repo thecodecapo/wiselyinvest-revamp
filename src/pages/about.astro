@@ -9,7 +9,7 @@ const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.
 const members = await Promise.all(team.map(async (m) => ({ ...m, Content: (await render(m)).Content })));
 ---
 <Base title="About Wisely Invest | Our Team & Registrations" description={`Meet the team behind Wisely Invest, an AMFI-registered mutual fund distributor (${site.arn}) based in Vesu, Surat, serving investors since ${site.since}.`}>
-  <PageHead h1="About Wisely Invest" lead={`A Surat-based mutual fund distributor helping families, professionals and business owners invest in mutual funds since ${site.since}.`} crumbs={[{ name: 'About', href: '/about' }]} />
+  <PageHead h1="About Wisely Invest" lead={`In the mutual fund distribution business since ${site.since}, helping families, professionals and business owners from our office in Surat.`} crumbs={[{ name: 'About', href: '/about' }]} />
   <section class="section">
     <div class="container prose">
       <h2>Our approach</h2>
