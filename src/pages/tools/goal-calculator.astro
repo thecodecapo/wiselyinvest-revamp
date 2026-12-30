@@ -1,0 +1,32 @@
+---
+import Calculator from '../../layouts/Calculator.astro';
+import RangeField from '../../components/RangeField.astro';
+import GoalResult from '../../components/GoalResult.astro';
+const faqs = [
+  { q: 'How is the monthly SIP worked out?', a: 'We raise today’s cost by inflation each year to estimate the future cost, subtract what your existing savings could grow to, and find the monthly SIP that fills the gap at the return you chose.' },
+  { q: 'What if my target is a fixed amount?', a: 'Set inflation to 0%. The calculator then works towards exactly the amount you entered.' },
+  { q: 'What return should I assume?', a: 'Use a conservative figure. Try 10% to 12% for diversified equity funds and 6% to 7% for debt funds as illustrations, not promises. Real markets never deliver the same return every year.' },
+];
+---
+<Calculator
+  path="/tools/goal-calculator"
+  id="goal"
+  name="Goal Calculator"
+  title="Goal Calculator | Monthly SIP to Reach a Target"
+  description="Set a target amount and a date. See the monthly SIP or one-time investment needed to reach your goal, after inflation."
+  lead="A home, a car, a trip or a fund of your own. Set the target and see the monthly SIP it takes."
+  note="Assumes the same return and inflation every year."
+  cta="Start a SIP for this goal"
+  faqs={faqs}
+>
+  <Fragment slot="fields">
+    <RangeField id="cost" label="Target amount in today’s money" min={50000} max={20000000} step={50000} value={2500000} />
+    <RangeField id="yrs" label="Years to reach it" min={1} max={30} step={1} value={10} />
+    <RangeField id="infl" label="Inflation (% a year)" min={0} max={15} step={0.5} value={6} />
+    <RangeField id="rate" label="Expected return (% a year)" min={1} max={20} step={0.5} value={12} />
+    <RangeField id="saved" label="Already saved for this" min={0} max={10000000} step={50000} value={0} />
+  </Fragment>
+  <Fragment slot="result">
+    <GoalResult costLabel="Target after inflation" />
+  </Fragment>
+</Calculator>

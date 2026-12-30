@@ -50,6 +50,7 @@ services:
       - { type: redirect, source: /financial-advisor-in-ahmedabad, destination: /mutual-fund-distributor-in-surat }
       - { type: redirect, source: /sip-advisor-in-pune, destination: /mutual-fund-distributor-in-surat }
       # ELSS / tax saving is no longer a service page
+      - { type: redirect, source: /tools/tax-saving-calculator, destination: /tools }
       - { type: redirect, source: /tax-planning, destination: /mutual-funds }
       - { type: redirect, source: /post/tax-planning-everything-you-need-to-know, destination: /blog }
       # Only the Surat city page remains

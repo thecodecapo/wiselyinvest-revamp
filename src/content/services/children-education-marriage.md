@@ -6,7 +6,7 @@ h1: Investing for Your Child's Education and Marriage
 summary: A separate SIP for each milestone, with a target amount, a date, and less risk as the date gets closer.
 cta: Start a SIP for your child
 order: 3
-tool: /tools/sip-calculator
+tool: /tools/child-education-calculator
 updated: 2026-12-30
 highlights:
   - A separate goal and SIP for education and for marriage
@@ -34,7 +34,7 @@ Education usually comes first, often around age 18, and the date rarely moves. M
 
 1. **Start with today's cost.** Look up the current fees for the kind of course you have in mind, or what a wedding costs in your family.
 2. **Allow for rising prices.** At 8% a year, something that costs ₹10 lakh today would cost about ₹31.7 lakh in 15 years.
-3. **Work back to a monthly SIP.** Our [SIP calculator](/tools/sip-calculator) shows what a monthly amount could grow to.
+3. **Work back to a monthly SIP.** Our [child education](/tools/child-education-calculator) and [child marriage](/tools/child-marriage-calculator) calculators show the monthly amount it could take.
 
 ## Reducing risk as the date gets closer
 

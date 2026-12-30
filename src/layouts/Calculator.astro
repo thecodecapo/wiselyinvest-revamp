@@ -1,0 +1,32 @@
+---
+// Shared page shell for the calculators in /tools: fields on the left, result panel on the right.
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqSchema } from '../lib/site';
+interface Props {
+  id: string; path: string; name: string; title: string; description: string; lead: string;
+  note: string; cta: string; faqs: { q: string; a: string }[]; bandHeading?: string; bandText?: string;
+}
+const { id, path, name, title, description, lead, note, cta, faqs, bandHeading, bandText } = Astro.props;
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } };
+---
+<Base title={title} description={description} schema={[faqSchema(faqs), app]}>
+  <PageHead h1={name} lead={lead} crumbs={[{ name: 'Calculators', href: '/tools' }, { name, href: path }]} />
+  <section class="section">
+    <div class="container">
+      <div class="calc" id={id}>
+        <div><slot name="fields" /></div>
+        <div class="calc__result" aria-live="polite">
+          <slot name="result" />
+          <p class="small muted" style="margin-top:14px">{note} Illustration only, not a promise of returns. Mutual fund investments are subject to market risks.</p>
+          <a class="btn btn--primary" href="/book-consultation">{cta}</a>
+        </div>
+      </div>
+      <div class="with-aside" style="margin-top:56px"><Faq faqs={faqs} /><div></div></div>
+      <div style="margin-top:40px"><CtaBand heading={bandHeading} text={bandText} /></div>
+    </div>
+  </section>
+  <slot />
+</Base>

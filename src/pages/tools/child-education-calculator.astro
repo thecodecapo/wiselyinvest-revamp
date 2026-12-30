@@ -1,0 +1,35 @@
+---
+import Calculator from '../../layouts/Calculator.astro';
+import RangeField from '../../components/RangeField.astro';
+import GoalResult from '../../components/GoalResult.astro';
+const faqs = [
+  { q: 'How is the monthly SIP worked out?', a: 'We raise today’s cost by inflation each year to estimate the future cost, subtract what your existing savings could grow to, and find the monthly SIP that fills the gap at the return you chose.' },
+  { q: 'Why is education inflation set higher?', a: 'Course fees in India have often risen faster than everyday prices, so we start at 10%. Move the slider if you expect fees to rise faster or slower.' },
+  { q: 'When should I start?', a: 'The earlier you start, the smaller the monthly amount, because your money has more years to grow. Change your child’s age above to see the difference.' },
+];
+---
+<Calculator
+  path="/tools/child-education-calculator"
+  id="goal"
+  name="Child Education Calculator"
+  title="Child Education Calculator | SIP for College Fees"
+  description="Estimate what your child’s college education could cost in the future, and the monthly SIP or one-time investment needed to pay for it."
+  lead="See what college could cost when your child gets there, and the monthly SIP to be ready for it."
+  note="Assumes the same return and inflation every year."
+  cta="Start a SIP for education"
+  bandHeading="Start early, invest less every month."
+  bandText="Tell us your child’s age and the course you have in mind. We’ll explain the mutual funds that fit, and handle the paperwork. You decide."
+  faqs={faqs}
+>
+  <Fragment slot="fields">
+    <RangeField id="now" label="Child’s age today" min={0} max={17} step={1} value={5} />
+    <RangeField id="at" label="Age when college starts" min={18} max={25} step={1} value={18} />
+    <RangeField id="cost" label="Cost of the course today" min={100000} max={10000000} step={50000} value={2000000} />
+    <RangeField id="infl" label="Education inflation (% a year)" min={0} max={15} step={0.5} value={10} />
+    <RangeField id="rate" label="Expected return (% a year)" min={1} max={20} step={0.5} value={12} />
+    <RangeField id="saved" label="Already saved for this" min={0} max={5000000} step={25000} value={0} />
+  </Fragment>
+  <Fragment slot="result">
+    <GoalResult costLabel="Cost when college starts" />
+  </Fragment>
+</Calculator>

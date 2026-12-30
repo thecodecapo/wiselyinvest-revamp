@@ -6,7 +6,7 @@ h1: Investing for Retirement with Mutual Funds
 summary: Know your retirement number, build it with SIPs, then draw a monthly income through an SWP.
 cta: Start a retirement SIP
 order: 4
-tool: /tools/sip-calculator
+tool: /tools/retirement-calculator
 updated: 2026-12-03
 highlights:
   - Your retirement number, adjusted for inflation
@@ -41,4 +41,4 @@ Retirement is the one goal everyone has and most people under-fund. Living costs
 
 These are general illustrations, not personal advice. The right mix depends on your other income and risk comfort.
 
-Use the [SIP calculator](/tools/sip-calculator) to see what a monthly SIP could grow to, then book a call to start one.
+Use the [retirement calculator](/tools/retirement-calculator) to see how much you may need and the monthly SIP to build it, then book a call to start one.

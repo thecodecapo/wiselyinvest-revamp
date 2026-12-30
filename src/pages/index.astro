@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TrustStrip from '../components/TrustStrip.astro';
+import { tools } from '../data/nav';
 import PostCard from '../components/PostCard.astro';
 import Faq from '../components/Faq.astro';
 import NfoBanner from '../components/NfoBanner.astro';
@@ -144,10 +145,9 @@ const faqs = [
         <p class="lead">Private calculators. Nothing you type leaves your phone.</p>
       </div>
       <div class="tools">
-        <a class="tool" href="/tools/sip-calculator"><span class="tool__tag">Most used</span><span class="tool__t">SIP calculator →</span></a>
-        <a class="tool" href="/tools/lumpsum-vs-sip-calculator"><span class="tool__tag">Bonus or sale proceeds?</span><span class="tool__t">Lump sum vs SIP →</span></a>
-        <a class="tool" href="/tools/tax-saving-calculator"><span class="tool__tag">Updated for the new Act</span><span class="tool__t">ELSS tax saver →</span></a>
+        {tools.filter((t) => t.home).map((t) => <a class="tool" href={t.href}><span class="tool__tag">{t.tag}</span><span class="tool__t">{t.label} →</span></a>)}
       </div>
+      <p style="margin:20px 0 0"><a class="btn btn--ghost" href="/tools">All calculators</a></p>
     </div>
   </section>
 

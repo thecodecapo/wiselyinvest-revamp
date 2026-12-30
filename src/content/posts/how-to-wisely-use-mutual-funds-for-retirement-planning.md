@@ -32,4 +32,4 @@ A **Systematic Withdrawal Plan** pays you a fixed amount monthly from your mutua
 - Using retirement savings for other goals.
 - Ignoring inflation and healthcare costs.
 
-See how we help you [invest for retirement](/retirement-planning) or run your numbers in the [SIP calculator](/tools/sip-calculator).
+See how we help you [invest for retirement](/retirement-planning) or run your numbers in the [retirement calculator](/tools/retirement-calculator).

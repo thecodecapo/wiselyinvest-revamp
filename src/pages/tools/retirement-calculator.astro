@@ -1,0 +1,57 @@
+---
+import Calculator from '../../layouts/Calculator.astro';
+import RangeField from '../../components/RangeField.astro';
+const faqs = [
+  { q: 'How is the retirement corpus calculated?', a: 'We raise today’s monthly expenses by inflation until you retire, then add up what you would withdraw every month until the age you choose. Expenses keep rising each year, and the money still invested keeps earning the after-retirement return.' },
+  { q: 'Why is the return after retirement lower?', a: 'Many retirees hold more debt funds and fewer equity funds, so the money moves less with the market. That usually means a lower expected return, so we start at 7%.' },
+  { q: 'Should I count EPF, NPS and other savings?', a: 'Yes. Add them to “Already saved for retirement”. The calculator assumes they grow at the before-retirement return, so enter less if part of the money earns a lower rate.' },
+];
+---
+<Calculator
+  path="/tools/retirement-calculator"
+  id="retire-calc"
+  name="Retirement Corpus Calculator"
+  title="Retirement Corpus Calculator | How Much Do You Need?"
+  description="Estimate the retirement corpus you need to cover your monthly expenses after inflation, and the monthly SIP to build it."
+  lead="See how much you may need to stop working, and the monthly SIP to build it."
+  note="Assumes expenses rise with inflation every year, including after you retire, and the corpus is used up at the age you choose."
+  cta="Start a SIP for retirement"
+  bandHeading="Give your retirement a number."
+  bandText="Bring your number to a call. We’ll explain the mutual funds and SWP options that fit your timeline and risk level. You decide."
+  faqs={faqs}
+>
+  <Fragment slot="fields">
+    <RangeField id="now" label="Your age today" min={20} max={60} step={1} value={35} />
+    <RangeField id="retire" label="Retirement age" min={40} max={70} step={1} value={60} />
+    <RangeField id="until" label="Money should last until age" min={75} max={100} step={1} value={85} />
+    <RangeField id="expense" label="Monthly expenses today" min={10000} max={500000} step={5000} value={50000} />
+    <RangeField id="infl" label="Inflation (% a year)" min={0} max={12} step={0.5} value={6} />
+    <RangeField id="pre" label="Return before retirement (% a year)" min={1} max={20} step={0.5} value={12} />
+    <RangeField id="post" label="Return after retirement (% a year)" min={1} max={12} step={0.5} value={7} />
+    <RangeField id="saved" label="Already saved for retirement" min={0} max={20000000} step={50000} value={500000} />
+  </Fragment>
+  <Fragment slot="result">
+    <span class="muted">Corpus you may need</span>
+    <span class="calc__big" data-out="corpus">–</span>
+    <div class="calc__rows">
+      <div><span>Monthly expenses when you retire</span><strong data-out="monthly">–</strong></div>
+      <div><span>Your savings could grow to</span><strong data-out="savings">–</strong></div>
+      <div><span>Monthly SIP needed</span><strong data-out="sip">–</strong></div>
+      <div><span>Or a SIP rising 10% a year, from</span><strong data-out="stepSip">–</strong></div>
+    </div>
+  </Fragment>
+  <script>
+    import { inr, pct, yrs, bindCalc } from '../../lib/calc';
+    import { retirement } from '../../lib/calc-math';
+    // Retirement has to be at least a year away: raising `min` makes the browser move the slider along.
+    const now = document.querySelector<HTMLInputElement>('#now')!;
+    const retire = document.querySelector<HTMLInputElement>('#retire')!;
+    const limit = () => { retire.min = String(Math.max(40, Number(now.value) + 1)); };
+    limit();
+    now.addEventListener('input', limit);
+    bindCalc('#retire-calc', { now: yrs, retire: yrs, until: yrs, expense: inr, infl: pct, pre: pct, post: pct, saved: inr }, (v) => {
+      const res = retirement({ now: v.now, retire: v.retire, until: v.until, expense: v.expense, inflation: v.infl, pre: v.pre, post: v.post, saved: v.saved });
+      return { corpus: inr(res.corpus), monthly: inr(res.monthly), savings: inr(res.savings), sip: inr(res.sip), stepSip: inr(res.stepSip) };
+    });
+  </script>
+</Calculator>
