@@ -65,11 +65,25 @@ Components only read the CSS variables in `:root`. Swap those values (and the fo
 | `CMS_GITHUB_TOKEN` | Lets those accounts edit content. A GitHub fine-grained token for this one repo, with read and write on Contents, Pull requests and Issues. It stays on the server |
 | `CMS_REPO` | Content repo, defaults to `thecodecapo/wiselyinvest-revamp` |
 | `DATABASE_URL` | Postgres for contact submissions. **Without it, submissions are kept in memory and lost on every restart: demo only** |
+| `ANTHROPIC_API_KEY` | Claude API key for the summary on `/portfolio-review`. Set a monthly spend limit on it in the Claude Console |
+| `REVIEW_DAILY_LIMIT` | Most AI summaries in a day, default 200 |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Optional "Log in with GitHub", from a GitHub OAuth App with callback `{server}/callback`. Works for people with write access to the repo |
 
 Moving to another host: set these there, then change the server address in `public/admin/config.yml` (`base_url`, `api_root`), `ADMIN_API` in `src/lib/site.ts` and `formEndpoint` in `src/data/site.json`.
 
 On Render's free plan the server sleeps when idle, so the first login of the day can take about a minute. Locally you can skip the login: run `npx decap-server` next to `npm run dev`.
+
+## Portfolio review
+
+`/portfolio-review`: the visitor picks their CAS PDF, answers three questions and gets a report.
+
+- **The PDF is read in the browser** (`src/lib/cas-pdf.ts`, `cas.ts`). It, its password and the investor's details never reach a server.
+- **Facts only** (`src/lib/review.ts`). No ratings, fund picks, switches or projected gains: those are investment advice, which a distributor may not give.
+- **AI summary, only if the visitor ticks the box.** Fund names, percentages and the three answers go to `POST /review` on the admin server (`oauth/review.mjs`), which calls Claude. Replies that read like advice are thrown away. Without `ANTHROPIC_API_KEY`, or if the call fails, the page shows its own text.
+- **Yearly return (XIRR)** appears only for a detailed statement that starts from the first purchase and covers over a year.
+- `public/files/sample-cas.pdf` is made up (`tests/make-sample-cas.py`). Its password is `ABCDE1234F`.
+
+The layouts follow what CAMS and KFintech are known to print; check a few real statements before launch.
 
 ## Contact submissions
 

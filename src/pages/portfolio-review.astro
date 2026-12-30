@@ -1,0 +1,289 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { ADMIN_API, faqSchema } from '../lib/site';
+import { questions } from '../lib/review';
+const faqs = [
+  { q: 'Do you keep my statement?', a: 'No. Your PDF is opened and read on your own phone or computer. The file and its password are not sent to us.' },
+  { q: 'What is a CAS?', a: 'A Consolidated Account Statement lists all your mutual funds in one PDF, across fund houses. You can request it from CAMS or KFintech, and it comes to your email.' },
+  { q: 'Which statement should I choose?', a: 'Choose the detailed statement, from the date of your first investment until today. With that we can also work out your yearly return. A summary statement works too, without the yearly return.' },
+  { q: 'Will you tell me which funds to buy or sell?', a: 'No. We are a mutual fund distributor, not an investment adviser. The review shows what you hold and explains it in simple words. The decisions are yours.' },
+];
+---
+<Base title="Mutual Fund Portfolio Review from Your CAS | Wisely Invest" description="Upload your CAMS or KFintech statement and see all your mutual funds in one simple report: value, gain, spread and overlap. Read on your own device." schema={[faqSchema(faqs)]}>
+  <PageHead h1="See all your funds in one place" lead="Add your mutual fund statement (CAS) and get a simple report of what you hold. Your PDF is read on your own device and is never uploaded." crumbs={[{ name: 'Portfolio review', href: '/portfolio-review' }]} />
+  <section class="section">
+    <div class="container" id="review" data-api={ADMIN_API}>
+      <ol class="rv-steps" aria-label="Steps">
+        <li aria-current="step">Statement</li><li>About you</li><li>Your review</li>
+      </ol>
+
+      <form class="card form rv-panel" data-step="0">
+        <h2 tabindex="-1">Add your statement</h2>
+        <label class="rv-drop">
+          <input class="visually-hidden" type="file" name="file" accept="application/pdf,.pdf" />
+          <strong data-file>Choose your CAS PDF</strong>
+          <span data-file-hint>or drop it here</span>
+        </label>
+        <label>PDF password<input type="password" name="password" autocomplete="off" autocapitalize="none" spellcheck="false" /></label>
+        <p class="form__note">This is the password you chose when you asked for the statement. It stays on this device.</p>
+        <p class="rv-error" role="alert" hidden></p>
+        <button class="btn btn--brand" type="submit">Continue</button>
+        <button class="btn btn--ghost" type="button" data-sample>Try it with a sample statement</button>
+        <details class="rv-help">
+          <summary>How do I get my CAS?</summary>
+          <ol>
+            <li>Open the <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener">CAMS statement page</a>.</li>
+            <li>Choose “Detailed”, and set the start date to your first investment.</li>
+            <li>Enter the email your funds are registered with, and choose a password.</li>
+            <li>The PDF comes to that email.</li>
+          </ol>
+        </details>
+      </form>
+
+      <form class="card form rv-panel" data-step="1" hidden>
+        <h2 tabindex="-1">Three quick questions</h2>
+        {questions.map((q) => (
+          <fieldset class="rv-q">
+            <legend>{q.question}</legend>
+            <div>{q.options.map((o) => <label><input type="radio" name={q.id} value={o} required /><span>{o}</span></label>)}</div>
+          </fieldset>
+        ))}
+        <label class="rv-consent">
+          <input type="checkbox" name="ai" />
+          <span>Also write me a summary in simple words, using AI. This sends your fund names, their percentages and these answers to our server and to Anthropic (Claude). Your name, PAN and rupee amounts are not sent. <a href="/privacy-policy">Privacy policy</a></span>
+        </label>
+        <button class="btn btn--brand" type="submit">Show my review</button>
+        <button class="btn btn--ghost" type="button" data-back>Back</button>
+      </form>
+
+      <div data-step="2" hidden>
+        <div class="rv-report">
+          <p class="rv-flag" data-sample-note hidden>This is a sample with made-up funds and numbers.</p>
+          <p class="rv-flag" data-mismatch hidden>We could not match every figure in your statement, so some numbers here may be off. Please check them against your PDF.</p>
+          <div>
+            <h2 tabindex="-1">Your portfolio review</h2>
+            <p class="muted" data-asof></p>
+          </div>
+          <div class="ledger" data-tiles></div>
+          <section data-ai hidden><h3>In simple words</h3><p data-ai-text role="status"></p><p class="small muted" data-ai-by hidden>Written by AI from your fund names and percentages. It can make mistakes.</p></section>
+          <section><h3>What stands out</h3><div class="grid grid-2" data-notes></div></section>
+          <div class="grid grid-2 rv-split">
+            <section><h3>Where your money is</h3><ul class="rv-bars" data-assets></ul></section>
+            <section><h3>By type of fund</h3><ul class="rv-bars" data-categories></ul></section>
+          </div>
+          <section><h3>Fund by fund</h3>
+            <div class="rv-table"><table><thead><tr><th>Fund</th><th>Invested</th><th>Value</th><th>Gain</th><th>Share</th></tr></thead><tbody data-funds></tbody></table></div>
+          </section>
+          <section data-ask hidden><h3>Questions you could ask us</h3><ul data-questions></ul></section>
+          <p class="small muted">Based only on the statement you added. Fund types are worked out from fund names and may not match the official category. This is information, not investment advice. Past performance is not a guide to future returns. Mutual fund investments are subject to market risks. Read all scheme related documents carefully.</p>
+          <div class="btn-row rv-actions"><button class="btn btn--brand" type="button" data-print>Save as PDF</button><button class="btn btn--ghost" type="button" data-restart>Review another statement</button></div>
+        </div>
+        <div class="card rv-panel rv-lead"><LeadForm compact context="Portfolio review" heading="Go through it with us" /></div>
+      </div>
+
+      <div class="rv-faq"><Faq faqs={faqs} /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // As a worker, not a URL: that gives a .js file, which every host serves with the right type.
+  import PdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker';
+  import { CasError, parseCas, type Statement } from '../lib/cas';
+  import { buildReview, notes, summaryRequest, type Answers, type Review } from '../lib/review';
+  import { inr } from '../lib/calc';
+
+  const root = document.getElementById('review')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+  const [upload, about] = panels as HTMLFormElement[];
+  const fileInput = upload.elements.namedItem('file') as HTMLInputElement;
+  const password = upload.elements.namedItem('password') as HTMLInputElement;
+  const error = $('.rv-error');
+  const api = `${root.dataset.api}/review`;
+  let statement: Statement | null = null;
+  let file: File | null = null;
+  let run = 0; // ignores a late AI reply once the visitor has moved on
+
+  function show(step: number) {
+    panels.forEach((p, i) => { p.hidden = i !== step; });
+    root.querySelectorAll('.rv-steps li').forEach((li, i) => {
+      li.classList.toggle('is-done', i < step);
+      if (i === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    panels[step].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
+    root.scrollIntoView({ block: 'start' });
+  }
+
+  function fail(message: string) { error.textContent = message; error.hidden = !message; }
+
+  function pick(f: File | null | undefined) {
+    if (!f) return;
+    file = f;
+    $('[data-file]').textContent = f.name;
+    $('[data-file-hint]').textContent = 'Tap to choose another file';
+    fail('');
+  }
+
+  async function read(data: () => Promise<ArrayBuffer>, pass: string, button: HTMLButtonElement, sample: boolean) {
+    const text = button.textContent;
+    button.disabled = true; button.textContent = 'Reading your statement…'; fail('');
+    try {
+      const [{ GlobalWorkerOptions }, { casLines }] = await Promise.all([import('pdfjs-dist/legacy/build/pdf.mjs'), import('../lib/cas-pdf')]);
+      GlobalWorkerOptions.workerPort ??= new PdfWorker();
+      statement = parseCas(await casLines(new Uint8Array(await data()), pass));
+      password.value = '';
+      $('[data-sample-note]').hidden = !sample;
+      fetch(`${api}/ping`).catch(() => {}); // the server may be asleep: wake it while they answer
+      show(1);
+    } catch (err) {
+      fail(err instanceof CasError ? err.message : 'Something went wrong while opening this PDF. Please try again, or send it to us on a call.');
+    } finally { button.disabled = false; button.textContent = text; }
+  }
+
+  fileInput.addEventListener('change', () => pick(fileInput.files?.[0]));
+  const drop = $('.rv-drop');
+  for (const type of ['dragover', 'dragleave', 'drop']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.toggle('is-over', type === 'dragover'); });
+  drop.addEventListener('drop', (e) => pick(e.dataTransfer?.files[0]));
+  upload.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!file) return fail('Please choose your CAS PDF first.');
+    if (file.size > 15 * 1024 * 1024) return fail('This file is over 15 MB. Please use the original PDF from the email.');
+    const chosen = file;
+    read(() => chosen.arrayBuffer(), password.value.trim(), upload.querySelector('button[type=submit]')!, false);
+  });
+  $('[data-sample]').addEventListener('click', (e) => read(async () => (await fetch('/files/sample-cas.pdf')).arrayBuffer(), 'ABCDE1234F', e.currentTarget as HTMLButtonElement, true));
+
+  // Everything from the PDF is written as text, never as HTML.
+  const el = (tag: string, text = '', cls = '') => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
+  const signed = (n: number | null) => (n === null ? '–' : `${n > 0 ? '+' : ''}${n.toFixed(1)}%`);
+
+  function render(r: Review, a: Answers) {
+    $('[data-asof]').textContent = r.asOf ? `Fund prices as of ${new Date(r.asOf).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}` : '';
+    $('[data-mismatch]').hidden = r.reconciled;
+    const tiles: [string, string][] = [[inr(r.value), 'Value now'], [inr(r.cost), 'Invested'], [signed(r.gainPct), 'Total gain'],
+      r.xirr === null ? [String(r.funds.length), r.funds.length === 1 ? 'Fund' : 'Funds'] : [signed(r.xirr), 'Yearly return (XIRR)']];
+    $('[data-tiles]').replaceChildren(...tiles.map(([v, l]) => { const d = el('div', '', 'ledger__cell'); d.append(el('span', v, 'ledger__v'), el('span', l, 'ledger__l')); return d; }));
+    $('[data-notes]').replaceChildren(...notes(r, a).map((n) => { const d = el('div', '', 'rv-note'); d.append(el('strong', n.title), el('p', n.detail)); return d; }));
+    const bars = (sel: string, groups: Review['assets']) => $(sel).replaceChildren(...groups.map((g) => {
+      const li = el('li'), head = el('div'), bar = el('span', '', 'rv-bar'), fill = el('i');
+      head.append(el('span', g.name), el('b', `${g.share.toFixed(1)}%`));
+      fill.style.width = `${g.share}%`; bar.append(fill); li.append(head, bar);
+      return li;
+    }));
+    bars('[data-assets]', r.assets);
+    bars('[data-categories]', r.categories);
+    $('[data-funds]').replaceChildren(...r.funds.map((f) => {
+      const tr = el('tr'), name = el('th', f.name);
+      name.setAttribute('scope', 'row'); name.append(el('small', f.category));
+      const cells: [string, string][] = [['Invested', inr(f.cost)], ['Value', inr(f.value)], ['Gain', signed(f.gain)], ['Share', `${f.share.toFixed(1)}%`]];
+      tr.append(name, ...cells.map(([l, v]) => { const td = el('td', v); td.dataset.label = l; return td; }));
+      return tr;
+    }));
+  }
+
+  async function summarise(r: Review, a: Answers) {
+    const mine = ++run;
+    const box = $('[data-ai]'), text = $('[data-ai-text]'), by = $('[data-ai-by]'), ask = $('[data-ask]');
+    ask.hidden = by.hidden = true;
+    box.hidden = !(about.elements.namedItem('ai') as HTMLInputElement).checked;
+    if (box.hidden) return;
+    text.textContent = 'Writing your summary. This can take up to a minute…';
+    try {
+      const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(summaryRequest(r, a)), signal: AbortSignal.timeout(90_000) });
+      if (!res.ok) throw new Error();
+      const { summary, questions } = await res.json();
+      if (mine !== run) return;
+      text.textContent = summary; by.hidden = false;
+      $('[data-questions]').replaceChildren(...questions.map((q: string) => el('li', q)));
+      ask.hidden = !questions.length;
+    } catch {
+      if (mine === run) text.textContent = 'The AI summary is not available right now. The rest of your review is complete.';
+    }
+  }
+
+  about.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(about);
+    const a = Object.fromEntries(['risk', 'horizon', 'goal'].map((k) => [k, String(data.get(k))])) as unknown as Answers;
+    const r = buildReview(statement!);
+    render(r, a);
+    show(2);
+    summarise(r, a);
+    const w = window as any;
+    (w.dataLayer = w.dataLayer || []).push({ event: 'portfolio_review' }); // no figures or fund names
+  });
+  $('[data-back]').addEventListener('click', () => show(0));
+  $('[data-print]').addEventListener('click', () => window.print());
+  $('[data-restart]').addEventListener('click', () => {
+    run++; statement = null; file = null;
+    upload.reset(); about.reset();
+    $('[data-file]').textContent = 'Choose your CAS PDF'; $('[data-file-hint]').textContent = 'or drop it here';
+    show(0);
+  });
+</script>
+
+<style is:global>
+  #review { scroll-margin-top: 88px; }
+  #review h2:focus { outline: none; }
+  .rv-steps { list-style: none; margin: 0 auto 28px; padding: 0; max-width: 640px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rv-steps li { border-top: 4px solid var(--line); padding-top: 8px; font-size: .95rem; color: var(--ink-2); }
+  .rv-steps li.is-done { border-color: var(--brand); }
+  .rv-steps li[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .rv-panel { max-width: 640px; margin-inline: auto; }
+  .form .rv-drop { justify-items: center; gap: 2px; padding: 32px 16px; border: 2px dashed #b9c4bd; border-radius: var(--r); text-align: center; cursor: pointer; font-size: 1rem; position: relative; }
+  .rv-drop strong { font-size: 1.15rem; color: var(--ink); overflow-wrap: anywhere; }
+  .rv-drop:hover, .rv-drop.is-over, .rv-drop:focus-within { border-color: var(--brand-deep); background: var(--brand-tint); }
+  .rv-error { margin: 0; padding: 12px 14px; border-radius: var(--r-sm); background: #fdecea; color: #8c1d13; font-weight: 500; }
+  .rv-help summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  .rv-help ol { margin: 4px 0 0; padding-left: 1.3em; color: var(--ink-2); display: grid; gap: 6px; }
+  .rv-help a, .rv-consent a { color: var(--brand-deep); font-weight: 600; }
+  .rv-q { border: 0; margin: 0 0 10px; padding: 0; min-width: 0; }
+  .rv-q legend { font-weight: 600; font-size: 1.08rem; padding: 0; margin-bottom: 10px; }
+  .rv-q > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form .rv-q label { display: block; position: relative; font-size: 1rem; }
+  .form .rv-q input { position: absolute; inset: 0; opacity: 0; min-height: 0; height: 100%; cursor: pointer; }
+  .rv-q span { display: grid; place-items: center; text-align: center; min-height: 50px; padding: 8px 10px; line-height: 1.25; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px #b9c4bd; color: var(--ink); }
+  .rv-q input:hover + span { background: var(--brand-tint); }
+  .rv-q input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .rv-q input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .form .rv-consent { grid-template-columns: 24px 1fr; gap: 12px; padding: 14px; border-radius: var(--r-sm); background: var(--surface); line-height: 1.5; }
+  .form .rv-consent input { width: 24px; height: 24px; min-height: 0; box-shadow: none; accent-color: var(--brand-deep); }
+  .rv-report { display: grid; gap: 36px; max-width: 960px; margin-inline: auto; }
+  .rv-report > *, .rv-report .grid > * { min-width: 0; }
+  @media (max-width: 719px) { .rv-split { gap: 36px; } }
+  .rv-report h2, .rv-report h2 + p { margin-bottom: 0; }
+  .rv-report h3 { font-size: 1.35rem; margin-bottom: 14px; }
+  .rv-report section > p:last-child { margin-bottom: 0; }
+  .rv-flag { margin: 0; padding: 12px 16px; border-radius: var(--r-sm); background: #fff1b8; }
+  .rv-report .ledger__v { font-size: clamp(1.35rem, 5vw, 2rem); }
+  .rv-note { padding: 18px 20px; border-radius: var(--r); background: var(--brand-tint); }
+  .rv-note strong { font-size: 1.08rem; } .rv-note p { margin: 4px 0 0; color: var(--ink-2); }
+  .rv-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .rv-bars div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .rv-bar { display: block; height: 10px; border-radius: 3px; background: #edf1ee; overflow: hidden; }
+  .rv-bar i { display: block; height: 100%; background: var(--brand); }
+  .rv-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .rv-table th, .rv-table td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; white-space: nowrap; }
+  .rv-table th:first-child { text-align: left; padding-left: 0; white-space: normal; font-weight: 600; }
+  .rv-table thead th { font-size: .9rem; font-weight: 500; color: var(--ink-2); }
+  .rv-table small { display: block; font-weight: 400; color: var(--ink-2); }
+  @media (max-width: 719px) {
+    .rv-table thead { display: none; }
+    .rv-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .rv-table th:first-child { grid-column: 1 / -1; }
+    .rv-table th, .rv-table td { border: 0; padding: 0; text-align: left; }
+    .rv-table td::before { content: attr(data-label); display: block; font-size: .85rem; color: var(--ink-2); }
+  }
+  .rv-lead { margin-top: 48px; }
+  .rv-faq { margin-top: 64px; max-width: 760px; margin-inline: auto; }
+  @media print {
+    .site-header, .menu-sheet, .mobile-cta, .site-footer, .page-head, .rv-steps, .rv-actions, .rv-lead, .rv-faq, .skip-link { display: none !important; }
+    body { padding: 0; } .section { padding: 0; } .rv-report { gap: 22px; }
+    .rv-note, .rv-table tr, .rv-bars li { break-inside: avoid; }
+    .rv-bar i, .rv-bar, .rv-note, .rv-flag { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>

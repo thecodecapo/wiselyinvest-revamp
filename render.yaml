@@ -22,6 +22,9 @@ services:
       # Lets those accounts edit content in CMS_REPO
       - key: CMS_GITHUB_TOKEN
         sync: false
+      # Writes the plain-language summary on /portfolio-review. The page works without it
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: CMS_REPO
         value: thecodecapo/wiselyinvest-revamp
   - type: web

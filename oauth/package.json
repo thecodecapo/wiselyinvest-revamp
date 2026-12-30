@@ -2,6 +2,11 @@
   "name": "wiselyinvest-admin-api",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.mjs" },
-  "dependencies": { "pg": "^8.16.0" }
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "pg": "^8.16.0"
+  }
 }
