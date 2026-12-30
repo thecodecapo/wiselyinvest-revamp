@@ -16,8 +16,9 @@ locale: wisely # English with a plain Log in button (see index.html)
 publish_mode: editorial_workflow
 media_folder: public/images/uploads
 public_folder: /images/uploads
-site_url: https://www.wiselyinvest.com
-display_url: https://www.wiselyinvest.com
+# Where "View Live" goes. Change both to https://www.wiselyinvest.com when the domain moves to the new site.
+site_url: https://wiselyinvest.onrender.com
+display_url: https://wiselyinvest.onrender.com
 slug:
   encoding: ascii
   clean_accents: true
