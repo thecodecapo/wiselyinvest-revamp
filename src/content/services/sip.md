@@ -17,7 +17,7 @@ faqs:
   - q: What is the minimum amount to start a SIP?
     a: Most mutual fund schemes accept SIPs from ₹500 a month, and some allow smaller amounts. We usually suggest starting with an amount you can continue comfortably for at least five years, then increasing it each year.
   - q: Can I stop or pause my SIP?
-    a: "Yes. Open-ended mutual fund SIPs can be paused or stopped at any time without a penalty from the fund house. Units already bought stay invested. ELSS units are the exception: each instalment is locked in for three years."
+    a: "Yes. Open-ended mutual fund SIPs can be paused or stopped at any time without a penalty from the fund house. Units already bought stay invested."
   - q: Is SIP better than a lump sum?
     a: Neither is always better. A SIP spreads your purchases across market ups and downs (rupee cost averaging) and builds the habit of investing. A lump sum can do better in a rising market. Our lump sum vs SIP calculator shows the difference for your numbers.
   - q: How are SIP returns taxed?
@@ -50,7 +50,6 @@ A Systematic Investment Plan (SIP) is a standing instruction to invest a fixed a
 | Regular SIP | Same amount every month | Most goals |
 | Step-up (top-up) SIP | Increases the amount by a set % each year | Salaried investors with rising income |
 | Flexible SIP | Lets you change the amount | Business owners with uneven cash flow |
-| SIP in ELSS | Tax deduction under the old regime | Saving tax and investing together |
 
 ## Mistakes we help you avoid
 

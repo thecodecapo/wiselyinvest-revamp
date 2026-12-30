@@ -2,8 +2,6 @@
 import Logo from './Logo.astro';
 import { services, tools } from '../data/nav';
 import { site, fullAddress, telLink, waLink } from '../lib/site';
-import { getCollection } from 'astro:content';
-const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -25,19 +23,13 @@ const year = new Date().getFullYear();
         <ul>{services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
       </div>
       <div>
-        <h2>Cities</h2>
-        <ul>
-          {cities.map((c) => <li><a href={`/${c.id}`}>{c.data.city}</a></li>)}
-          <li><a href="/locations">All locations</a></li>
-        </ul>
-      </div>
-      <div>
         <h2>Resources</h2>
         <ul>
           {tools.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
           <li><a href="/nfo">New Fund Offers</a></li>
           <li><a href="/blog">Knowledge Center</a></li>
           <li><a href="/about">About us</a></li>
+          <li><a href="/mutual-fund-distributor-in-surat">Our Surat office</a></li>
           <li><a href="/disclosures">Disclosures</a></li>
           <li><a href="/termsandconditions">Terms &amp; Conditions</a></li>
           <li><a href="/privacy-policy">Privacy Policy</a></li>

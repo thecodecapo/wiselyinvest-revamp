@@ -1,13 +1,15 @@
 export const services = [
   { href: '/sip', label: 'SIP Investment' },
   { href: '/mutual-funds', label: 'Mutual Funds' },
+  { href: '/children-education-marriage', label: 'Children Education & Marriage' },
   { href: '/retirement-planning', label: 'Investing for Retirement' },
   { href: '/portfolio-management', label: 'PMS Access' },
   { href: '/sif', label: 'Specialized Investment Funds (SIF)' },
   { href: '/aif', label: 'Alternative Investment Funds (AIF)' },
   { href: '/bonds', label: 'Bonds' },
   { href: '/real-estate-bonds', label: 'Real Estate Bonds' },
-  { href: '/gift-city-nri-investment', label: 'GIFT City & NRI Investment' },
+  { href: '/unlisted-shares', label: 'Unlisted Shares' },
+  { href: '/gift-city-nri-investment', label: 'GIFT City & NRI Investing' },
 ];
 
 export const tools = [

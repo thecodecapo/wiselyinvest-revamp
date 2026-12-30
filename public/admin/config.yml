@@ -33,7 +33,7 @@ collections:
       - { label: SEO title (≤ 60 characters), name: metaTitle, widget: string }
       - { label: Meta description (≤ 155 characters), name: metaDescription, widget: text }
       - { label: Excerpt (card summary), name: excerpt, widget: text }
-      - { label: Category, name: category, widget: select, options: [Mutual Funds, SIP, Tax Saving, Goal-based Investing, Regular Income] }
+      - { label: Category, name: category, widget: select, options: [Mutual Funds, SIP, Goal-based Investing, Regular Income] }
       - { label: Author, name: author, widget: string, default: Wisely Invest Research Desk }
       - { label: Reviewed by (name, ARN), name: reviewedBy, widget: string, required: false }
       - { label: Published, name: published, widget: datetime, format: YYYY-MM-DD, date_format: DD MMM YYYY, time_format: false }

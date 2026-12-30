@@ -40,37 +40,43 @@ services:
       # Old Wix duplicates -> one canonical URL each (SEO audit, issue 1)
       - { type: redirect, source: /mutual-funds-v1, destination: /mutual-funds }
       - { type: redirect, source: /bonds-v1, destination: /bonds }
-      - { type: redirect, source: /tax-planning-v1, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /tax-planning-v1, destination: /mutual-funds }
       - { type: redirect, source: /portfolio-management-v1, destination: /portfolio-management }
       - { type: redirect, source: /sip-old, destination: /sip }
       - { type: redirect, source: /snippets, destination: /blog }
       - { type: redirect, source: /comics, destination: /blog }
       # City pages renamed: a distributor may not be called an advisor
       - { type: redirect, source: /financial-advisor-in-surat, destination: /mutual-fund-distributor-in-surat }
-      - { type: redirect, source: /financial-advisor-in-ahmedabad, destination: /mutual-fund-distributor-in-ahmedabad }
-      - { type: redirect, source: /sip-advisor-in-pune, destination: /mutual-fund-distributor-in-pune }
+      - { type: redirect, source: /financial-advisor-in-ahmedabad, destination: /mutual-fund-distributor-in-surat }
+      - { type: redirect, source: /sip-advisor-in-pune, destination: /mutual-fund-distributor-in-surat }
       # ELSS / tax saving is no longer a service page
-      - { type: redirect, source: /tax-planning, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /tax-planning, destination: /mutual-funds }
+      - { type: redirect, source: /post/tax-planning-everything-you-need-to-know, destination: /blog }
+      # Only the Surat city page remains
+      - { type: redirect, source: /locations, destination: /mutual-fund-distributor-in-surat }
+      - { type: redirect, source: /mutual-fund-distributor-in-ahmedabad, destination: /mutual-fund-distributor-in-surat }
+      - { type: redirect, source: /mutual-fund-distributor-in-mumbai, destination: /mutual-fund-distributor-in-surat }
+      - { type: redirect, source: /mutual-fund-distributor-in-pune, destination: /mutual-fund-distributor-in-surat }
       # Old Wix blog category URLs
       - { type: redirect, source: /blog/categories/*, destination: /blog }
       # Retired Wix blog posts (docs/blog-migration.md)
       - { type: redirect, source: /post/what-is-sip-mutual-funds, destination: /post/what-is-sip }
-      - { type: redirect, source: /post/top-5-elss-tax-saving-mutual-funds-2019, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /post/top-5-elss-tax-saving-mutual-funds-2019, destination: /blog }
       - { type: redirect, source: /post/tips-to-become-a-smart-investor, destination: /post/7-things-to-consider-before-investing-in-mutual-funds-for-beginners }
       - { type: redirect, source: /post/top-10-investment-options-to-consider, destination: /post/5-types-of-short-term-investment-options-everyone-must-know }
       - { type: redirect, source: /post/where-can-you-invest, destination: /post/5-types-of-short-term-investment-options-everyone-must-know }
       - { type: redirect, source: /post/mutual-funds-for-long-term, destination: /mutual-funds }
-      - { type: redirect, source: /post/long-term-equity-savings, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /post/long-term-equity-savings, destination: /blog }
       - { type: redirect, source: /post/choose-rightly-invest-wisely, destination: /about }
       - { type: redirect, source: /post/wisely-invest, destination: /about }
       - { type: redirect, source: /post/good-financial-advice-is-important-to-good-investment, destination: /about }
       - { type: redirect, source: /post/bitcoin-vs-safe-investment-plansip, destination: /sip }
       - { type: redirect, source: /post/peer-to-peer-lending-everything-you-need-to-know, destination: /bonds }
-      - { type: redirect, source: /post/filing-income-tax-return-for-businesses-is-important, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /post/filing-income-tax-return-for-businesses-is-important, destination: /blog }
       - { type: redirect, source: /post/top-6-signs-that-you-are-not-making-enough-money, destination: /blog }
       - { type: redirect, source: /post/top-3-financial-advice-parents-should-stop-giving, destination: /blog }
       - { type: redirect, source: /post/saving-habits-for-generation-next, destination: /blog }
-      - { type: redirect, source: /post/know-these-financial-deadlines-before-it-is-too-late, destination: /post/tax-planning-everything-you-need-to-know }
+      - { type: redirect, source: /post/know-these-financial-deadlines-before-it-is-too-late, destination: /blog }
       - { type: redirect, source: /post/sbi-upcoming-nfo-sbi-dividend-yield-fund, destination: /blog }
       - { type: redirect, source: /post/what-are-the-effects-of-the-three-month-moratorium, destination: /blog }
       - { type: redirect, source: /post/impact-of-coronavirus-on-indian-stock-market-what-should-equity-investors-do-now, destination: /blog }

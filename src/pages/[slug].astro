@@ -26,7 +26,6 @@ const posts = (await getCollection('posts', (p) => !p.data.draft))
   .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
   .slice(0, 3);
 const testimonials = (await getCollection('testimonials')).filter((t) => kind !== 'city' || t.data.city === d.city);
-const otherCities = kind === 'city' ? (await getCollection('cities')).filter((c) => c.id !== entry.id) : [];
 
 const schema =
   kind === 'city'
@@ -47,7 +46,7 @@ const schema =
         faqSchema(d.faqs),
       ];
 const crumbs = kind === 'city'
-  ? [{ name: 'Cities we serve', href: '/locations' }, { name: d.city, href: `/${entry.id}` }]
+  ? [{ name: d.city, href: `/${entry.id}` }]
   : [{ name: 'Services', href: '/#services' }, { name: d.title, href: `/${entry.id}` }];
 const waMsg = kind === 'city' ? `Hi Wisely Invest, I'm in ${d.city} and would like to invest in mutual funds.` : `Hi Wisely Invest, I'd like to know more about ${d.title}.`;
 ---
@@ -146,12 +145,6 @@ const waMsg = kind === 'city' ? `Hi Wisely Invest, I'm in ${d.city} and would li
         <div style="margin-bottom:48px">
           <h2>From the Knowledge Center</h2>
           <div class="grid grid-3">{posts.map((p) => <PostCard post={p} />)}</div>
-        </div>
-      )}
-      {otherCities.length > 0 && (
-        <div style="margin-bottom:48px">
-          <h2>We also serve</h2>
-          <div class="chips">{otherCities.map((c) => <a class="chip" href={`/${c.id}`}>{c.data.city}</a>)}<a class="chip" href="/locations">All cities</a></div>
         </div>
       )}
       <CtaBand waMessage={waMsg} />

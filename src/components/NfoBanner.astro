@@ -1,7 +1,7 @@
 ---
 // Home page strip below the hero. The script hides it when no offer is open today.
 import { getCollection } from 'astro:content';
-import { isoDay, NFO_DEMO } from '../lib/nfo';
+import { isoDay } from '../lib/nfo';
 const nfos = await getCollection('nfos', (n) => n.data.enabled);
 const windows = nfos.map((n) => [isoDay(n.data.startDate), isoDay(n.data.endDate)]);
 ---
@@ -9,7 +9,7 @@ const windows = nfos.map((n) => [isoDay(n.data.startDate), isoDay(n.data.endDate
   <section class="nfo-banner" id="nfo-banner" aria-label="New fund offers" data-windows={JSON.stringify(windows)}>
     <div class="container nfo-banner__in">
       <div>
-        <p class="nfo-banner__t">New fund offers open now{NFO_DEMO && ' (demo)'}</p>
+        <p class="nfo-banner__t">New fund offers open now{nfos.some((n) => n.data.demo) && ' (demo)'}</p>
         <p>See what each new fund invests in, when it opened and the risks to know.</p>
       </div>
       <a class="btn btn--primary" href="/nfo">Explore NFO <span class="arr">→</span></a>

@@ -1,4 +1,4 @@
-/** While true, NFO pages show a demo notice and are kept out of search engines. */
+/** While true, NFO pages are kept out of search engines. Fictional funds are marked with `demo: true`. */
 export const NFO_DEMO = true;
 
 export type NfoStatus = 'upcoming' | 'open' | 'closed';

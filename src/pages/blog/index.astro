@@ -9,8 +9,8 @@ const posts = (await getCollection('posts', (p) => !p.data.draft)).sort(
 );
 const categories = [...new Set(posts.map((p) => p.data.category))];
 ---
-<Base title="Knowledge Center: SIP, Mutual Fund & Tax Saving Guides" description="Plain-language guides on SIPs, mutual funds, tax saving and retirement planning for Indian investors, written and reviewed by Wisely Invest.">
-  <PageHead h1="Knowledge Center" lead="Plain-language guides on SIPs, mutual funds, tax saving and retirement, kept up to date for the current tax year." crumbs={[{ name: 'Knowledge Center', href: '/blog' }]} />
+<Base title="Knowledge Center: SIP & Mutual Fund Guides" description="Plain-language guides on SIPs, mutual funds, regular income and retirement for Indian investors, written and reviewed by Wisely Invest.">
+  <PageHead h1="Knowledge Center" lead="Plain-language guides on SIPs, mutual funds, regular income and retirement." crumbs={[{ name: 'Knowledge Center', href: '/blog' }]} />
   <section class="section">
     <div class="container">
       <div class="chips" role="group" aria-label="Filter by category" style="margin-bottom:28px">

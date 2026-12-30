@@ -9,7 +9,6 @@ import CtaBand from '../components/CtaBand.astro';
 import { faqSchema, site, telLink, waLink } from '../lib/site';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
-const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
 const posts = (await getCollection('posts', (p) => !p.data.draft))
   .sort((a, b) => +(b.data.updated ?? b.data.published) - +(a.data.updated ?? a.data.published))
   .slice(0, 3);
@@ -133,30 +132,6 @@ const faqs = [
       <div class="btn-row" style="margin-top:28px">
         <a class="btn btn--brand" href="/about">Meet the team <span class="arr">→</span></a>
         <a class="btn btn--ghost" href={telLink}>Call {site.phone}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--brand">
-    <div class="container">
-      <div class="grid grid-2" style="align-items:end;margin-bottom:28px" data-reveal>
-        <div>
-          <span class="eyebrow">Where we work</span>
-          <h2>Surat first. Then all of Gujarat and Maharashtra.</h2>
-        </div>
-        <p class="lead">Meet us at our office in Vesu, or do everything online with video calls and Aadhaar e-KYC.</p>
-      </div>
-      <div class="cities" data-reveal>
-        {cities.map((c) => (
-          <a class="city" href={`/${c.id}`}>
-            <span class="city__n">{c.data.city}</span>
-            <span class="city__s">{c.data.hq && <b>Head office</b>}{c.data.state}</span>
-          </a>
-        ))}
-      </div>
-      <div class="city-more">
-        {['Vadodara', 'Rajkot', 'Nagpur', 'Nashik', 'Thane'].map((c) => <span class="chip">{c}</span>)}
-        <a class="chip" href="/locations">All cities →</a>
       </div>
     </div>
   </section>

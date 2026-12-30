@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/site';
+import { isoDay, nfoDescription } from '../lib/nfo';
+interface Props { nfo: CollectionEntry<'nfos'>; hidden?: boolean }
+const { nfo: n, hidden = false } = Astro.props;
+---
+<article class="card nfo-card" data-start={isoDay(n.data.startDate)} data-end={isoDay(n.data.endDate)} hidden={hidden}>
+  <div class="nfo-card__main">
+    <h2><a href={`/nfo/${n.id}`}>{n.data.title}</a></h2>
+    <p>{nfoDescription(n.body)}</p>
+    {n.data.tags.length > 0 && <ul class="nfo-tags" aria-label="Tags">{n.data.tags.map((t) => <li>{t}</li>)}</ul>}
+  </div>
+  <div class="nfo-card__side">
+    <dl class="nfo-dates">
+      <div><dt>Start date</dt><dd>{formatDate(n.data.startDate)}</dd></div>
+      <div><dt>End date</dt><dd>{formatDate(n.data.endDate)}</dd></div>
+    </dl>
+    <a class="btn btn--primary" href={`/nfo/${n.id}`} aria-label={`View details of ${n.data.title}`}>View details <span class="arr">→</span></a>
+  </div>
+</article>

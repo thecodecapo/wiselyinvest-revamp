@@ -48,7 +48,7 @@ const posts = defineCollection({
     ...seo,
     title: z.string(),
     excerpt: z.string(),
-    category: z.enum(['Mutual Funds', 'SIP', 'Tax Saving', 'Goal-based Investing', 'Regular Income']),
+    category: z.enum(['Mutual Funds', 'SIP', 'Goal-based Investing', 'Regular Income']),
     author: z.string().default('Wisely Invest Research Desk'),
     reviewedBy: z.string().optional(),
     published: z.coerce.date(),
@@ -69,6 +69,7 @@ const nfos = defineCollection({
     endDate: z.coerce.date(),
     enabled: z.boolean().default(true),
     tags: z.array(z.string()).default([]),
+    demo: z.boolean().default(false), // fictional fund, shown with a notice
   }).refine((n) => n.endDate >= n.startDate, { message: 'endDate must not be before startDate' }),
 });
 

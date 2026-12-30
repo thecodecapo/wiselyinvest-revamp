@@ -28,7 +28,7 @@ A mutual fund pools money from many investors and invests it in stocks, bonds or
 
 **By what they invest in**
 
-- **Equity funds** invest mainly in shares. Highest long-term growth potential, highest short-term swings. Includes large-cap, flexi-cap, mid-cap, small-cap, index and ELSS funds.
+- **Equity funds** invest mainly in shares. Highest long-term growth potential, highest short-term swings. Includes large-cap, flexi-cap, mid-cap, small-cap and index funds.
 - **Debt funds** invest in bonds, government securities and money-market instruments. Lower volatility; used for short and medium-term goals and emergency money.
 - **Hybrid funds** mix the two. Balanced advantage and multi-asset funds adjust the mix for you.
 
